@@ -47,6 +47,20 @@
   --shadow-2:0 2px 6px rgba(0,0,0,.5), 0 4px 14px rgba(0,0,0,.3);
 }
 *{box-sizing:border-box;}
+.dy.sl.sdg,.dy.sl.sdm{height:120px;}
+.sd-am{display:flex;gap:4px;margin:8px 0 0 48px;}.sd-am>div{min-width:0;text-align:center;background:var(--panel-alt);border-radius:8px;padding:8px 4px;}
+.sd-am b{display:block;font-size:16px;color:var(--text);}.sd-am span,.sd-am small{display:block;font-size:11px;color:var(--text-faint);line-height:1.4;}
+.dy.sl.sdg .dyc i{background:var(--warn);opacity:.45;}.dy.sl.sdm .dyc i{background:#1877F2;opacity:.45;}
+.dy.sl.sdg .dyc.pk i,.dy.sl.sdm .dyc.pk i{opacity:1;}
+.dy-leg i.sd-g{background:var(--warn);opacity:1;}.dy-leg i.sd-m{background:#1877F2;opacity:1;}
+.dy{position:relative;margin:16px 0 0 48px;}.dy.sl{height:160px;}.dy.ga{height:64px;}
+.dy em{position:absolute;right:calc(100% + 8px);transform:translateY(-50%);font-style:normal;font-size:11px;color:var(--text-faint);}
+.dycs{position:absolute;inset:0;display:flex;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.dyc{flex:1;min-width:0;display:flex;align-items:flex-end;padding:0 1px;}.dyc i{display:block;width:100%;border-radius:3px 3px 0 0;background:var(--good);opacity:.45;}
+.dy.sl .dyc.pk{background:var(--accent-soft);}.dy.sl .dyc.pk i{opacity:1;}.dy.ga .dyc i{background:var(--warn);opacity:1;}
+.dy-d{display:flex;margin:4px 0 0 48px;}.dy-d span{flex:1;min-width:0;display:flex;justify-content:center;white-space:nowrap;font-size:11px;color:var(--text-faint);}
+.dy-leg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--text-dim);}.dy-leg span{display:flex;align-items:center;gap:8px;}
+.dy-leg i{width:10px;height:10px;border-radius:3px;background:var(--good);opacity:.45;}.dy-leg i.pk{opacity:1;}.dy-leg i.ga{background:var(--warn);opacity:1;}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);}
 body{display:flex;flex-direction:column;font-size:13.5px;line-height:1.5;}
 @media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important;} }
@@ -113,6 +127,18 @@ button{font-family:inherit;cursor:pointer;}
 .status-chip.crit{background:var(--crit-bg);color:var(--crit);} .status-chip.crit .sdot{background:var(--crit);}
 .status-chip.na{background:var(--panel-alt);color:var(--text-faint);} .status-chip.na .sdot{background:var(--text-faint);}
 
+
+/* website status: globe icon on client cards (green up, red down, grey unknown) + Website tab */
+.site-ico{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--panel-alt);color:var(--text-faint);}
+.site-ico svg{width:17px;height:17px;}
+.site-ico.up{background:var(--good-bg);color:var(--good);}
+.site-ico.down{background:var(--crit-bg);color:var(--crit);}
+.home .cc-head .site-ico{margin-top:2px;}
+.site-table{width:100%;border-collapse:collapse;font-size:13px;}
+.site-table th{text-align:left;font-weight:500;color:var(--text-faint);font-size:12px;padding:6px 8px;}
+.site-table td{padding:8px;border-top:1px solid var(--border);font-variant-numeric:tabular-nums;}
+.site-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--text-dim);}
+.site-stats b{display:block;font-size:16px;color:var(--text);font-weight:600;}
 /* pulse check — budget meter + conversion flags */
 .cc-pulse{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
 .meter-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim);margin-bottom:4px;}
@@ -149,6 +175,14 @@ button{font-family:inherit;cursor:pointer;}
 .pulse-meter-big .meter-tick{height:16px;top:-3px;}
 .pulse-meter-big .meter-nums{display:flex;justify-content:space-between;margin-top:6px;font-size:11.5px;color:var(--text-dim);}
 .pulse-meter-big .meter-nums b{color:var(--text);}
+.cc-pulse .meter-nums{margin-top:6px;font-size:11.5px;color:var(--text-dim);font-variant-numeric:tabular-nums;}.cc-pulse .meter-nums b{color:var(--text);font-weight:600;}
+.sub-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:10px;margin-top:14px;}
+.sub-tile{background:var(--bg,transparent);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+.sub-tile .st-name{font-size:12px;font-weight:600;margin-bottom:8px;line-height:1.3;}
+.sub-tile .meter-track{height:6px;border-radius:3px;}
+.sub-tile .meter-tick{height:12px;top:-3px;}
+.sub-tile .st-nums{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--text-dim);}
+.sub-tile .st-nums b{color:var(--text);}
 .pulse-sub{font-size:11px;color:var(--text-faint);margin-top:4px;}
 .pulse-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:16px;}
 .pulse-chart-card{margin-bottom:0;}
@@ -176,6 +210,9 @@ button{font-family:inherit;cursor:pointer;}
 .chart-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:20px;box-shadow:var(--shadow-1);}
 .chart-card h4{margin:0 0 2px;font-size:12.5px;font-weight:600;}
 .chart-card .cc-sub{font-size:11px;color:var(--text-faint);margin-bottom:10px;}
+.chart-card .meta-row{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--text-dim);margin-top:6px;}
+.chart-card .meta-row b{color:var(--text);font-weight:600;text-align:right;}
+.platform-icon{display:inline-block;vertical-align:-4px;margin-right:6px;flex:none;object-fit:contain;}
 .tap-hint{display:none;}
 @media (hover:none){ .tap-hint{display:inline;} }
 
@@ -224,7 +261,7 @@ button{font-family:inherit;cursor:pointer;}
 .chart-tooltip{position:fixed;pointer-events:none;background:var(--text);color:var(--bg);font-size:11px;padding:6px 10px;border-radius:6px;z-index:50;box-shadow:var(--shadow-2);opacity:0;transition:opacity .08s;white-space:nowrap;}
 .chart-tooltip .val{font-weight:700;} .chart-tooltip .lbl{color:var(--text-faint);margin-top:1px;}
 /* ================================================================
-   client report look, 2026-11-12:
+   client report look:
    grey rounded frame, dark rail sidebar with lavender active item,
    white 22px cards without borders, black pill tabs/chips.
    Layered over the base styles above; tokens remapped for light + dark.
@@ -347,6 +384,31 @@ h1,h2,h3,h4{letter-spacing:-.02em;}
 
 /* charts in lavender */
 .bar-chart .bar{fill:var(--lav);}
+.bar-chart .bar-extra{fill:#F2B45A;}
+.bar-chart .bar-extra:hover{fill:#E59A2B;}
+.cg-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 10px;font-size:12px;color:var(--text-dim);}
+.cg-legend span{display:inline-flex;align-items:center;gap:6px;}
+.cg-legend i{display:inline-block;}
+.cg-legend .lg-bar{width:10px;height:10px;border-radius:3px;background:var(--lav);}
+.cg-legend .lg-extra{width:10px;height:10px;border-radius:3px;background:#F2B45A;}
+.cg-legend .lg-line{width:16px;height:0;border-top:2px solid #E5484D;border-radius:2px;}
+.combo-chart{display:block;overflow:visible;color:var(--text);}
+.combo-chart .cg-grid{stroke:currentColor;stroke-opacity:.08;stroke-width:1;}
+.combo-chart .cg-base{stroke-opacity:.22;}
+.combo-chart .cg-tick{font-size:10px;fill:var(--text-dim);font-variant-numeric:tabular-nums;}
+.combo-chart .cg-tick-cost{fill:#E5484D;opacity:.85;}
+.combo-chart .cg-x{font-size:10px;fill:var(--text-dim);}
+.combo-chart .cg-total{font-size:10.5px;font-weight:600;fill:currentColor;opacity:.75;font-variant-numeric:tabular-nums;}
+.combo-chart .cg-bar{fill:var(--lav);}
+.combo-chart .cg-extra{fill:#F2B45A;}
+.combo-chart .cg-line{fill:none;stroke:#E5484D;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;pointer-events:none;}
+.combo-chart .cg-dot{fill:#E5484D;stroke:var(--panel);stroke-width:1.5;pointer-events:none;}
+.combo-chart .cg-hit{fill:transparent;cursor:pointer;}
+.combo-chart .cg-hit:hover{fill:currentColor;fill-opacity:.05;}
+.bar-chart .cost-line{fill:none;stroke:#E5484D;stroke-width:2;stroke-linejoin:round;pointer-events:none;}
+.bar-chart .cost-dot{fill:#E5484D;stroke:#fff;stroke-width:1;}
+.extra-legend{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--muted);}
+.extra-legend i{width:10px;height:10px;border-radius:3px;background:#F2B45A;display:inline-block;}
 .bar-chart .bar:hover{fill:var(--accent);}
 .spark-line{stroke:var(--accent);}
 .spark-area{fill:var(--lav);opacity:.35;}
@@ -620,7 +682,7 @@ details.more[open]>summary::before{content:"−";}
 .neg-why{color:var(--text-dim);font-size:12px;overflow-wrap:anywhere;} .neg-why i{font-style:normal;color:var(--text-faint);}
 .neg-m{font-size:11px;font-weight:600;padding:2px 8px;border-radius:var(--chip-radius);background:var(--panel-alt);color:var(--text-dim);}
 .neg-m.broad{background:var(--warn-bg);color:var(--warn);}
-.neg-more{margin-top:12px;}
+.neg-more{margin:12px 0 20px;}
 @media (max-width:760px){
   .neg-sum{grid-template-columns:repeat(2,minmax(0,1fr));}
   .neg-row{grid-template-columns:minmax(0,1fr) auto;}
@@ -794,6 +856,14 @@ function avatarHtml(c, cls){
     : `<span class="avatar ${cls||''}" style="background:${avatarColor(c.slug)}">${initials(c.name)}</span>`;
 }
 function initials(name){ return name.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+/* ---------- platform badges: Google Ads / Meta Ads official logo marks, next to section headers.
+   Served from dashboard/assets/ (copied by build_dashboard.py from scripts/dashboard/assets/). ---------- */
+function googleAdsIconSvg(){
+  return `<img class="platform-icon" src="assets/google-ads-icon.png" width="20" height="20" alt="" aria-hidden="true">`;
+}
+function metaAdsIconSvg(){
+  return `<img class="platform-icon" src="assets/meta-ads-icon.png" width="20" height="20" alt="" aria-hidden="true">`;
+}
 let currentSlug=null, currentTab='overview';
 
 function esc(s){return String(s).replace(/ — /g,' - ').replace(/—/g,'-').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -974,10 +1044,11 @@ function renderBarChart(container, points, opts){
   const decimals = opts.decimals !== undefined ? opts.decimals : 0;
   const emptyMsg = opts.emptyMsg || 'No automated audit history yet.';
   if(!points.length){ container.innerHTML = `<div class="empty">${emptyMsg}</div>`; return; }
+  if(points.some(p=>p.extra>0||p.cost!==undefined)) return renderComboChart(container, points, opts);
   const n=points.length;
   const isMobile = window.matchMedia('(max-width:760px)').matches;
   const h=140,padL=8,padR=8,padT=10,padB=24;
-  const max=Math.max(...points.map(p=>p.v),1);
+  const max=Math.max(...points.map(p=>p.v+(p.extra||0)),1);
   let barGap, barW, w, widthAttr;
   if(isMobile){
     // Comfortable minimum tap-target width on mobile — bars never shrink below this;
@@ -1011,9 +1082,22 @@ function renderBarChart(container, points, opts){
     const y=baseY-barH;
     const vLabel=p.v.toFixed(decimals);
     svg+=`<rect class="bar" data-v="${vLabel}" data-l="${esc(p.label)}" x="${x}" y="${y}" width="${barW}" height="${Math.max(barH,1)}" rx="4"></rect>`;
-    if(showCapLabels) svg+=`<text class="${capLabelClass}" x="${x+barW/2}" y="${y-5}" text-anchor="middle">${vLabel}</text>`;
+    let topY=y;
+    if(p.extra>0){
+      const eH=(p.extra/max)*(h-padT-padB-14);
+      topY=y-eH-(p.v>0?1:0);
+      svg+=`<rect class="bar bar-extra" data-v="${vLabel} + ${p.extra.toFixed(decimals)} extra" data-l="${esc(p.label)}" x="${x}" y="${topY}" width="${barW}" height="${eH}" rx="4"></rect>`;
+    }
+    if(showCapLabels) svg+=`<text class="${capLabelClass}" x="${x+barW/2}" y="${topY-5}" text-anchor="middle">${vLabel}${p.extra>0?'+'+p.extra.toFixed(decimals):''}</text>`;
     if(i%labelEvery===0 || i===n-1) svg+=`<text class="x-label" x="${x+barW/2}" y="${h-8}" text-anchor="middle">${esc(p.label)}</text>`;
   });
+  if(points.some(p=>p.cost!==undefined)){
+    // daily spend line on its own scale, drawn over the bars
+    const cmax=Math.max(...points.map(p=>p.cost||0),1), plotH=h-padT-padB-14;
+    const pt=(p,i)=>[startX+i*(barW+barGap)+barW/2, baseY-((p.cost||0)/cmax)*plotH];
+    svg+=`<polyline class="cost-line" points="${points.map((p,i)=>pt(p,i).join(',')).join(' ')}"></polyline>`;
+    points.forEach((p,i)=>{const [cx,cy]=pt(p,i); svg+=`<circle class="cost-dot" cx="${cx}" cy="${cy}" r="3"><title>${esc(p.label)}: spend ${(p.cost||0).toFixed(0)}</title></circle>`;});
+  }
   svg+=`</svg>`;
   container.innerHTML=svg;
   container.querySelectorAll('.bar').forEach(bar=>{
@@ -1021,6 +1105,67 @@ function renderBarChart(container, points, opts){
     bar.addEventListener('pointermove',show);
     bar.addEventListener('pointerleave',hideTip);
     bar.addEventListener('pointerdown',e=>{e.stopPropagation();show(e);});
+  });
+}
+
+/* Combo chart: stacked bars (counted + extra) with a daily-spend line on a right-hand axis.
+   Used by the Conversions-by-day card when a client has extra (not counted) actions (points carry v, extra, cost). */
+function niceStep(max, ticks){
+  const raw=max/ticks, mag=Math.pow(10,Math.floor(Math.log10(raw||1))), f=raw/mag;
+  return (f<=1?1:f<=2?2:f<=5?5:10)*mag;
+}
+function renderComboChart(container, points, opts){
+  const n=points.length, cu=opts.costUnit||'';
+  const isMobile=window.matchMedia('(max-width:760px)').matches;
+  const h=250, padL=30, padR=cu?48:12, padT=14, padB=30;
+  const availPx=container.clientWidth||320;
+  const w=isMobile?Math.max(availPx, n*24+padL+padR):560;
+  const plotW=w-padL-padR, plotH=h-padT-padB, baseY=padT+plotH;
+  const slot=plotW/n, barW=Math.max(8,Math.min(20,slot*0.62));
+  const maxC=Math.max(...points.map(p=>p.v+(p.extra||0)),1);
+  const stepC=niceStep(maxC,4), topC=Math.ceil(maxC/stepC)*stepC;
+  const hasCost=points.some(p=>p.cost!==undefined);
+  const maxS=Math.max(...points.map(p=>p.cost||0),1);
+  const stepS=niceStep(maxS,4), topS=Math.ceil(maxS/stepS)*stepS;
+  const yC=v=>baseY-(v/topC)*plotH, yS=v=>baseY-(v/topS)*plotH;
+  const cx=i=>padL+slot*i+slot/2;
+  const labelEvery=n<=10?1:Math.ceil(n/9);
+  let svg=`<svg class="combo-chart" viewBox="0 0 ${w} ${h}" width="${isMobile?w:'100%'}" height="${h}">`;
+  for(let t=0;t<=topC+1e-9;t+=stepC){
+    const y=yC(t);
+    svg+=`<line class="cg-grid${t===0?' cg-base':''}" x1="${padL}" x2="${w-padR}" y1="${y}" y2="${y}"></line>`;
+    svg+=`<text class="cg-tick" x="${padL-8}" y="${y+3.5}" text-anchor="end">${t}</text>`;
+  }
+  if(hasCost){
+    for(let t=0;t<=topS+1e-9;t+=stepS){
+      svg+=`<text class="cg-tick cg-tick-cost" x="${w-padR+8}" y="${yS(t)+3.5}" text-anchor="start">${t}</text>`;
+    }
+  }
+  points.forEach((p,i)=>{
+    const x=cx(i)-barW/2, e=p.extra||0, tot=p.v+e;
+    const hv=(p.v/topC)*plotH, he=(e/topC)*plotH;
+    if(p.v>0) svg+=`<rect class="cg-bar" x="${x}" y="${baseY-hv}" width="${barW}" height="${hv}" rx="3"></rect>`;
+    if(e>0) svg+=`<rect class="cg-extra" x="${x}" y="${baseY-hv-he-(p.v>0?1:0)}" width="${barW}" height="${he}" rx="3"></rect>`;
+    if(tot>0) svg+=`<text class="cg-total" x="${cx(i)}" y="${baseY-hv-he-(p.v>0&&e>0?1:0)-6}" text-anchor="middle">${Math.round(tot)}</text>`;
+    if(i%labelEvery===0||i===n-1) svg+=`<text class="cg-x" x="${cx(i)}" y="${h-10}" text-anchor="middle">${esc(p.label)}</text>`;
+  });
+  if(hasCost){
+    svg+=`<polyline class="cg-line" points="${points.map((p,i)=>cx(i)+','+yS(p.cost||0)).join(' ')}"></polyline>`;
+    points.forEach((p,i)=>{svg+=`<circle class="cg-dot" cx="${cx(i)}" cy="${yS(p.cost||0)}" r="3"></circle>`;});
+  }
+  points.forEach((p,i)=>{  // full-height hit area per day for hover / tap
+    const txt=`${p.v.toFixed(0)} counted`+((p.extra||0)>0?` + ${p.extra.toFixed(0)} extra actions`:'')+(hasCost?` · spend ${Math.round(p.cost||0)} ${cu}`:'');
+    svg+=`<rect class="cg-hit" data-v="${esc(txt)}" data-l="${esc(p.label)}" x="${padL+slot*i}" y="${padT}" width="${slot}" height="${plotH}"></rect>`;
+  });
+  svg+=`</svg>`;
+  const legend=`<div class="cg-legend"><span><i class="lg-bar"></i>Counted conversions</span><span><i class="lg-extra"></i>Extra actions (not counted)</span>${hasCost?`<span><i class="lg-line"></i>Daily ad spend, ${esc(cu)} (right axis)</span>`:''}</div>`;
+  container.style.overflowX='';
+  container.innerHTML=legend+`<div class="cg-scroll" style="${isMobile?'overflow-x:auto;-webkit-overflow-scrolling:touch;':''}">${svg}</div>`;
+  container.querySelectorAll('.cg-hit').forEach(el=>{
+    const show=e=>showTip(e, el.dataset.v, el.dataset.l);
+    el.addEventListener('pointermove',show);
+    el.addEventListener('pointerleave',hideTip);
+    el.addEventListener('pointerdown',e=>{e.stopPropagation();show(e);});
   });
 }
 
@@ -1037,11 +1182,28 @@ function clientHealthChip(c){
   return statusChip(latest.status);
 }
 
+/* ---------- Meta-only clients (no Google pulse-check): fall back to the Meta Ads snapshot
+   so the existing budget-meter / issue-list widgets work the same for them. ---------- */
+function effPulse(c){ return c.pulse || c.meta_pulse; }
+
 /* ---------- pulse check: budget pacing meter + conversion flags ---------- */
 function budgetMeterClass(budget){
   if(!budget || budget.status==='unconfigured') return 'na';
   if(budget.status==='ok') return 'good';
   return budget.direction==='over-pacing' ? 'crit' : 'warn';
+}
+function subBudgetTilesHtml(budget){
+  const subs = budget.sub_budgets;
+  if(!subs || !subs.length) return '';
+  const tick = Math.min(budget.expected_pct,100);
+  const cycRem = budget.days_total - budget.days_elapsed;
+  return `<div class="sub-tiles">` + subs.map(s=>{
+    const cls = s.status==='ok' ? 'good' : (s.delta>0 ? 'crit' : 'warn');
+    const rem=(s.days_left!==null&&s.days_left!==undefined)?s.days_left:cycRem;  // sub-budget with its own end date uses its own days left
+    return `<div class="sub-tile"><div class="st-name">${esc(s.name)}</div>
+      <div class="meter-track"><div class="meter-fill ${cls}" style="width:${Math.min(s.pct,100)}%"></div><div class="meter-tick" style="left:${(s.days_left!==null&&s.days_left!==undefined)?Math.min(Math.max(s.pct-s.delta,0),100):tick}%"></div></div>
+      <div class="st-nums"><span><b>${s.spent.toLocaleString()}</b> / ${s.budget.toLocaleString()} ${budget.currency}</span><span><b>${s.pct}%</b> (${s.delta>0?'+':''}${s.delta} pp)</span></div>${s.conversions!==null&&s.conversions!==undefined?`<div class="st-nums"><span>Conversions <b>${(Math.round(s.conversions*10)/10).toLocaleString()}</b></span><span>${s.conversions>0?`Cost / conv. <b>${Math.round(s.spent/s.conversions).toLocaleString()}</b> ${budget.currency}`:'no conversions yet'}</span></div>`:''}${s.conv_value!==null&&s.conv_value!==undefined?`<div class="st-nums"><span>Conv. value <b>${Math.round(s.conv_value).toLocaleString()}</b> ${budget.currency}</span><span>ROAS <b>${s.spent>0?(s.conv_value/s.spent).toFixed(2):'-'}</b></span></div>`:''}${rem>0&&s.yesterday!==null&&s.yesterday!==undefined?`<div class="st-nums"><span>Yesterday <b>${Math.round(s.yesterday).toLocaleString()}</b>/day</span><span>Needed <b>${Math.round(Math.max(s.budget-s.spent,0)/rem).toLocaleString()}</b>/day (${rem}d left)</span></div>`:''}</div>`;
+  }).join('') + `</div>`;
 }
 function budgetMeterHtml(budget, big){
   if(!budget || budget.status==='unconfigured'){
@@ -1054,13 +1216,77 @@ function budgetMeterHtml(budget, big){
   const track = `<div class="meter-track"><div class="meter-fill ${cls}" style="width:${fillPct}%"></div><div class="meter-tick" style="left:${tickPct}%"></div></div>`;
   if(big){
     return `<div class="pulse-meter-big">
-      <div class="meter-label"><span>Monthly budget pacing</span><b>${budget.actual_pct}% used</b></div>
+      <div class="meter-label"><span>${budget.cycle?`Cycle budget pacing (${esc(budget.cycle.from)} - ${esc(budget.cycle.to)})`:'Monthly budget pacing'}</span><b>${budget.actual_pct}% used</b></div>
       ${track}
       <div class="meter-nums"><span><b>${budget.mtd_spend.toLocaleString()}</b> / ${budget.monthly_budget.toLocaleString()} ${budget.currency}</span><span>expected ~${budget.expected_pct}% (${budget.days_elapsed}/${budget.days_total}d elapsed)</span></div>
       ${paceRecommendationHtml(budget)}
+      ${subBudgetTilesHtml(budget)}
     </div>`;
   }
-  return `<div class="cc-pulse"><div class="meter-label"><span>Budget (MTD)</span><b>${budget.actual_pct}%</b></div>${track}</div>`;
+  return `<div class="cc-pulse"><div class="meter-label"><span>Budget (MTD)</span><b>${budget.actual_pct}%</b></div>${track}<div class="meter-nums"><span><b>${fmtMoney(budget.mtd_spend)}</b> / ${fmtMoney(budget.monthly_budget)} ${esc(budget.currency)}</span></div></div>`;
+}
+/* ---------- Meta Ads: manual snapshot card (no scripted automation yet, clients/<slug>/data/meta_pulse.json) ---------- */
+/* Overview: combined budget card for clients that run Google Ads + Meta Ads (totals per currency, no FX conversion) */
+function budgetTotalsCardHtml(c){
+  if(c.archived) return '';
+  const g=c.pulse && c.pulse.budget, m=c.meta_pulse && c.meta_pulse.budget;
+  const ok=b=>b && b.monthly_budget!==undefined && b.status!=='unconfigured';
+  if(!ok(g) || !ok(m)) return '';
+  const line=(label,b)=>`<div class="meta-row"><span>${label}</span><b>${fmtMoney(b.mtd_spend)} / ${fmtMoney(b.monthly_budget)} ${esc(b.currency)}</b></div>`;
+  const cur={};
+  [g,m].forEach(b=>{const k=b.currency; cur[k]=cur[k]||{spend:0,budget:0}; cur[k].spend+=b.mtd_spend; cur[k].budget+=b.monthly_budget;});
+  const tot=Object.keys(cur).map(k=>`${fmtMoney(cur[k].budget)} ${esc(k)}`).join(' + ');
+  const spent=Object.keys(cur).map(k=>`${fmtMoney(cur[k].spend)} ${esc(k)}`).join(' + ');
+  return `<div class="chart-card status-card" style="margin-top:16px;">
+    <div class="sc-head"><h4>Total monthly budget</h4></div>
+    <div class="kpi-value" style="margin:6px 0 2px;">${tot}</div>
+    <div class="pulse-sub">Spent so far: ${spent}</div>
+    <div style="margin-top:12px;">${line(googleAdsIconSvg()+' Google Ads',g)}${line(metaAdsIconSvg()+' Meta Ads',m)}</div>
+    <div class="pulse-sub" style="margin-top:8px;color:var(--muted);">Google and Meta budgets are in different currencies, so they are shown separately (no conversion).</div>
+  </div>`;
+}
+/* Overview: last year's sales per day vs Google Ads spend (clients/<slug>/data/daily_sales_ly.json), for budget planning */
+function metaAdsCardHtml(c){
+  const mp = c.meta_pulse;
+  if(!mp) return '';
+  const rows = (mp.campaigns||[]).map(cp=>
+    `<div class="meta-row"><span>${esc(cp.name)}</span><b>${fmtMoney(cp.spend)} ${mp.budget.currency}${cp.results!=null?' · '+cp.results+' '+esc(cp.result_label||'results'):''}</b></div>`
+  ).join('');
+  return `<div class="chart-card status-card" style="margin-top:16px;">
+    <div class="sc-head"><h4>${metaAdsIconSvg()}Meta Ads${mp.date?` · snapshot ${fmtDay(mp.date)}`:''}</h4></div>
+    ${miniBudgetMeterHtml(mp.budget)}
+    ${dailyLandHtml(mp.budget) || ''}
+    ${mp.conversion_summary?`<div class="pulse-sub" style="margin-top:8px;">${esc(mp.conversion_summary)}</div>`:''}
+    ${rows?`<div class="section-title" style="margin-top:14px;font-size:13px;">Active campaigns</div>${rows}`:''}
+    <div class="pulse-sub" style="margin-top:10px;color:var(--muted);">Snapshot pulled through the Meta Ads connector. Run /update-dashboard to refresh it.${mp.note?' '+esc(mp.note):''}</div>
+  </div>`;
+}
+/* Meta Ads daily charts (same style as the Google Ads "by day" charts), data = meta_pulse.trend */
+function metaChartsHtml(c){
+  const t = c.meta_pulse && c.meta_pulse.trend;
+  if(!t || !t.length) return '';
+  return `<div class="chart-row" style="margin-top:16px;margin-bottom:24px;">
+    <div class="chart-card"><h4>${metaAdsIconSvg()}Meta Ads - Conversion value by day</h4><div class="cc-sub">This month, excluding today</div><div id="meta-chart-value"></div></div>
+    <div class="chart-card"><h4>${metaAdsIconSvg()}Meta Ads - ROAS by day</h4><div class="cc-sub">Conversion value ÷ spend</div><div id="meta-chart-roas"></div></div></div>`;
+}
+function renderMetaCharts(c){
+  const mp=c.meta_pulse, t=mp&&mp.trend;
+  if(!t||!t.length) return;
+  const cur=(mp.budget&&mp.budget.currency)||'';
+  const v=document.getElementById('meta-chart-value'), r=document.getElementById('meta-chart-roas');
+  if(v) renderBarChart(v, t.map(d=>({v:d.conv_value||0, label:d.date})), {unit:cur, decimals:0, forceCapLabels:true});
+  if(r) renderBarChart(r, t.map(d=>({v:d.roas||0, label:d.date})), {unit:'ROAS', decimals:2, forceCapLabels:true});
+}
+function metaMonthComparisonHtml(c){
+  const mc = c.meta_pulse && c.meta_pulse.month_comparison;
+  if(!mc) return '';
+  const money = v => `${fmtMoney(v)} ${mc.currency||''}`;
+  const tiles = mcTile('Revenue', mc.last_revenue, mc.this_revenue, money, true, mc)
+    + mcTile('ROAS', mc.last_roas||0, mc.this_roas||0, v=>v.toFixed(2), true, mc)
+    + mcTile('Cost', mc.last_cost, mc.this_cost, money, null, mc);
+  return `<div class="chart-card" style="margin-top:16px;"><h4>${metaAdsIconSvg()}Meta Ads - Month vs. month</h4>
+    <div class="cc-sub">Same days of the month: ${mc.this_from} to ${mc.this_to} vs. ${mc.last_from} to ${mc.last_to}. Green = better, red = worse, purple = spend (neutral).</div>
+    <div class="mc-grid">${tiles}</div></div>`;
 }
 function paceRecommendationHtml(budget){
   const rec = budget.pace_recommendation;
@@ -1083,8 +1309,9 @@ function convFlagsChip(pulse){
   return `<span class="status-chip crit"><span class="sdot"></span>${n} conv. flag${n>1?'s':''}</span>`;
 }
 function pulseFreshnessChip(c){
-  if(!c.pulse || !c.pulse.date) return `<span class="status-chip warn"><span class="sdot"></span>No pulse-check on record</span>`;
-  const days = Math.floor((NOW - new Date(c.pulse.date+'T00:00:00')) / 86400000);
+  const ep = effPulse(c);
+  if(!ep || !ep.date) return `<span class="status-chip warn"><span class="sdot"></span>No pulse-check on record</span>`;
+  const days = Math.floor((NOW - new Date(ep.date+'T00:00:00')) / 86400000);
   if(days<=1) return `<span class="status-chip good"><span class="sdot"></span>Up to date</span>`;
   return `<span class="status-chip warn"><span class="sdot"></span>${days}d since last check</span>`;
 }
@@ -1094,12 +1321,14 @@ function archivedNote(c){
 }
 function statusCardHtml(c){
   if(c.archived) return `<div class="chart-card status-card"><h4>Status</h4><div class="iss-list">${archivedNote(c)}</div></div>`;
-  const p=c.pulse;
+  const p=effPulse(c);
+  const platformIcon = c.pulse ? googleAdsIconSvg() : (c.meta_pulse ? metaAdsIconSvg() : '');
   return `<div class="chart-card status-card">
-    <div class="sc-head"><h4>Status today</h4>${p?`<button class="btn-d" data-goto="daily-check">Open Daily Check →</button>`:''}</div>
+    <div class="sc-head"><h4>${platformIcon}Status today</h4>${c.pulse?`<button class="btn-d" data-goto="daily-check">Open Daily Check →</button>`:''}</div>
     ${issuesHtml(c,false)}
     ${miniBudgetHtml(c)}
     ${(p && p.budget && dailyLandHtml(p.budget)) || ''}
+    ${(p && p.budget && p.budget.sub_budgets) ? `<div class="is-title" style="margin-top:16px;">By campaign category</div><div class="cc-sub">Spend vs budget per category. The tick marks where spend should be today.</div>${subBudgetTilesHtml(p.budget)}` : ''}
   </div>`;
 }
 /* "Daily spend to land on budget": yesterday's spend vs. the daily spend needed for the rest of the month.
@@ -1123,11 +1352,11 @@ function pulseCardHtml(c){
     : `<div class="conv-flag-empty">No conversion anomalies in the latest check.</div>`;
   const chartsHtml = c.business_type === 'ecommerce'
     ? `<div class="pulse-charts">
-        <div class="chart-card pulse-chart-card"><h4>Conversion value by day (MTD)</h4><div class="cc-sub">Excludes today (partial day)<span class="tap-hint"> · Tap a bar for the value</span></div><div id="pulse-chart-value"></div></div>
-        <div class="chart-card pulse-chart-card"><h4>ROAS by day (MTD)</h4><div class="cc-sub">Conversion value ÷ cost<span class="tap-hint"> · Tap a bar for the value</span></div><div id="pulse-chart-roas"></div></div>
+        <div class="chart-card pulse-chart-card"><h4>Conversion value by day (MTD)${c.conv_value_by_conv_time?' (by conv. time)':''}</h4><div class="cc-sub">Excludes today (partial day)<span class="tap-hint"> · Tap a bar for the value</span></div><div id="pulse-chart-value"></div></div>
+        <div class="chart-card pulse-chart-card"><h4>ROAS by day (MTD)${c.conv_value_by_conv_time?' (by conv. time)':''}</h4><div class="cc-sub">Conversion value ÷ cost<span class="tap-hint"> · Tap a bar for the value</span></div><div id="pulse-chart-roas"></div></div>
       </div>`
     : `<div class="pulse-charts">
-        <div class="chart-card pulse-chart-card"><h4>Conversions by day (MTD)</h4><div class="cc-sub">Excludes today (partial day)<span class="tap-hint"> · Tap a bar for the value</span></div><div id="pulse-chart-conv"></div></div>
+        <div class="chart-card pulse-chart-card"><h4>Conversions by day (MTD)</h4><div class="cc-sub">Excludes today (partial day)<span class="tap-hint"> · Tap a bar for the value</span></div><div id="pulse-chart-conv"></div>${(c.pulse&&c.pulse.conversion_note)?`<div class="cc-sub" style="margin-top:8px;font-size:12px;">Counted: ${esc(c.pulse.conversion_note)}</div>`:''}</div>
       </div>`;
   return `<div class="pulse-card"><h4>Pulse Check — ${p.date}</h4>
     <div class="pulse-sub" style="margin-bottom:10px;">${pulseFreshnessChip(c)}</div>
@@ -1150,7 +1379,7 @@ function renderPulseCharts(c){
     if(roasEl) renderBarChart(roasEl, p.trend.map(d=>({v:d.roas||0, label:d.date})), {unit:'ROAS', decimals:2, forceCapLabels:true});
   } else {
     const convEl = document.getElementById('pulse-chart-conv');
-    if(convEl) renderBarChart(convEl, p.trend.map(d=>({v:d.conv||0, label:d.date})), {unit:'conv', decimals:1, forceCapLabels:true});
+    if(convEl) renderBarChart(convEl, p.trend.map(d=>({v:d.conv||0, extra:d.extra||0, cost:d.cost, label:d.date})), {unit:'conv', decimals:1, forceCapLabels:true, costUnit:currency});
   }
 }
 
@@ -1246,10 +1475,11 @@ function monthComparisonHtml(c){
   } else {
     const lc = mc.last_conversions||0, tc = mc.this_conversions||0;
     tiles = mcTile('Conversions', lc, tc, v=>v.toFixed(0), true, mc)
-      + (lc && tc ? mcTile('Cost per conversion', mc.last_cost/lc, mc.this_cost/tc, money, false, mc) : '')
+      // shown whenever this month has conversions; a client with none last month shows '-' for last month
+      + (tc ? mcTile('Cost per conversion', lc ? mc.last_cost/lc : 0, mc.this_cost/tc, v => v ? money(v) : '-', false, mc) : '')
       + mcTile('Cost', mc.last_cost, mc.this_cost, money, null, mc);
   }
-  return `<div class="chart-card"><h4>Month vs. month</h4>
+  return `<div class="chart-card"><h4>${googleAdsIconSvg()}Month vs. month</h4>
     <div class="cc-sub">Same days of the month: ${mc.this_from} to ${mc.this_to} vs. ${mc.last_from} to ${mc.last_to}. Green = better, red = worse, purple = spend (neutral).</div>
     <div class="mc-grid">${tiles}</div></div>`;
 }
@@ -1337,7 +1567,7 @@ function renderDailyCheckTab(c, body){
   const holidayHtml = p.holiday_note ? `<div class="pulse-sub" style="margin-top:6px;color:var(--warn);">${esc(p.holiday_note)}</div>` : '';
   const age = pulseAgeDays(c);
   const headerHtml = `<div class="chart-card status-card">
-      <div class="sc-head"><h4>Daily check · ${fmtDay(p.date)}</h4><span class="pulse-sub">${age===0?'ran today':age===1?'ran yesterday':`ran ${age} days ago`} at ${p.run_at.slice(11,16)} · read-only, nothing was changed</span></div>
+      <div class="sc-head"><h4>${googleAdsIconSvg()}Daily check · ${fmtDay(p.date)}</h4><span class="pulse-sub">${age===0?'ran today':age===1?'ran yesterday':`ran ${age} days ago`} at ${p.run_at.slice(11,16)} · read-only, nothing was changed</span></div>
       ${c.archived ? `<div class="iss-list">${archivedNote(c)}</div>` : issuesHtml(c,false)}
       ${h ? `<div class="pulse-sub" style="margin-top:12px;">Compares the last ${h.check_days} days (${fmtDay(h.check_from)} to ${fmtDay(h.check_to)}) with the ${h.baseline_days} days before (${fmtDay(h.baseline_from)} to ${fmtDay(h.baseline_to)}).</div>` : ''}
       ${holidayHtml}
@@ -1362,6 +1592,7 @@ function renderDailyCheckTab(c, body){
   const sec1Html = `<div class="chart-card">
       <h4>Conversions</h4>
       <div class="cc-sub">${p.conversion_summary ? esc(p.conversion_summary) : ''}</div>
+      ${p.conversion_note ? `<div class="cc-sub" style="margin-top:4px;">Counted: ${esc(p.conversion_note)}</div>` : ''}
       ${convRows}
     </div>`;
 
@@ -1380,7 +1611,7 @@ function renderDailyCheckTab(c, body){
       {lbl:'Actually spent', sub:`month to date (${bud.actual_pct}%)`, v:bud.mtd_spend, cls:'now ' + paceCls, unit:' ' + cur},
     ], paceBadge);
     const dailyHtml = dailyLandHtml(bud) || paceRecommendationHtml(bud);
-    pacingHtml = `<div class="cmp-item ${bud.status==='flag'?'is-flag':''}"><div class="cmp-head"><div class="cf-campaign"><span class="cmp-name">Monthly budget: ${fmtMoney(bud.monthly_budget)} ${cur}</span></div>${pace.badge}</div>${pace.html}</div>${dailyHtml}`;
+    pacingHtml = `<div class="cmp-item ${bud.status==='flag'?'is-flag':''}"><div class="cmp-head"><div class="cf-campaign"><span class="cmp-name">${bud.sub_budgets?`Total ${bud.cycle?'cycle ('+esc(bud.cycle.from)+' - '+esc(bud.cycle.to)+')':'month'} budget`:'Monthly budget'}: ${fmtMoney(bud.monthly_budget)} ${cur}</span></div>${pace.badge}</div>${pace.html}</div>${dailyHtml}`;
   }
   const isRows = [...(p.impression_share||[])].sort((a,b)=>(b.lost_budget+b.lost_rank)-(a.lost_budget+a.lost_rank));
   const isHtml = isRows.length
@@ -1428,11 +1659,11 @@ function renderDailyCheckTab(c, body){
   const chartsHtml = p.trend && p.trend.some(d=>(d.conv||0)>0||(d.conv_value||0)>0)
     ? (c.business_type === 'ecommerce'
       ? `<div class="pulse-charts">
-          <div class="chart-card pulse-chart-card"><h4>Conversion value by day (MTD)</h4><div class="cc-sub">Excludes today (partial day)<span class="tap-hint"> · Tap a bar for the value</span></div><div id="dc-chart-value"></div></div>
-          <div class="chart-card pulse-chart-card"><h4>ROAS by day (MTD)</h4><div class="cc-sub">Conversion value ÷ cost<span class="tap-hint"> · Tap a bar for the value</span></div><div id="dc-chart-roas"></div></div>
+          <div class="chart-card pulse-chart-card"><h4>Conversion value by day (MTD)${c.conv_value_by_conv_time?' (by conv. time)':''}</h4><div class="cc-sub">Excludes today (partial day)<span class="tap-hint"> · Tap a bar for the value</span></div><div id="dc-chart-value"></div></div>
+          <div class="chart-card pulse-chart-card"><h4>ROAS by day (MTD)${c.conv_value_by_conv_time?' (by conv. time)':''}</h4><div class="cc-sub">Conversion value ÷ cost<span class="tap-hint"> · Tap a bar for the value</span></div><div id="dc-chart-roas"></div></div>
         </div>`
       : `<div class="pulse-charts">
-          <div class="chart-card pulse-chart-card"><h4>Conversions by day (MTD)</h4><div class="cc-sub">Excludes today (partial day)<span class="tap-hint"> · Tap a bar for the value</span></div><div id="dc-chart-conv"></div></div>
+          <div class="chart-card pulse-chart-card"><h4>Conversions by day (MTD)</h4><div class="cc-sub">Excludes today (partial day)<span class="tap-hint"> · Tap a bar for the value</span></div><div id="dc-chart-conv"></div>${(c.pulse&&c.pulse.conversion_note)?`<div class="cc-sub" style="margin-top:8px;font-size:12px;">Counted: ${esc(c.pulse.conversion_note)}</div>`:''}</div>
         </div>`)
     : '';
 
@@ -1470,7 +1701,7 @@ function renderDailyCheckTab(c, body){
       if(roasEl) renderBarChart(roasEl, p.trend.map(d=>({v:d.roas||0, label:d.date})), {unit:'ROAS', decimals:2, forceCapLabels:true});
     } else {
       const convEl = document.getElementById('dc-chart-conv');
-      if(convEl) renderBarChart(convEl, p.trend.map(d=>({v:d.conv||0, label:d.date})), {unit:'conv', decimals:1, forceCapLabels:true});
+      if(convEl) renderBarChart(convEl, p.trend.map(d=>({v:d.conv||0, extra:d.extra||0, cost:d.cost, label:d.date})), {unit:'conv', decimals:1, forceCapLabels:true, costUnit:currency});
     }
   }
 }
@@ -1542,16 +1773,16 @@ function renderHome(){
   const dClean = (cThis!==null && cPrior!==null) ? cThis-cPrior : null;
   const daily = dailyBuckets(7);
 
+  const sitesDown = DATA.clients.filter(c=>!c.archived && c.site && !c.site.last.ok);
   const kpiRow=document.getElementById('kpi-row');
   const cards = [
     {label:'Active clients', value:DATA.summary.total_clients, delta:null},
     {label:'Reports (7d)', value:thisWeek.length, delta:`${dReports>=0?'+':''}${dReports} vs prior 7d`, dir: dReports===0?null:(dReports>0?'up':'down'), spark: daily.map(b=>b.reports)},
     {label:'Negated (7d)', value:sum(thisWeek,r=>r.stats.negated||0), delta:`${dNegated>=0?'+':''}${dNegated} vs prior 7d`, dir: dNegated===0?null:(dNegated>0?'up':'down'), spark: daily.map(b=>b.negated)},
-    {label:'Clean audits (7d)', value: cThis!==null?cThis+'%':'-', delta: dClean!==null?`${dClean>=0?'+':''}${dClean}pt vs prior 7d`:'no prior data', dir: dClean===null||dClean===0?null:(dClean>0?'up':'down')},
-    {label:'Changes logged (all time)', value:DATA.summary.total_changes, delta:null}
+    {label:'Websites down', value:sitesDown.length, delta: sitesDown.length?sitesDown.map(c=>c.name||c.slug).join(', '):'all up', dir: sitesDown.length?'down':null, tone: sitesDown.length?'crit':null}
   ];
   cards.forEach(k=>{
-    const card=document.createElement('div');card.className='kpi-card';
+    const card=document.createElement('div');card.className='kpi-card'+(k.tone?' tone-'+k.tone:'');
     const deltaHtml = k.delta ? `<span class="kpi-delta ${k.dir||''}">${k.dir==='up'?'▲ ':k.dir==='down'?'▼ ':''}${k.delta}</span>` : '';
     card.innerHTML=`<div class="kpi-label">${k.label}</div>
       <div class="kpi-value-row"><span class="kpi-value">${k.value}</span>${deltaHtml}</div>
@@ -1564,29 +1795,71 @@ function renderHome(){
     const grid=document.getElementById(c.archived?'card-grid-archived':'card-grid');
     const card=document.createElement('div');card.className='client-card'+(c.archived?' archived':'');
     card.innerHTML=`<div class="cc-head">${avatarHtml(c)}
-        <div><h3>${esc(c.name)}</h3><div class="dom">${c.domain?esc(c.domain):(c.customer_id||'')}</div></div></div>
+        <div><h3>${esc(c.name)}</h3><div class="dom">${c.domain?esc(c.domain):(c.customer_id||'')}</div></div>${siteIconHtml(c)}</div>
       ${clientHealthChip(c)}
-      <div class="row"><span>Reports</span><b>${c.report_count}</b></div>
       <div class="row"><span>Last audit</span><b>${c.latest_report_date||'-'}</b></div>
       <div class="row"><span>Negated (7d)</span><b>${c.recent_negated}</b></div>
       <div class="row"><span>Last pulse-check</span>${pulseFreshnessChip(c)}</div>
-      ${c.pulse ? budgetMeterHtml(c.pulse.budget, false) : ''}
+      ${effPulse(c) ? budgetMeterHtml(effPulse(c).budget, false) : ''}
       ${monthComparisonCardRows(c)}
-      <div class="cc-conv-row"><span>Conversions</span>${convFlagsChip(c.pulse)}</div>`;
+      <div class="cc-conv-row"><span>Conversions</span>${convFlagsChip(effPulse(c))}</div>`;
     card.onclick=()=>{currentSlug=c.slug;currentTab='overview';render();};
     grid.appendChild(card);
   });
 }
 
+/* ---------- website status (scripts/common/site_check.py) ---------- */
+function siteState(c){ return !c.site ? 'na' : (c.site.last.ok ? 'up' : 'down'); }
+function siteIconHtml(c){
+  if(!c.domain) return '';
+  const st=siteState(c), l=c.site&&c.site.last;
+  const tip = st==='na' ? 'Website not checked yet' : st==='up' ? `Website is up (HTTP ${l.status}), checked ${l.t.replace('T',' ').slice(0,16)}` : `WEBSITE DOWN: ${l.error||('HTTP '+l.status)}, checked ${l.t.replace('T',' ').slice(0,16)}`;
+  return `<span class="site-ico ${st}" title="${esc(tip)}" aria-label="${esc(tip)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>`;
+}
+function renderSiteTab(c, body){
+  const s=c.site;
+  if(!c.domain){ body.innerHTML=`<div class="empty">This client has no website domain in the registry.</div>`; return; }
+  if(!s){ body.innerHTML=`<div class="empty">No website check has run for ${esc(c.domain)} yet. It runs with the Daily Check and every dashboard rebuild.</div>`; return; }
+  const l=s.last, up=l.ok;
+  const chip = up ? `<span class="status-chip good"><span class="sdot"></span>Website is up</span>` : `<span class="status-chip crit"><span class="sdot"></span>Website is down</span>`;
+  const when=t=>t.replace('T',' ').slice(0,16);
+  body.innerHTML=`<div class="chart-card status-card">
+      <div class="sc-head"><h4>${siteIconHtml(c)}&nbsp; ${esc(s.domain)}</h4>${chip}</div>
+      <div class="pulse-sub">${up?`Answered HTTP ${l.status} in ${l.ms} ms`:`Not reachable: ${esc(l.error||('HTTP '+l.status))}`} · last check ${when(l.t)}${l.note?` · ${esc(l.note)}`:''}</div>
+      ${up?'':`<div class="pulse-sub" style="margin-top:6px;color:var(--crit);">Ads are sending paid clicks to a page that does not open. Contact the site's hosting.</div>`}
+      <div class="site-stats"><div><b>${s.uptime_pct}%</b>up in the last ${s.total} checks (30 days)</div>
+        <div><b>${s.last_down?when(s.last_down):'never'}</b>last time it was down</div></div>
+    </div>
+    <div class="chart-card"><h4>Latest 5 checks</h4>
+      <table class="site-table"><thead><tr><th>When</th><th>Result</th><th>HTTP</th><th>Time</th><th>Detail</th></tr></thead><tbody>
+      ${s.checks.map(x=>`<tr><td>${when(x.t)}</td><td><span class="status-chip ${x.ok?'good':'crit'}"><span class="sdot"></span>${x.ok?'Up':'Down'}</span></td><td>${x.status||'-'}</td><td>${x.ms} ms</td><td>${esc(x.error||x.note||'')}</td></tr>`).join('')}
+      </tbody></table></div>
+    <div class="chart-card"><h4>Outages (last 30 days)</h4>
+      ${(s.outages&&s.outages.length)?`<table class="site-table"><thead><tr><th>When</th><th>HTTP</th><th>Detail</th></tr></thead><tbody>${s.outages.map(x=>`<tr><td>${when(x.t)}</td><td>${x.status||'-'}</td><td>${esc(x.error||x.note||'')}</td></tr>`).join('')}</tbody></table>`:'<div class="pulse-sub">No outages in the last 30 days.</div>'}
+    </div>`;
+}
+
 /* ---------- client health: one list of plain-language issues, used everywhere ---------- */
 function fmtDay(d){ const x=new Date(d+'T00:00:00'); return x.getDate()+' '+x.toLocaleDateString('en-GB',{month:'short'}); }
-function pulseAgeDays(c){ return (c.pulse && c.pulse.date) ? Math.floor(daysAgo(c.pulse.date)) : null; }
+function pulseAgeDays(c){ const ep=effPulse(c); return (ep && ep.date) ? Math.floor(daysAgo(ep.date)) : null; }
 function isAuditReport(r){ return r.type==='keywords_audit' || r.type==='pmax_audit' || r.type==='pmax_brand_generic_audit'; }
 function clientIssues(c){
   const out=[];
   if(c.archived) return out;
+  if(c.site && !c.site.last.ok) out.push({sev:'crit', txt:`Website ${c.domain} is not responding (${c.site.last.error||('HTTP '+c.site.last.status)})`, tab:'site'});
   const p=c.pulse;
-  if(!p){ out.push({sev:'warn', txt:'No pulse-check yet', tab:'daily-check'}); }
+  if(!p && c.meta_pulse){
+    // Meta-only client: no scripted automation yet, so just flag budget pacing from the manual snapshot.
+    const b=c.meta_pulse.budget;
+    if(b && b.status==='flag'){
+      const over=b.direction==='over-pacing';
+      out.push({sev: over?'crit':'warn',
+        txt: `Meta Ads ${over?'overspending':'underspending'}: ${b.actual_pct}% of budget used, ${b.expected_pct}% expected by now`, tab:'overview'});
+    }
+    const nConv=(c.meta_pulse.conversion_flags||[]).length;
+    if(nConv) out.push({sev:'crit', txt:`Meta Ads conversions dropped in ${nConv} campaign${nConv>1?'s':''}`, tab:'overview'});
+  }
+  else if(!p){ out.push({sev:'warn', txt:'No pulse-check yet', tab:'daily-check'}); }
   else {
     const age=pulseAgeDays(c);
     if(age>1) out.push({sev:'warn', txt:`Pulse-check is ${age} days old`, tab:'daily-check'});
@@ -1619,12 +1892,16 @@ function issuesHtml(c, clickable){
   if(!iss.length) return `<div class="iss-list"><div class="iss ok"><span class="idot"></span>All good, nothing needs attention</div></div>`;
   return `<div class="iss-list">${iss.map(i=>`<div class="iss ${i.sev}" ${clickable?`data-tab="${i.tab}"`:''}><span class="idot"></span>${esc(i.txt)}</div>`).join('')}</div>`;
 }
-function miniBudgetHtml(c){
-  const b=c.pulse && c.pulse.budget;
+function miniBudgetMeterHtml(b){
   if(!b || b.status==='unconfigured' || b.actual_pct===undefined) return `<div class="mb"><div class="mb-top"><span>Budget</span><b>not set</b></div></div>`;
   const cls=budgetMeterClass(b);
   return `<div class="mb"><div class="mb-top"><span>Budget</span><b>${b.actual_pct}% spent <em>/ ${b.expected_pct}% expected</em></b></div>
-    <div class="meter-track"><div class="meter-fill ${cls}" style="width:${Math.min(b.actual_pct,100)}%"></div><div class="meter-tick" style="left:${Math.min(b.expected_pct,100)}%"></div></div></div>`;
+    <div class="meter-track"><div class="meter-fill ${cls}" style="width:${Math.min(b.actual_pct,100)}%"></div><div class="meter-tick" style="left:${Math.min(b.expected_pct,100)}%"></div></div>
+    ${b.monthly_budget!==undefined?`<div class="meter-nums" style="margin-top:6px;"><span><b>${fmtMoney(b.mtd_spend)}</b> / ${fmtMoney(b.monthly_budget)} ${esc(b.currency)}</span></div>`:''}</div>`;
+}
+function miniBudgetHtml(c){
+  const ep=effPulse(c);
+  return miniBudgetMeterHtml(ep && ep.budget);
 }
 function mmChip(label, last, now, higherIsBetter){
   if(!last && !now) return '';
@@ -1652,10 +1929,11 @@ function auditFootHtml(c){
 function renderDetail(){
   const c=DATA.clients.find(x=>x.slug===currentSlug);
   const main=document.getElementById('main');
-  const tabs=['overview','daily-check','reports','negatives','scripts'];
+  const tabs=['overview','daily-check','site','reports','negatives','scripts'];
   const dcFlags = c.pulse ? c.pulse.total_flags : null;
   const labels={overview:'Overview',
     'daily-check':`Daily Check${dcFlags?` (${dcFlags})`:''}`,
+    site:`Website${c.site&&!c.site.last.ok?' (down)':''}`,
     reports:`Reports (${c.reports.length})`,negatives:`Negatives (${c.negatives_30d||0})`,scripts:`Scripts (${c.scripts.length})`};
   const linksHtml = c.links && Object.keys(c.links).length
     ? `<div class="quick-links">${Object.entries(c.links).map(([label,url])=>`<a class="link-chip" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join('')}</div>`
@@ -1678,11 +1956,11 @@ function renderDetail(){
     // no daily charts for archived clients (stale) or a month with nothing in it
     const conv = !c.archived && c.pulse && c.pulse.trend && c.pulse.trend.some(d=>(d.conv||0)>0 || (d.conv_value||0)>0);
     const charts = (c.business_type==='ecommerce'
-        ? (conv?`<div class="chart-card"><h4>Conversion value by day</h4><div class="cc-sub">This month, excluding today</div><div id="pulse-chart-value"></div></div>
-                 <div class="chart-card"><h4>ROAS by day</h4><div class="cc-sub">Conversion value ÷ spend</div><div id="pulse-chart-roas"></div></div>`:'')
-        : (conv?`<div class="chart-card"><h4>Conversions by day</h4><div class="cc-sub">This month, excluding today</div><div id="pulse-chart-conv"></div></div>`:''))
+        ? (conv?`<div class="chart-card"><h4>${googleAdsIconSvg()}Conversion value by day${c.conv_value_by_conv_time?' (by conv. time)':''}</h4><div class="cc-sub">This month, excluding today</div><div id="pulse-chart-value"></div></div>
+                 <div class="chart-card"><h4>${googleAdsIconSvg()}ROAS by day${c.conv_value_by_conv_time?' (by conv. time)':''}</h4><div class="cc-sub">Conversion value ÷ spend</div><div id="pulse-chart-roas"></div></div>`:'')
+        : (conv?`<div class="chart-card"><h4>${googleAdsIconSvg()}Conversions by day</h4><div class="cc-sub">This month, excluding today</div><div id="pulse-chart-conv"></div>${(c.pulse&&c.pulse.conversion_note)?`<div class="cc-sub" style="margin-top:8px;font-size:12px;">Counted: ${esc(c.pulse.conversion_note)}</div>`:''}</div>`:''))
       + `<div class="chart-card"><h4>Negatives added by the audit</h4><div class="cc-sub">${pts.length?`Last ${pts.length} audit days`:'No audits yet'}</div><div id="bar-chart"></div></div>`;
-    body.innerHTML = `${statusCardHtml(c)}${c.archived?'':monthComparisonHtml(c)}<div class="chart-row">${charts}</div>
+    body.innerHTML = `${statusCardHtml(c)}${budgetTotalsCardHtml(c)}${metaAdsCardHtml(c)}${metaMonthComparisonHtml(c)}${metaChartsHtml(c)}${c.archived?'':monthComparisonHtml(c)}<div class="chart-row">${charts}</div>
       <div class="section-title" style="margin-top:24px;">Client brief</div><div id="brief-slot"><div class="empty">Loading brief…</div></div>`;
     body.querySelectorAll('[data-goto]').forEach(el=>el.onclick=()=>{currentTab=el.dataset.goto;render();});
     loadClientData(c.slug).then(d=>{
@@ -1691,7 +1969,9 @@ function renderDetail(){
     }).catch(()=>{ const slot=document.getElementById('brief-slot'); if(slot) slot.innerHTML='<div class="empty">Could not load the brief.</div>'; });
     if(pts.length) renderBarChart(document.getElementById('bar-chart'), pts, {forceCapLabels:true});
     renderPulseCharts(c);
+    renderMetaCharts(c);
   } else if(currentTab==='daily-check'){renderDailyCheckTab(c,body);}
+  else if(currentTab==='site'){renderSiteTab(c,body);}
   else if(currentTab==='reports'){renderReports(c,body);}
   else if(currentTab==='negatives'){renderNegatives(c,body);}
   else{renderScripts(c,body);}
@@ -1779,7 +2059,7 @@ function renderNegatives(c, body){
       body.innerHTML=`<div class="empty">No negatives added by the automated audits in the last 90 days.${c.archived?' This client is archived, so the audits are paused.':''}</div>`;
       return;
     }
-    let range='30', q='', match='all', shown=200;
+    let range='30', q='', match='all'; const openDays=new Set(); const PER_DAY=7;  // first 7 terms per day, a button opens the rest of that day
     body.innerHTML=`<div class="neg-sum" id="neg-sum"></div>
       <div class="chart-card"><h4>Why terms were blocked</h4><div class="cc-sub" id="neg-why-sub"></div><div id="neg-why"></div></div>
       <div class="filter-row">
@@ -1807,21 +2087,25 @@ function renderNegatives(c, body){
       const list=inRange.filter(n=>(match==='all'||n.m===match) && (!f||n.t.toLowerCase().includes(f)||n.r.toLowerCase().includes(f)));
       const el=document.getElementById('neg-list');
       if(!list.length){ el.innerHTML='<div class="empty">No negatives match this filter.</div>'; return; }
-      let html='', lastD='';
       const counts={}; list.forEach(n=>counts[n.d]=(counts[n.d]||0)+1);
-      list.slice(0,shown).forEach(n=>{
-        if(n.d!==lastD){ if(lastD) html+='</div>'; html+=`<div class="rp-month">${fmtDay(n.d)} · ${counts[n.d]} added</div><div class="neg-group">`; lastD=n.d; }
-        html+=`<div class="neg-row"><span class="neg-term">${esc(n.t)}</span><span class="neg-why">${esc(n.r)}${n.c?` · <i>${esc(n.c)}</i>`:''}</span><span class="neg-m ${n.m}">${n.m==='broad'?'Broad':'Exact'}</span></div>`;
+      const byDay={}; list.forEach(n=>{ (byDay[n.d]=byDay[n.d]||[]).push(n); });
+      let html='';
+      Object.keys(byDay).sort((a,b)=>b.localeCompare(a)).forEach(day=>{
+        const items=byDay[day], open=openDays.has(day), vis=open?items:items.slice(0,PER_DAY);
+        html+=`<div class="rp-month">${fmtDay(day)} · ${counts[day]} added</div><div class="neg-group">`;
+        vis.forEach(n=>{
+          html+=`<div class="neg-row"><span class="neg-term">${esc(n.t)}</span><span class="neg-why">${esc(n.r)}${n.c?` · <i>${esc(n.c)}</i>`:''}</span><span class="neg-m ${n.m}">${n.m==='broad'?'Broad':'Exact'}</span></div>`;
+        });
+        html+='</div>';
+        if(items.length>PER_DAY) html+=`<button class="chip neg-more" data-day="${day}">${open?'Show less':`Show all ${items.length} (${items.length-PER_DAY} more)`}</button>`;
       });
-      html+='</div>';
-      if(list.length>shown) html+=`<button class="chip neg-more" id="neg-more">Show ${Math.min(200,list.length-shown)} more of ${list.length-shown}</button>`;
       el.innerHTML=html;
-      const more=document.getElementById('neg-more'); if(more) more.onclick=()=>{shown+=200;draw();};
+      el.querySelectorAll('.neg-more').forEach(b=>b.onclick=()=>{ const dy=b.dataset.day; if(openDays.has(dy)) openDays.delete(dy); else openDays.add(dy); draw(); });
     }
     draw();
-    body.querySelectorAll('.rg').forEach(b=>b.onclick=()=>{body.querySelectorAll('.rg').forEach(x=>x.classList.remove('active'));b.classList.add('active');range=b.dataset.r;shown=200;draw();});
-    body.querySelectorAll('.mt').forEach(b=>b.onclick=()=>{body.querySelectorAll('.mt').forEach(x=>x.classList.remove('active'));b.classList.add('active');match=b.dataset.m;shown=200;draw();});
-    document.getElementById('neg-search').addEventListener('input',e=>{q=e.target.value;shown=200;draw();});
+    body.querySelectorAll('.rg').forEach(b=>b.onclick=()=>{body.querySelectorAll('.rg').forEach(x=>x.classList.remove('active'));b.classList.add('active');range=b.dataset.r;openDays.clear();draw();});
+    body.querySelectorAll('.mt').forEach(b=>b.onclick=()=>{body.querySelectorAll('.mt').forEach(x=>x.classList.remove('active'));b.classList.add('active');match=b.dataset.m;openDays.clear();draw();});
+    document.getElementById('neg-search').addEventListener('input',e=>{q=e.target.value;openDays.clear();draw();});
     if(otherChanges.length) renderChangesList(c, otherChanges, document.getElementById('other-changes'));
   });
 }

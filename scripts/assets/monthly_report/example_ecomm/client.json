@@ -1,0 +1,11 @@
+{
+  "slug": "example",
+  "name": "Example Coffee Shop",
+  "customer_id": "0000000000",
+  "currency": "USD",
+  "business_type": "ecommerce",
+  "report": {
+    "agency": "Example Agency",
+    "color": "#b4632f"
+  }
+}

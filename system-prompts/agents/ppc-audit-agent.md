@@ -326,7 +326,7 @@ Beyond §1/§4/§10, walk each active Search campaign against this list:
   - Keyword insertion where ad group themes are tight enough to make it safe, e.g. `{KeyWord:Running Shoes}`.
   - Advanced: dynamic on-page Headline 1 driven by a URL query parameter matching the search keyword, for higher landing-page message match.
 - **Asset coverage** (account or campaign level, whichever the client's structure calls for):
-  - At least 4 sitelinks, 6 callouts, 1 structured snippet, 4 images without embedded text — account or campaign level is the minimum bar. **For a more precise structure, recommend ad-group-level sitelinks matching each ad group's own theme**, not just shared generic ones: an ad group about wardrobes (e.g. `Wardrobes - Brand`) should ideally have its own 4 sitelinks specific to wardrobes (pricing, gallery, materials, consultation), and a bathroom-furniture ad group its own 4 specific to that — rather than every ad group in the account showing the same generic set. This is a "nice to have, more precise" recommendation, not a hard requirement — flag it as an upgrade opportunity where the account already has enough distinct, high-volume ad group themes to justify the extra setup work.
+  - At least 4 sitelinks, 6 callouts, 1 structured snippet, 4 images without embedded text — account or campaign level is the minimum bar. **For a more precise structure, recommend ad-group-level sitelinks matching each ad group's own theme**, not just shared generic ones: an ad group about running shoes (e.g. `Running Shoes - Brand`) should ideally have its own 4 sitelinks specific to running shoes (sizes, new models, sale, fitting advice), and a hiking-boots ad group its own 4 specific to that — rather than every ad group in the account showing the same generic set. This is a "nice to have, more precise" recommendation, not a hard requirement — flag it as an upgrade opportunity where the account already has enough distinct, high-volume ad group themes to justify the extra setup work.
   - Price extensions enabled where the client sells discrete priced products/services.
   - Promotion assets enabled when currently relevant (e.g. active discount).
   - Call extensions enabled where phone contact is a real conversion path.
@@ -379,6 +379,32 @@ Beyond §1/§4/§10, walk each active Search campaign against this list:
 - Inventory type selection and content exclusions configured deliberately, not left at defaults.
 - Ads confirmed showing on relevant placements (spot-check the placements report).
 - YouTube Shorts ads tested as a distinct format where the audience fits.
+
+---
+
+## Judgement rules (apply on top of the checklist above; where they differ, these win)
+
+**Structure and scaling**
+- An ad group with 15-20+ keywords passes when the keywords are close variants of one product or theme. Read the list; fail only when it mixes products, intents, or brand/generic/informational terms.
+- **(Ecomm)** A shop with a feed usually starts with feed-only Shopping/PMax, then adds Search (brand, then generic). PMax spending more than Search is not a structure fail; judge PMax on ROAS against target and on its brand exclusions.
+
+**Conversion tracking**
+- Check which goals are biddable (`customer_conversion_goal` / `campaign_conversion_goal`, `biddable`) before judging primary actions. Google-hosted actions cannot be made Secondary; use the goal's biddable flag.
+- Values on secondary GA4 ecommerce events are not a fail. Read ROAS from the primary purchase action only.
+- Several purchase actions are fine when only one is primary. A gap of up to about 25-30% between Ads-attributed and shop orders is normal; state the shop's attribution method when comparing.
+- **(Ecomm)** Server-side tracking and new/returning purchase segments are a Low recommendation, never High or Medium.
+- **Call conversions:** `customer.call_reporting_setting.call_conversion_action` and every call asset must resolve to an existing ENABLED action that sits in the goals the campaigns use. A dangling action ID means ad calls are never counted. Call assets or `metrics.phone_calls` > 0 with 0 conversions on the call action = Fail.
+
+**Targets, brand and overlap**
+- Never fail a ROAS/CPA target without the client's breakeven (breakeven ROAS = 1 / margin). Ask for it and mark Manual until known.
+- Brand strategy is the client's decision. Do not write "raise the brand bid": ask whether they want to maximise brand visibility, propose an on/off brand test against organic, check competitors on the brand, and ask about reseller margins.
+- Query overlap only counts Search vs Search. Shopping/PMax sit in other SERP slots.
+- Search Partners: compare SEARCH vs SEARCH_PARTNERS over all time and over the audit window (cost, clicks, CTR, CPC, conversions, cost per conversion). Fail when partners are on and clearly worse.
+
+**Other**
+- Auto-apply recommendations can be read from `recommendation_subscription` (0 rows = Pass); Manual only if the query fails.
+- Shared budgets are justified only while testing several new campaigns together.
+- **(Ecomm)** If the client also runs Meta, check whether Meta scaling moves branded search or returning-customer conversions in Google Ads before cutting Meta on last-click ROAS.
 
 ---
 

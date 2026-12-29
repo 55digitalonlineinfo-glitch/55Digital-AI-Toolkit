@@ -782,7 +782,7 @@ def run(args):
         vague = sorted({t for _, t in hl if VAGUE_NAV.match(t.strip())})
         record("pages", "WARN" if miss or vague else "PASS", "Header menu: about + contact, specific category names",
                (f"not in the header menu: {miss}. " if miss else "") +
-               (f"vague menu items {vague} - name what you sell (e.g. 'Пиво', 'Men', 'Lamps')" if vague else ""))
+               (f"vague menu items {vague} - name what you sell (e.g. 'Shoes', 'Men', 'Lamps')" if vague else ""))
     else:
         out("  (no <header>/<nav> block found - check the main menu manually)")
 

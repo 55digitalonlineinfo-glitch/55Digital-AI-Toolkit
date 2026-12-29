@@ -52,6 +52,19 @@ Two read-only commands that check a client's *website* (not just the ad account)
 
 **One-time browser install** for `/55-cro-audit`, `/55-seo-audit` and `/55-web-guidelines-audit` page capture (Playwright is already in `requirements.txt`): `.venv/bin/python3 -m playwright install chromium`. The merchant check needs no browser. `scripts/video_frames.swift` (macOS only) extracts frames from a screen recording when a site blocks automated capture.
 
+## Diagnosis, tracking, promos and client PDFs
+
+- `/55-lead-drop-diagnosis <slug>` - compares two periods and finds where leads were lost (`scripts/lead_drop_diagnosis.py`). Read-only.
+- `/55-google-ads-server-side-tracking-audit <slug>` - set up or audit server-side tracking, with an optional client PDF (`scripts/tracking_summary_pdf.py`). Optional GTM API access: `scripts/gtm_auth.py`, `scripts/gtm_list.py`.
+- `/55-google-ads-promo <slug> <offers>` - time-limited sale ads, sitelinks and promotion assets, after your approval.
+- `/55-chatgpt-ads-structure <name>` - ChatGPT Ads structure and bulk-upload .xlsx (`scripts/chatgpt_ads_builder.py`).
+- `/55-ga4-data-analyst <slug> <question>` - GA4 answers from the predefined reports.
+- `/55-pdf-generator <slug>` - client-branded PDFs: audit, campaign summary, work summary, tracking explainer, strategy, keyword research, keyword clusters, sales by source, Meta daily spend. Example specs in `scripts/assets/`.
+- `/55-monthly-report <slug>` - monthly client report as one HTML page, with separate layouts for shops (`scripts/report_ecomm.py`) and lead generation (`scripts/report_leadgen.py`). Data: `scripts/monthly_report_data.py`. Try it with `--example`.
+- `scripts/cleanup_old_reports.py` - delete reports older than 30 days (dry run unless `--confirm`).
+- `scripts/deploy_dashboard.sh` - optional FTPS upload of the dashboard to your own, password-protected hosting.
+- Dashboard: Website uptime tab (`scripts/site_check.py`) and optional Meta Ads cards (see `/update-dashboard`).
+
 ## Safety convention
 
 Every workflow that writes to a live Google Ads account follows the same pattern: a read-only `check`/`fetch` step, an AI-judgment `analyze` step, a **step that shows the full proposed change list to a human**, and only then an `apply`/`--confirm` step. Never skip the approval step, even if the user already approved the general approach — approving "do a keyword audit" is not approval of the resulting list.

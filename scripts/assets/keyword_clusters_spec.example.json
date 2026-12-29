@@ -1,0 +1,148 @@
+{
+  "client": "Example Service",
+  "lang": "en",
+  "title": "Keyword clusters",
+  "date_label": "December 2026",
+  "lead": "Every keyword set up in the account, grouped by service. Fictional example data.",
+  "scope": "City level, monthly averages",
+  "brand": {
+    "primary": "#3E5CE7",
+    "primary_light": "#8FA2F5",
+    "bg": "#111218",
+    "bg2": "#1b1d27",
+    "secondary": "#6b748b",
+    "font": "Inter Tight",
+    "logo": "example_logo.svg"
+  },
+  "kpis": [
+    [
+      "84",
+      "keywords"
+    ],
+    [
+      "2",
+      "clusters"
+    ],
+    [
+      "61",
+      "with demand"
+    ],
+    [
+      "9,300",
+      "searches per month"
+    ]
+  ],
+  "notes": [
+    {
+      "title": "How to read",
+      "text": "<10 means fewer than 10 searches a month, not zero."
+    }
+  ],
+  "clusters": [
+    {
+      "name": "Diagnostics",
+      "desc": "People looking for the cause of a problem.",
+      "phrases": 44,
+      "with_demand": 33,
+      "volume": 5200,
+      "groups": [
+        {
+          "name": "Computer diagnostics",
+          "count": 24,
+          "volume": 3900,
+          "examples": [
+            [
+              "car diagnostics",
+              1900
+            ],
+            [
+              "engine check light",
+              720
+            ]
+          ]
+        },
+        {
+          "name": "Pre-purchase check",
+          "count": 20,
+          "volume": 1300,
+          "examples": [
+            [
+              "used car inspection",
+              880
+            ],
+            [
+              "pre purchase inspection",
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Maintenance",
+      "desc": "Planned service work.",
+      "phrases": 40,
+      "with_demand": 28,
+      "volume": 4100,
+      "groups": [
+        {
+          "name": "Oil change",
+          "count": 22,
+          "volume": 3100,
+          "examples": [
+            [
+              "oil change",
+              2400
+            ],
+            [
+              "oil change price",
+              390
+            ]
+          ]
+        },
+        {
+          "name": "Brakes",
+          "count": 18,
+          "volume": 1000,
+          "examples": [
+            [
+              "brake pads replacement",
+              590
+            ],
+            [
+              "brake fluid change",
+              170
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "top_phrases": [
+    [
+      "oil change",
+      "Maintenance",
+      2400
+    ],
+    [
+      "car diagnostics",
+      "Diagnostics",
+      1900
+    ],
+    [
+      "used car inspection",
+      "Diagnostics",
+      880
+    ],
+    [
+      "engine check light",
+      "Diagnostics",
+      720
+    ],
+    [
+      "brake pads replacement",
+      "Maintenance",
+      590
+    ]
+  ]
+}

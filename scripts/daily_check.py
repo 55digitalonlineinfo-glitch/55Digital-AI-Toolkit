@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Daily Account Pulse-Check
+55DigitalAI - Daily Account Pulse-Check
 =============================================================
 Purpose  : Fast read-only health check for one client's Google Ads account:
            conversion tracking sanity (did it drop to zero unexpectedly),
@@ -13,6 +13,8 @@ Purpose  : Fast read-only health check for one client's Google Ads account:
 
 Usage    : python3 scripts/daily_check.py <client_slug> [--check-days 4] [--baseline-days 14]
 Changelog: 2026-07-18  Initial version
+           2026-12-21  Section 7 WEBSITE: HTTP uptime check of the client's domain (scripts/site_check.py),
+                       history saved for the dashboard Website tab + green/red site icon.
            2026-11-12  Section 2 adds an impression-share split per Search campaign
                        (won / lost to budget / lost to rank, weighted by eligible
                        impressions) so budget- vs rank-limited is visible. The
@@ -61,6 +63,19 @@ Changelog: 2026-07-18  Initial version
                        section for the same reason it was noisy for
                        conversion tracking — a single unlucky/lucky day could
                        swing the average enough to false-flag.
+
+Optional keys per client in clients.json (all can be left out)
+    credentials_file          other google-ads.yaml for this client
+    campaign_ids              {customer_id: [campaign ids]} - check only these, may span accounts
+    conversion_actions        count only these conversion actions (summed all_conversions)
+    extra_conversion_actions  shown as a second series on the dashboard, not counted
+    ignore_conversions        true = no conversion checks
+    conv_value_by_conv_time   true = conversion value and ROAS by conversion time
+    sub_budgets               [{name, phrase, budget, start?, end?}] one budget per campaign-name phrase
+    billing_cycle_day         day of month the sub_budgets cycle starts (default 1)
+    daily_budget_pacing       {name_contains} - budget = daily budgets x days in the cycle
+    flight_budgets            [{name, campaign_id or campaign_ids, budget, start, end}]
+Env overrides: PPC_CLIENT_REGISTRY_MODULE, PPC_CLIENTS_DIR (a second set of clients, e.g. another MCC).
 """
 
 import argparse
@@ -71,7 +86,10 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from client_registry import resolve  # noqa: E402
+import importlib  # noqa: E402
+import os  # noqa: E402
+# PPC_CLIENT_REGISTRY_MODULE / PPC_CLIENTS_DIR let a second set of clients reuse this script
+resolve = importlib.import_module(os.environ.get("PPC_CLIENT_REGISTRY_MODULE", "client_registry")).resolve  # noqa: E402
 
 # Manually maintained — small enough to not warrant an API. Add years as needed.
 PUBLIC_HOLIDAYS = {
@@ -107,10 +125,149 @@ def pct_change(new, old):
     return (new - old) / old * 100
 
 
+def _norm(t):
+    return " ".join((t or "").casefold().split())  # case + whitespace-insensitive ("pm max  - x" == "pm max - x")
+
+
+def accounts_of(client_meta):
+    """[(customer_id, GAQL filter)] - one unfiltered account unless the registry lists "campaign_ids"."""
+    ids = client_meta.get("campaign_ids")
+    if not ids:
+        return [(client_meta["customer_id"], "")]
+    return [(cid, f" AND campaign.id IN ({','.join(map(str, v))})") for cid, v in ids.items()]
+
+
+def flight_pacing_section(client_meta, date_to):
+    """Pacing for "flight_budgets": every campaign has its own budget and run dates, so the
+    expected % is computed per campaign. Same return shape as custom_pacing_section, plus expected_pct."""
+    from google.ads.googleads.client import GoogleAdsClient
+
+    ga = GoogleAdsClient.load_from_storage(client_meta.get("credentials_file", "google-ads.yaml")).get_service("GoogleAdsService")
+    flights = [{**f, "start": date.fromisoformat(f["start"]), "end": date.fromisoformat(f["end"])} for f in client_meta["flight_budgets"]]
+    first, last = min(f["start"] for f in flights), max(f["end"] for f in flights)
+    cost = defaultdict(float)  # (campaign_id, "YYYY-MM-DD") -> spend
+    if date_to >= first:
+        for cid, only in accounts_of(client_meta):
+            for r in ga.search(customer_id=cid, timeout=API_TIMEOUT_S, query=f"""
+                    SELECT campaign.id, segments.date, metrics.cost_micros FROM campaign
+                    WHERE segments.date BETWEEN '{first}' AND '{date_to}'{only}"""):
+                cost[(r.campaign.id, r.segments.date)] += micros(r.metrics.cost_micros)
+
+    cycle_days = (last - first).days + 1
+    elapsed = max(0, min((date_to - first).days + 1, cycle_days))
+    lines = [f"  Cycle         : {first} -> {last} ({elapsed} of {cycle_days} days elapsed, each campaign paced on its own dates)"]
+    flags = 0
+    tot_b = tot_s = tot_y = expected_spend = 0.0
+    for f in flights:
+        days = (f["end"] - f["start"]).days + 1
+        done = max(0, min((date_to - f["start"]).days + 1, days))
+        in_flight = defaultdict(float)
+        for (i, d), v in cost.items():
+            if i in f.get("campaign_ids", [f.get("campaign_id")]) and str(f["start"]) <= d <= str(f["end"]):
+                in_flight[d] += v
+        spent, yday = sum(in_flight.values()), in_flight.get(str(date_to), 0.0)
+        pct = spent / f["budget"] * 100
+        delta = pct - done / days * 100
+        tag = "FLAG" if abs(delta) > MONTHLY_PACE_TOLERANCE_PP else "OK"
+        flags += tag == "FLAG"
+        label = f"{f['name']} ({f['start']:%d.%m}-{f['end']:%d.%m})"
+        lines.append(f"  [{tag}] SUB-BUDGET | {label} | {spent:.2f} | {f['budget']:.2f} | {pct:.0f} | {delta:+.0f} | {tag} | {yday:.2f} | 0.0 | {max(0, (f['end'] - date_to).days)}")  # last field: days still to run, for the dashboard "Needed/day"
+        tot_b += f["budget"]; tot_s += spent; tot_y += yday; expected_spend += f["budget"] * done / days
+    return {"lines": lines, "flags": flags, "total_budget": tot_b, "total_spent": tot_s, "yesterday": tot_y,
+            "cycle_days": cycle_days, "elapsed": elapsed, "expected_pct": expected_spend / tot_b * 100}
+
+
+def custom_pacing_section(client_meta, date_to, currency):
+    """Pacing for clients that cannot use one flat monthly_budget:
+    - "daily_budget_pacing": target = sum of daily budgets of ENABLED campaigns whose name contains
+      name_contains, x days in the cycle; spend = all campaigns matching that phrase.
+    - "sub_budgets" (+ optional "billing_cycle_day"): one budget per campaign-name phrase, cycle
+      running from billing_cycle_day to the day before it.
+    Returns a dict: lines (per-category lines, the dashboard parses the "SUB-BUDGET |" ones), flags,
+    total_budget, total_spent, yesterday, cycle_days, elapsed. Makes its own read-only Google Ads call."""
+    from google.ads.googleads.client import GoogleAdsClient
+
+    lines, flags = [], 0
+    cycle_day = client_meta.get("billing_cycle_day", 1)
+    today_ref = date_to + timedelta(days=1)  # anchor on today, so on the first day of a cycle we show the NEW cycle (0 days elapsed)
+    start = today_ref.replace(day=cycle_day) if today_ref.day >= cycle_day else (today_ref.replace(day=1) - timedelta(days=1)).replace(day=cycle_day)
+    nxt = (start.replace(day=28) + timedelta(days=4)).replace(day=cycle_day)
+    cycle_days = (nxt - start).days
+    elapsed = (date_to - start).days + 1
+    expected_pct = elapsed / cycle_days * 100
+    ga = GoogleAdsClient.load_from_storage(client_meta.get("credentials_file", "google-ads.yaml")).get_service("GoogleAdsService")
+    cid = client_meta["customer_id"]
+    cost = defaultdict(float)
+    cost_y = defaultdict(float)  # yesterday only
+    conv = defaultdict(float)    # conversions in the cycle
+    cval = defaultdict(float)    # conversion value in the cycle (ROAS = value / cost on the dashboard tiles)
+    for r in (ga.search(customer_id=cid, timeout=API_TIMEOUT_S, query=f"""
+            SELECT campaign.name, segments.date, metrics.cost_micros, metrics.conversions, metrics.conversions_value FROM campaign
+            WHERE segments.date BETWEEN '{start}' AND '{date_to}' AND campaign.status != 'REMOVED'""") if elapsed > 0 else []):
+        c = micros(r.metrics.cost_micros)
+        cost[r.campaign.name] += c
+        conv[r.campaign.name] += r.metrics.conversions
+        cval[r.campaign.name] += r.metrics.conversions_value
+        if r.segments.date == str(date_to):
+            cost_y[r.campaign.name] += c
+
+    lines.append(f"  Cycle         : {start} -> {nxt - timedelta(days=1)} ({elapsed} of {cycle_days} days elapsed, expected ~{expected_pct:.0f}% spent)")
+
+    def verdict(label, budget, spent, yday=0.0, convs=0.0, exp_pct=None, days_left=None, value=None):
+        nonlocal flags
+        pct = spent / budget * 100 if budget else 0
+        delta = pct - (expected_pct if exp_pct is None else exp_pct)
+        tag = "OK"
+        if abs(delta) > MONTHLY_PACE_TOLERANCE_PP:
+            tag = "FLAG"
+            flags += 1
+        extra = f" | {days_left}" if days_left is not None else ""  # own end date: days still to run (dashboard "Needed/day")
+        if value is not None and client_meta.get("business_type") == "ecommerce":  # lead-gen clients have no meaningful value
+            extra += f" | value={value:.2f}"  # conversion value in the cycle, dashboard shows ROAS = value / spent
+        lines.append(f"  [{tag}] SUB-BUDGET | {label} | {spent:.2f} | {budget:.2f} | {pct:.0f} | {delta:+.0f} | {tag} | {yday:.2f} | {convs:.1f}{extra}")
+
+    if "sub_budgets" in client_meta:
+        used = set()
+        tot_b = tot_s = tot_y = 0.0
+        for sb in client_meta["sub_budgets"]:
+            names = [n for n in cost if n not in used and _norm(sb["phrase"]) in _norm(n)]
+            used.update(names)
+            spent = sum(cost[n] for n in names)
+            tot_b += sb["budget"]; tot_s += spent; tot_y += sum(cost_y[n] for n in names)
+            exp_pct = days_left = None
+            if sb.get("end"):  # optional own run dates ("start" defaults to the cycle start): paced on those days only
+                s0, s1 = date.fromisoformat(sb.get("start", str(start))), date.fromisoformat(sb["end"])
+                span = (s1 - s0).days + 1
+                exp_pct = max(0, min((date_to - s0).days + 1, span)) / span * 100
+                days_left = max(0, (s1 - date_to).days)
+            verdict(sb["name"], sb["budget"], spent, sum(cost_y[n] for n in names), sum(conv[n] for n in names), exp_pct, days_left, sum(cval[n] for n in names))
+        other = sum(v for n, v in cost.items() if n not in used)
+        if other > 0.5:
+            lines.append(f"  [INFO] {other:.2f} {currency} spent on campaigns matching no sub-budget (not counted): "
+                         + ", ".join(n for n in cost if n not in used and cost[n] > 0))
+    else:
+        phrase = _norm(client_meta["daily_budget_pacing"]["name_contains"])
+        daily = {}
+        for r in ga.search(customer_id=cid, timeout=API_TIMEOUT_S, query="""
+                SELECT campaign.name, campaign_budget.amount_micros FROM campaign WHERE campaign.status = 'ENABLED'"""):
+            if phrase in _norm(r.campaign.name):
+                daily[r.campaign.name] = micros(r.campaign_budget.amount_micros)
+        tot_b = tot_s = tot_y = 0.0
+        for n, d in sorted(daily.items()):  # one tile per enabled sales campaign: daily budget x days in cycle
+            tot_b += d * cycle_days; tot_s += cost.get(n, 0.0); tot_y += cost_y.get(n, 0.0)
+            verdict(n, d * cycle_days, cost.get(n, 0.0), cost_y.get(n, 0.0), conv.get(n, 0.0))
+        other = sum(v for n, v in cost.items() if phrase in _norm(n) and n not in daily)
+        if other > 0.5:
+            lines.append(f"  [INFO] {other:.2f} {currency} spent on paused/other matching campaigns (not counted): "
+                         + ", ".join(n for n in cost if phrase in _norm(n) and n not in daily and cost[n] > 0))
+    return {"lines": lines, "flags": flags, "total_budget": tot_b, "total_spent": tot_s,
+            "yesterday": tot_y, "cycle_days": cycle_days, "elapsed": elapsed}
+
+
 def fetch_rows(client_meta, check_days, baseline_days):
     from google.ads.googleads.client import GoogleAdsClient
 
-    ga_client = GoogleAdsClient.load_from_storage("google-ads.yaml")
+    ga_client = GoogleAdsClient.load_from_storage(client_meta.get("credentials_file", "google-ads.yaml"))
     ga = ga_client.get_service("GoogleAdsService")
 
     today = datetime.utcnow().date()
@@ -119,49 +276,119 @@ def fetch_rows(client_meta, check_days, baseline_days):
     month_start = today.replace(day=1)
     date_from = min(date_from, month_start)  # guarantee full month-to-date coverage for the trend section
 
+    only = "{only}"  # filled per account by search_all
     query = f"""
         SELECT campaign.id, campaign.name, campaign.status,
                campaign_budget.amount_micros,
                segments.date,
                metrics.cost_micros, metrics.clicks, metrics.impressions,
-               metrics.conversions, metrics.conversions_value,
+               metrics.conversions, metrics.conversions_value, metrics.conversions_value_by_conversion_date,
                metrics.search_budget_lost_impression_share,
                metrics.search_rank_lost_impression_share,
                metrics.search_impression_share
         FROM campaign
         WHERE segments.date BETWEEN '{date_from}' AND '{date_to}'
-          AND campaign.status = 'ENABLED'
+          AND campaign.status = 'ENABLED'{only}
         ORDER BY campaign.name, segments.date
     """
-    rows = list(ga.search(customer_id=client_meta["customer_id"], query=query, timeout=API_TIMEOUT_S))
+    accounts = accounts_of(client_meta)
+
+    def search_all(template):
+        return [r for cid, only in accounts
+                for r in ga.search(customer_id=cid, query=template.replace("{only}", only), timeout=API_TIMEOUT_S)]
+
+    rows = search_all(query)
+
+    # Clients with "conversion_actions" in the registry : count only those actions,
+    # summed, using all_conversions (same as the Google Ads UI custom columns). Replaces
+    # metrics.conversions on every row below, keyed by (campaign id, date).
+    conv_actions = client_meta.get("conversion_actions")
+    conv_override = {}
+    if conv_actions:
+        names = ", ".join("'" + n.replace("'", "\\'") + "'" for n in conv_actions)
+        ov_query = f"""
+            SELECT campaign.id, segments.date, segments.conversion_action_name, metrics.all_conversions
+            FROM campaign
+            WHERE segments.date BETWEEN '{date_from - timedelta(days=62)}' AND '{date_to}'
+              AND segments.conversion_action_name IN ({names}){only}
+        """
+        for r in search_all(ov_query):
+            k = (r.campaign.id, r.segments.date)
+            conv_override[k] = conv_override.get(k, 0.0) + r.metrics.all_conversions
+
+    def apply_override(rs):
+        if conv_actions:
+            for r in rs:
+                r.metrics.conversions = conv_override.get((r.campaign.id, r.segments.date), 0.0)
+                r.metrics.conversions_value = 0.0
+        return rs
+
+    # Optional registry flag "conv_value_by_conv_time": conversion value (and so ROAS) is taken
+    # "by conv. time" (metrics.conversions_value_by_conversion_date, the Ads UI column "Conv. value (by
+    # conv. time)") instead of by interaction (click) time. Replaces metrics.conversions_value on every row.
+    by_conv_time = bool(client_meta.get("conv_value_by_conv_time"))
+
+    def apply_conv_time(rs):
+        if by_conv_time:
+            for r in rs:
+                r.metrics.conversions_value = r.metrics.conversions_value_by_conversion_date
+        return rs
+
+    apply_override(rows)
+    apply_conv_time(rows)
+
+    # Optional "extra_conversion_actions": NOT counted as conversions, only shown as a second
+    # colour on top of the dashboard's Conversions-by-day bars (e.g. address copy, directions).
+    EXTRA_BY_DATE.clear()
+    extra_actions = client_meta.get("extra_conversion_actions")
+    if extra_actions:
+        enames = ", ".join("'" + n.replace("'", "\\'") + "'" for n in extra_actions)
+        live_ids = {r.campaign.id for r in rows}
+        ex_query = f"""
+            SELECT campaign.id, segments.date, segments.conversion_action_name, metrics.all_conversions
+            FROM campaign
+            WHERE segments.date BETWEEN '{date_from}' AND '{date_to}'
+              AND segments.conversion_action_name IN ({enames}){only}
+        """
+        for r in search_all(ex_query):
+            if r.campaign.id in live_ids:
+                dd = datetime.strptime(r.segments.date, "%Y-%m-%d").date()
+                EXTRA_BY_DATE[dd] = EXTRA_BY_DATE.get(dd, 0.0) + r.metrics.all_conversions
 
     # Month-vs-month: this month-to-date (day 1 -> yesterday) vs. the same day-of-month
     # range last month, e.g. running on the 19th compares 01-18 this month to 01-18 last month.
-    day_offset = (date_to - month_start).days
-    last_month_last_day = month_start - timedelta(days=1)
+    # On the 1st of a month there is no complete day yet: compare the month that just ended
+    # (full) with the one before it, instead of an empty/inverted range.
+    cmp_start = month_start if date_to >= month_start else (month_start - timedelta(days=1)).replace(day=1)
+    day_offset = (date_to - cmp_start).days
+    last_month_last_day = cmp_start - timedelta(days=1)
     last_month_start = last_month_last_day.replace(day=1)
     last_month_days = (last_month_last_day - last_month_start).days + 1
     last_month_to = last_month_start + timedelta(days=min(day_offset, last_month_days - 1))
 
     cmp_query = f"""
-        SELECT segments.date, metrics.cost_micros, metrics.conversions, metrics.conversions_value
-        FROM customer
-        WHERE segments.date BETWEEN '{last_month_start}' AND '{date_to}'
+        SELECT {"campaign.id, " if conv_actions else ""}segments.date, metrics.cost_micros, metrics.conversions, metrics.conversions_value, metrics.conversions_value_by_conversion_date
+        FROM {"campaign" if (client_meta.get("campaign_ids") or conv_actions) else "customer"}
+        WHERE segments.date BETWEEN '{last_month_start}' AND '{date_to}'{only}
     """
-    cmp_rows = list(ga.search(customer_id=client_meta["customer_id"], query=cmp_query, timeout=API_TIMEOUT_S))
+    cmp_rows = apply_conv_time(apply_override(search_all(cmp_query)))
     this_month = {"cost": 0.0, "conv": 0.0, "conv_value": 0.0}
     last_month = {"cost": 0.0, "conv": 0.0, "conv_value": 0.0}
     for r in cmp_rows:
         d = datetime.strptime(r.segments.date, "%Y-%m-%d").date()
-        bucket = this_month if d >= month_start else (last_month if d <= last_month_to else None)
+        bucket = this_month if d >= cmp_start else (last_month if d <= last_month_to else None)
         if bucket is None:
             continue
         bucket["cost"] += micros(r.metrics.cost_micros)
         bucket["conv"] += r.metrics.conversions
         bucket["conv_value"] += r.metrics.conversions_value
-    mtd_spend = this_month["cost"]
+    mtd_spend = sum(micros(r.metrics.cost_micros) for r in cmp_rows
+                    if datetime.strptime(r.segments.date, "%Y-%m-%d").date() >= month_start)  # real month-to-date (0 on the 1st)
+    if client_meta.get("ignore_conversions"):
+        for bucket in (this_month, last_month):
+            bucket["conv"] = bucket["conv_value"] = 0.0
     month_comparison = {
-        "this_from": month_start, "this_to": date_to,
+        "this_from": cmp_start, "this_to": date_to,
         "last_from": last_month_start, "last_to": last_month_to,
         "this": this_month, "last": last_month,
     }
@@ -175,16 +402,20 @@ def fetch_rows(client_meta, check_days, baseline_days):
         FROM campaign
         WHERE segments.date BETWEEN '{check_from}' AND '{date_to}'
           AND campaign.status = 'ENABLED'
-          AND campaign.advertising_channel_type = 'SEARCH'
+          AND campaign.advertising_channel_type = 'SEARCH'{only}
     """
     month_comparison["impression_share"] = {
         r.campaign.name: (r.metrics.search_impression_share, r.metrics.search_budget_lost_impression_share,
                           r.metrics.search_rank_lost_impression_share)
-        for r in ga.search(customer_id=client_meta["customer_id"], query=is_query, timeout=API_TIMEOUT_S)
+        for r in search_all(is_query)
         if r.metrics.impressions and r.metrics.search_impression_share
     }
 
     return rows, date_from, date_to, mtd_spend, month_start, month_comparison
+
+
+BY_CONV_TIME_MIN_DAY_COST = 10.0  # account currency; daily ROAS n/a below this spend (conv_value_by_conv_time clients)
+EXTRA_BY_DATE = {}  # date -> all_conversions of the registry's extra_conversion_actions (chart-only)
 
 
 def build_report(client_meta, rows, date_from, date_to, check_days, baseline_days, mtd_spend, month_start, trend_days, month_comparison=None):
@@ -204,6 +435,8 @@ def build_report(client_meta, rows, date_from, date_to, check_days, baseline_day
             "lost_is_rank": r.metrics.search_rank_lost_impression_share,
             "is_won": r.metrics.search_impression_share,
         }
+        if client_meta.get("ignore_conversions"):
+            entry["conv"] = entry["conv_value"] = 0.0
         by_campaign[name]["budget"] = micros(r.campaign_budget.amount_micros)
         if d >= check_start:
             by_campaign[name]["check"].append(entry)
@@ -303,10 +536,28 @@ def build_report(client_meta, rows, date_from, date_to, check_days, baseline_day
     lines.append("\n## 2. BUDGET PACING")
     currency = client_meta.get("currency", "")
     monthly_budget = client_meta.get("monthly_budget")
+    custom = None
+    if "flight_budgets" in client_meta:
+        custom = flight_pacing_section(client_meta, date_to)
+        monthly_budget = custom["total_budget"]
+    elif "sub_budgets" in client_meta or "daily_budget_pacing" in client_meta:
+        custom = custom_pacing_section(client_meta, date_to, currency)
+        monthly_budget = custom["total_budget"]
     if monthly_budget:
-        days_in_month = calendar.monthrange(month_start.year, month_start.month)[1]
-        days_elapsed = (date_to - month_start).days + 1
-        expected_pct = days_elapsed / days_in_month * 100
+        if custom:
+            days_in_month, days_elapsed = custom["cycle_days"], custom["elapsed"]
+            spend_now = custom["total_spent"]
+            yesterday_spend = custom["yesterday"]
+            lines.extend(custom["lines"])
+            flags += custom["flags"]
+            lines.append("  Total (all categories):")
+        else:
+            days_in_month = calendar.monthrange(month_start.year, month_start.month)[1]
+            days_elapsed = (date_to - month_start).days + 1
+            spend_now = mtd_spend
+            yesterday_spend = by_date.get(date_to, {"cost": 0.0})["cost"]
+        mtd_spend = spend_now
+        expected_pct = custom["expected_pct"] if custom and "expected_pct" in custom else days_elapsed / days_in_month * 100
         actual_pct = mtd_spend / monthly_budget * 100
         delta = actual_pct - expected_pct
 
@@ -323,7 +574,6 @@ def build_report(client_meta, rows, date_from, date_to, check_days, baseline_day
         lines.append("")
         remaining_days = days_in_month - days_elapsed
         remaining_budget = monthly_budget - mtd_spend
-        yesterday_spend = by_date.get(date_to, {"cost": 0.0})["cost"]
         if remaining_days > 0:
             lines.append(f"  Remaining days  : {remaining_days}")
             lines.append(f"  Remaining budget: {remaining_budget:.2f} {currency}")
@@ -439,11 +689,15 @@ def build_report(client_meta, rows, date_from, date_to, check_days, baseline_day
     while d <= date_to:
         day = by_date.get(d, {"conv": 0.0, "conv_value": 0.0, "cost": 0.0})
         if business_type == "ecommerce":
-            roas = (day["conv_value"] / day["cost"]) if day["cost"] > 0 else None
+            # by-conv-time clients: value can land on a day with ~no spend (campaigns off) -> ROAS is
+            # meaningless (5107 on 0.01 spend) and flattens the chart, so show n/a below a minimum spend
+            min_cost = BY_CONV_TIME_MIN_DAY_COST if client_meta.get("conv_value_by_conv_time") else 0
+            roas = (day["conv_value"] / day["cost"]) if day["cost"] > min_cost else None
             roas_str = f"{roas:.2f}" if roas is not None else "n/a"
             lines.append(f"  {d.strftime('%d.%m')} - conv {day['conv']:.1f} | value {day['conv_value']:.2f} | cost {day['cost']:.2f} | ROAS {roas_str}")
         else:
-            lines.append(f"  {d.strftime('%d.%m')} - {day['conv']:.1f} conv")
+            extra = EXTRA_BY_DATE.get(d, 0.0)
+            lines.append(f"  {d.strftime('%d.%m')} - {day['conv']:.1f} conv" + (f" (+{extra:.1f} extra) (cost {day['cost']:.2f})" if EXTRA_BY_DATE else ""))
         d += timedelta(days=1)
 
     prev_start = check_start - timedelta(days=check_days)
@@ -533,10 +787,19 @@ def main():
 
     rows, date_from, date_to, mtd_spend, month_start, month_comparison = fetch_rows(client_meta, args.check_days, args.baseline_days)
     report, flags = build_report(client_meta, rows, date_from, date_to, args.check_days, args.baseline_days, mtd_spend, month_start, args.trend_days, month_comparison)
+
+    # Section 7: does the client's website answer? (history goes to clients/<slug>/data/site_checks.json for the dashboard)
+    try:
+        from site_check import run_check, format_report_lines
+        site_result = run_check(client_meta["slug"])
+        if site_result:
+            report += "\n" + "\n".join(format_report_lines(client_meta["slug"], site_result))
+    except Exception as e:  # noqa: BLE001 - a failing site check must never break the Ads pulse-check
+        report += f"\n\n## 7. WEBSITE\n  [INFO] site check failed to run: {e}"
     print(report)
 
-    workspace_root = Path(__file__).resolve().parent.parent
-    reports_dir = workspace_root / "clients" / client_meta["slug"] / "reports"
+    workspace_root = Path(__file__).resolve().parents[1]
+    reports_dir = Path(os.environ.get("PPC_CLIENTS_DIR", workspace_root / "clients")) / client_meta["slug"] / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
     log_path = reports_dir / f"daily_check_{date.today().isoformat()}.log"
     with open(log_path, "a", encoding="utf-8") as f:

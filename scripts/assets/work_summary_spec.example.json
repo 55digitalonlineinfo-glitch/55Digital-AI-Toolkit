@@ -1,0 +1,89 @@
+{
+  "client": "Acme Example Co.",
+  "lang": "en",
+  "out": "work_summary_example.pdf",
+  "header_text": "What we did",
+  "date": "June 2026",
+  "accent": "#3E5CE7",
+  "glow2": "#5A6B75",
+  "bg": "#111218",
+  "bg2": "#1b1d27",
+  "ink_dark": "#1B1F22",
+  "logo": "example_logo.svg",
+  "title": "What we did in June",
+  "lead": "Changes to the site, ads and tracking, and what they give you. Example data.",
+  "cover_photo": "example_photo.svg",
+  "pages": [
+    {
+      "title": "Changes",
+      "sub": "Each item and what it is for.",
+      "blocks": [
+        {
+          "type": "metrics",
+          "items": [
+            {
+              "value": "3",
+              "label": "new landing pages"
+            },
+            {
+              "value": "12",
+              "label": "ad groups rebuilt"
+            },
+            {
+              "value": "41",
+              "label": "conversions tracked"
+            }
+          ]
+        },
+        {
+          "type": "checks",
+          "title": "Done",
+          "items": [
+            "Lead form now records each request.",
+            "Sitelinks point to live pages."
+          ],
+          "wait": [
+            "Phone call tracking: waiting for a test call."
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Campaign",
+            "Clicks",
+            "Conversions"
+          ],
+          "rows": [
+            [
+              "Search - Services",
+              "830",
+              "41"
+            ],
+            [
+              "Performance Max",
+              "510",
+              "19"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "closing": {
+    "title": "Next steps",
+    "items": [
+      {
+        "icon": "target",
+        "title": "Budget",
+        "text": "Raise the budget of the best campaign."
+      },
+      {
+        "icon": "search",
+        "title": "Search terms",
+        "text": "Weekly negative keyword review."
+      }
+    ]
+  },
+  "domain": "acme.example",
+  "cover_photo_max_w": 88
+}

@@ -33,3 +33,10 @@ node_modules/
 
 # private list of client terms the release leak check blocks
 .release-blocklist
+
+# Google Tag Manager OAuth token (scripts/gtm_auth.py)
+scripts/.gtm-token*.json
+chatgpt-ads/
+
+logs/
+monthly-report-example/

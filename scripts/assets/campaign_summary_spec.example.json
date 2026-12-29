@@ -1,0 +1,150 @@
+{
+  "client": "Acme Example Co.",
+  "title": "Search campaign summary",
+  "lead": "What the campaign did last month, in plain numbers.",
+  "period": "Google Ads data: 1-14 June",
+  "currency": "USD",
+  "lang": "en",
+  "brand": {
+    "primary": "#3E5CE7",
+    "bg": "#111218",
+    "bg2": "#1b1d27",
+    "font": "Inter Tight"
+  },
+  "kpis": [
+    {
+      "v": "12,400",
+      "l": "impressions"
+    },
+    {
+      "v": "830",
+      "l": "clicks"
+    },
+    {
+      "v": "41",
+      "l": "conversions"
+    },
+    {
+      "v": "18.20 USD",
+      "l": "cost per conversion"
+    }
+  ],
+  "setup": [
+    [
+      "Campaign type",
+      "Search"
+    ],
+    [
+      "Bidding",
+      "Maximize conversions"
+    ],
+    [
+      "Location",
+      "United States"
+    ],
+    [
+      "Daily budget",
+      "55 USD"
+    ]
+  ],
+  "actions": [
+    [
+      "Form submit",
+      26
+    ],
+    [
+      "Phone call",
+      15
+    ]
+  ],
+  "daily": [
+    [
+      "1",
+      2
+    ],
+    [
+      "2",
+      3
+    ],
+    [
+      "3",
+      1
+    ],
+    [
+      "4",
+      4
+    ],
+    [
+      "5",
+      3
+    ],
+    [
+      "6",
+      2
+    ],
+    [
+      "7",
+      0
+    ],
+    [
+      "8",
+      5
+    ],
+    [
+      "9",
+      4
+    ],
+    [
+      "10",
+      3
+    ],
+    [
+      "11",
+      2
+    ],
+    [
+      "12",
+      4
+    ],
+    [
+      "13",
+      5
+    ],
+    [
+      "14",
+      3
+    ]
+  ],
+  "texts": {
+    "headers": [
+      "Headline",
+      "Impressions",
+      "Clicks",
+      "Conversions"
+    ],
+    "rows": [
+      [
+        "Example headline one",
+        "6,100",
+        "420",
+        "22"
+      ],
+      [
+        "Example headline two",
+        "4,800",
+        "310",
+        "14"
+      ]
+    ]
+  },
+  "wins": [
+    [
+      "41",
+      "conversions from search terms that match the offer."
+    ],
+    [
+      "6.7%",
+      "of people who saw the ad clicked it."
+    ]
+  ]
+}

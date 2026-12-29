@@ -466,6 +466,15 @@ const GADS_SCHEDULES =
       files:['.claude/commands/55-setup-pmax-brand-generic-audit-automation.md','scripts/scaffold_pmax_brand_generic_audit.py'], tools:['launchd','Task Scheduler','Claude'] }
   ]};
 DEPARTMENTS[0].groups.push(GADS_SCHEDULES); // Google Ads department
+DEPARTMENTS[0].groups.push({ name:'Diagnosis & Delivery', what:'Finds problems, launches promos and turns results into client documents.', agents:[
+  { id:'leaddrop', name:'Lead Drop Detective', kind:'command', cmd:'/55-lead-drop-diagnosis <slug>', writes:'read', role:'Finds where leads were lost', what:'Finds where leads were lost.', logic:[], input:'Client slug.', output:[], files:['scripts/lead_drop_diagnosis.py'], tools:[] },
+  { id:'sst', name:'Tracking Engineer', kind:'command', cmd:'/55-google-ads-server-side-tracking-audit <slug>', writes:'approval', role:'Server-side tracking setup and audit', what:'Server-side tracking setup and audit.', logic:[], input:'Client slug.', output:[], files:['scripts/tracking_summary_pdf.py','scripts/gtm_list.py'], tools:[] },
+  { id:'promo', name:'Promo Launcher', kind:'command', cmd:'/55-google-ads-promo <slug>', writes:'approval', role:'Time-limited sales in Google Ads', what:'Time-limited sales in Google Ads.', logic:[], input:'Client slug.', output:[], files:[], tools:[] },
+  { id:'cgads', name:'ChatGPT Ads Builder', kind:'command', cmd:'/55-chatgpt-ads-structure <name>', writes:'local', role:'ChatGPT Ads bulk upload file', what:'ChatGPT Ads bulk upload file.', logic:[], input:'Client slug.', output:[], files:['scripts/chatgpt_ads_builder.py'], tools:[] },
+  { id:'ga4q', name:'GA4 Analyst', kind:'command', cmd:'/55-ga4-data-analyst <slug> <question>', writes:'read', role:'Plain-language GA4 answers', what:'Plain-language GA4 answers.', logic:[], input:'Client slug.', output:[], files:['scripts/ga4_reports.py'], tools:[] },
+  { id:'monthly', name:'Monthly Reporter', kind:'command', cmd:'/55-monthly-report <slug>', writes:'local', role:'Monthly client report', what:'Builds the monthly HTML report: one layout for shops, one for lead generation.', logic:[], input:'Client slug and month.', output:[], files:['scripts/report_ecomm.py','scripts/report_leadgen.py'] },
+  { id:'pdfgen', name:'PDF Designer', kind:'command', cmd:'/55-pdf-generator <slug>', writes:'local', role:'Client-branded PDFs', what:'Client-branded PDFs.', logic:[], input:'Client slug.', output:[], files:['scripts/audit_report_pdf.py','scripts/work_summary_pdf.py','scripts/campaign_summary_pdf.py'], tools:[] }
+]});
 
 /* ---------- Render ---------- */
 const world = document.getElementById('world');

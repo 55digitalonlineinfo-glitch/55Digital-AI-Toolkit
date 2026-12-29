@@ -41,3 +41,21 @@ If yes, before generating:
 2. **Agency branding** — read `brand_config.json`'s `agency_name`. If it's missing or still the placeholder `"Your Agency Name"`, ask the user for their actual agency name and write it into `brand_config.json` (`agency_name` field) so every future client's PDF is branded correctly without asking again. If it's already set to something real, don't ask — just proceed.
 
 Then: `.venv/bin/python3 scripts/generate_audit_pdf.py $1 clients/$1/reports/full_account_audit_<date>.json`, and tell them where the PDF landed.
+
+## Judgement rules (apply to every finding)
+- Analyse only ACTIVE campaigns, ad groups, ads and assets. Paused items are not findings.
+- Conversions: check what bidding really uses. A primary action counts for bidding only inside a biddable category x origin goal (`customer_conversion_goal`, `campaign_conversion_goal`, custom goals), so read those, not just `primary_for_goal`. Two purchase actions in one bidding goal can count the same order twice.
+- Google-hosted actions (calls from ads, store visits, YouTube) cannot be set to Secondary; propose the goal-level `biddable` switch instead.
+- Lost impression share to budget is a Fail only when material (about 20% or more); about 10% is a Pass.
+- Never recommend removing a tCPA/tROAS target just to get more volume: CPCs can jump. Move targets in 10-15% steps, and ask for the breakeven ROAS before naming a target.
+- Brand bidding is the client's decision: ask, and propose a test instead of ordering it.
+- Smart Bidding ignores device, schedule and audience bid adjustments; recommend budget, schedule on/off or campaign splits instead.
+- Choose the conversion window from `segments.conversion_lag_bucket` data, never by habit.
+- Every row with something to fix states what is lost if it is not fixed, with real numbers, marked as an estimate when it is one. Never invent a figure.
+- Never list the same problem in two sections.
+
+## Detailed client PDF (alternative in Step 4)
+For a longer client PDF with score, SWOT and a full findings table, write a spec shaped like `scripts/assets/audit_spec.example.json` in the client's language (en, pl or uk) with the client's own colours and logo, then run
+`.venv/bin/python3 scripts/audit_report_pdf.py clients/$1/reports/audit/spec.json --out clients/$1/reports/audit/audit.pdf`.
+The score is 1-100: `round(100 * (ok + 0.5 * manual) / (ok + fail + manual))`, N/A rows excluded.
+

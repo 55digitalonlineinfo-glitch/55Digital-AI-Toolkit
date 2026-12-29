@@ -76,7 +76,7 @@ def discover_internal_links(base_url: str, html: str, limit: int = 8) -> list:
     homepage's raw HTML, skipping nav chrome and legal/contact boilerplate.
 
     A homepage's own text is often just a summary — real product lines (e.g.
-    a "meble-lazienkowe" category page) live one click away and are easy to
+    a "garden-furniture" category page) live one click away and are easy to
     miss if only the homepage is ever fetched."""
     domain = urlparse(base_url).netloc
     seen = []

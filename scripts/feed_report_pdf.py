@@ -233,6 +233,19 @@ def build(spec, base):
         sys.exit("ERROR: em dash in report text - use a hyphen (workspace rule)")
     return doc
 
+GUIDELINE_CSS = '''
+/* docs/pdf-guidelines: same look, legibility and craft fixes only */
+body{font-variant-numeric:tabular-nums;line-height:1.4}
+h1,h2{text-wrap:balance}p,td,li,span{text-wrap:pretty}
+::selection{background:__P__;color:#111}
+.sub,.lead,.note{max-width:140mm}
+'''
+
+def apply_guidelines(css):
+    """Same dark glass look + the guideline rules: nothing under 8.5pt, tabular digits, line height, balanced headings."""
+    css = css + GUIDELINE_CSS.replace("__P__", "#F39C1F")
+    return re.sub(r"font-size:(\d+(?:\.\d+)?)pt", lambda m: f"font-size:{max(float(m.group(1)), 8.5):g}pt", css)
+
 def hex_rgb(h):
     h = h.lstrip("#"); return ",".join(str(int(h[i:i+2], 16)) for i in (0, 2, 4))
 

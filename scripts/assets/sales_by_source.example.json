@@ -1,0 +1,631 @@
+{
+  "client": "Example Shop",
+  "lang": "en",
+  "period_label": "1-7 December 2026",
+  "currency": "PLN",
+  "brand": {
+    "primary": "#3E5CE7",
+    "primary_light": "#8FA2F5",
+    "bg": "#111218",
+    "bg2": "#1b1d27",
+    "secondary": "#6b748b",
+    "font": "Inter Tight",
+    "logo": "example_logo.svg"
+  },
+  "sources": {
+    "google": "Google Ads (cpc)",
+    "meta": "Meta (cpc)",
+    "other": "Direct and organic"
+  },
+  "paid": {
+    "google": 1400,
+    "meta": 900
+  },
+  "notes": [
+    "Fictional example data. Orders come from the store export, source from UTM tags."
+  ],
+  "orders": [
+    {
+      "source": "google",
+      "total": 49
+    },
+    {
+      "source": "meta",
+      "total": 298
+    },
+    {
+      "source": "other",
+      "total": 49
+    },
+    {
+      "source": "other",
+      "total": 178
+    },
+    {
+      "source": "other",
+      "total": 49
+    },
+    {
+      "source": "meta",
+      "total": 498
+    },
+    {
+      "source": "other",
+      "total": 149
+    },
+    {
+      "source": "other",
+      "total": 49
+    },
+    {
+      "source": "meta",
+      "total": 298
+    },
+    {
+      "source": "other",
+      "total": 98
+    },
+    {
+      "source": "other",
+      "total": 49
+    },
+    {
+      "source": "other",
+      "total": 149
+    },
+    {
+      "source": "google",
+      "total": 249
+    },
+    {
+      "source": "other",
+      "total": 89
+    },
+    {
+      "source": "other",
+      "total": 178
+    },
+    {
+      "source": "other",
+      "total": 498
+    },
+    {
+      "source": "meta",
+      "total": 178
+    },
+    {
+      "source": "google",
+      "total": 89
+    },
+    {
+      "source": "google",
+      "total": 49
+    },
+    {
+      "source": "other",
+      "total": 149
+    },
+    {
+      "source": "meta",
+      "total": 249
+    },
+    {
+      "source": "meta",
+      "total": 178
+    },
+    {
+      "source": "google",
+      "total": 498
+    },
+    {
+      "source": "other",
+      "total": 249
+    },
+    {
+      "source": "other",
+      "total": 49
+    },
+    {
+      "source": "google",
+      "total": 49
+    },
+    {
+      "source": "meta",
+      "total": 49
+    },
+    {
+      "source": "google",
+      "total": 49
+    },
+    {
+      "source": "meta",
+      "total": 49
+    },
+    {
+      "source": "google",
+      "total": 178
+    },
+    {
+      "source": "meta",
+      "total": 498
+    },
+    {
+      "source": "google",
+      "total": 498
+    },
+    {
+      "source": "other",
+      "total": 98
+    },
+    {
+      "source": "google",
+      "total": 298
+    },
+    {
+      "source": "other",
+      "total": 49
+    },
+    {
+      "source": "google",
+      "total": 178
+    },
+    {
+      "source": "google",
+      "total": 98
+    },
+    {
+      "source": "meta",
+      "total": 178
+    },
+    {
+      "source": "meta",
+      "total": 178
+    },
+    {
+      "source": "google",
+      "total": 178
+    },
+    {
+      "source": "google",
+      "total": 298
+    },
+    {
+      "source": "google",
+      "total": 498
+    },
+    {
+      "source": "meta",
+      "total": 498
+    },
+    {
+      "source": "meta",
+      "total": 89
+    },
+    {
+      "source": "google",
+      "total": 178
+    },
+    {
+      "source": "meta",
+      "total": 98
+    },
+    {
+      "source": "other",
+      "total": 98
+    },
+    {
+      "source": "google",
+      "total": 249
+    },
+    {
+      "source": "google",
+      "total": 98
+    },
+    {
+      "source": "other",
+      "total": 98
+    },
+    {
+      "source": "google",
+      "total": 49
+    },
+    {
+      "source": "google",
+      "total": 178
+    },
+    {
+      "source": "other",
+      "total": 178
+    },
+    {
+      "source": "google",
+      "total": 49
+    },
+    {
+      "source": "google",
+      "total": 89
+    },
+    {
+      "source": "google",
+      "total": 149
+    },
+    {
+      "source": "google",
+      "total": 298
+    },
+    {
+      "source": "other",
+      "total": 149
+    },
+    {
+      "source": "other",
+      "total": 178
+    },
+    {
+      "source": "google",
+      "total": 249
+    }
+  ],
+  "lines": [
+    {
+      "source": "google",
+      "product": "Travel press",
+      "qty": 1,
+      "total": 49
+    },
+    {
+      "source": "meta",
+      "product": "Scale",
+      "qty": 2,
+      "total": 298
+    },
+    {
+      "source": "other",
+      "product": "Gooseneck kettle",
+      "qty": 1,
+      "total": 49
+    },
+    {
+      "source": "other",
+      "product": "Coffee grinder",
+      "qty": 2,
+      "total": 178
+    },
+    {
+      "source": "other",
+      "product": "Paper filters",
+      "qty": 1,
+      "total": 49
+    },
+    {
+      "source": "meta",
+      "product": "Gooseneck kettle",
+      "qty": 2,
+      "total": 498
+    },
+    {
+      "source": "other",
+      "product": "Ceramic mug",
+      "qty": 1,
+      "total": 149
+    },
+    {
+      "source": "other",
+      "product": "Travel press",
+      "qty": 1,
+      "total": 49
+    },
+    {
+      "source": "meta",
+      "product": "Travel press",
+      "qty": 2,
+      "total": 298
+    },
+    {
+      "source": "other",
+      "product": "Travel press",
+      "qty": 2,
+      "total": 98
+    },
+    {
+      "source": "other",
+      "product": "Gooseneck kettle",
+      "qty": 1,
+      "total": 49
+    },
+    {
+      "source": "other",
+      "product": "Ceramic mug",
+      "qty": 1,
+      "total": 149
+    },
+    {
+      "source": "google",
+      "product": "Travel press",
+      "qty": 1,
+      "total": 249
+    },
+    {
+      "source": "other",
+      "product": "Paper filters",
+      "qty": 1,
+      "total": 89
+    },
+    {
+      "source": "other",
+      "product": "Paper filters",
+      "qty": 2,
+      "total": 178
+    },
+    {
+      "source": "other",
+      "product": "Scale",
+      "qty": 2,
+      "total": 498
+    },
+    {
+      "source": "meta",
+      "product": "Travel press",
+      "qty": 2,
+      "total": 178
+    },
+    {
+      "source": "google",
+      "product": "Ceramic mug",
+      "qty": 1,
+      "total": 89
+    },
+    {
+      "source": "google",
+      "product": "Travel press",
+      "qty": 1,
+      "total": 49
+    },
+    {
+      "source": "other",
+      "product": "Scale",
+      "qty": 1,
+      "total": 149
+    },
+    {
+      "source": "meta",
+      "product": "Ceramic mug",
+      "qty": 1,
+      "total": 249
+    },
+    {
+      "source": "meta",
+      "product": "Scale",
+      "qty": 2,
+      "total": 178
+    },
+    {
+      "source": "google",
+      "product": "Paper filters",
+      "qty": 2,
+      "total": 498
+    },
+    {
+      "source": "other",
+      "product": "Paper filters",
+      "qty": 1,
+      "total": 249
+    },
+    {
+      "source": "other",
+      "product": "Ceramic mug",
+      "qty": 1,
+      "total": 49
+    },
+    {
+      "source": "google",
+      "product": "Paper filters",
+      "qty": 1,
+      "total": 49
+    },
+    {
+      "source": "meta",
+      "product": "Scale",
+      "qty": 1,
+      "total": 49
+    },
+    {
+      "source": "google",
+      "product": "Scale",
+      "qty": 1,
+      "total": 49
+    },
+    {
+      "source": "meta",
+      "product": "Scale",
+      "qty": 1,
+      "total": 49
+    },
+    {
+      "source": "google",
+      "product": "Scale",
+      "qty": 2,
+      "total": 178
+    },
+    {
+      "source": "meta",
+      "product": "Gooseneck kettle",
+      "qty": 2,
+      "total": 498
+    },
+    {
+      "source": "google",
+      "product": "Ceramic mug",
+      "qty": 2,
+      "total": 498
+    },
+    {
+      "source": "other",
+      "product": "Paper filters",
+      "qty": 2,
+      "total": 98
+    },
+    {
+      "source": "google",
+      "product": "Ceramic mug",
+      "qty": 2,
+      "total": 298
+    },
+    {
+      "source": "other",
+      "product": "Travel press",
+      "qty": 1,
+      "total": 49
+    },
+    {
+      "source": "google",
+      "product": "Scale",
+      "qty": 2,
+      "total": 178
+    },
+    {
+      "source": "google",
+      "product": "Scale",
+      "qty": 2,
+      "total": 98
+    },
+    {
+      "source": "meta",
+      "product": "Scale",
+      "qty": 2,
+      "total": 178
+    },
+    {
+      "source": "meta",
+      "product": "Coffee grinder",
+      "qty": 2,
+      "total": 178
+    },
+    {
+      "source": "google",
+      "product": "Coffee grinder",
+      "qty": 2,
+      "total": 178
+    },
+    {
+      "source": "google",
+      "product": "Scale",
+      "qty": 2,
+      "total": 298
+    },
+    {
+      "source": "google",
+      "product": "Ceramic mug",
+      "qty": 2,
+      "total": 498
+    },
+    {
+      "source": "meta",
+      "product": "Coffee grinder",
+      "qty": 2,
+      "total": 498
+    },
+    {
+      "source": "meta",
+      "product": "Gooseneck kettle",
+      "qty": 1,
+      "total": 89
+    },
+    {
+      "source": "google",
+      "product": "Coffee grinder",
+      "qty": 2,
+      "total": 178
+    },
+    {
+      "source": "meta",
+      "product": "Coffee grinder",
+      "qty": 2,
+      "total": 98
+    },
+    {
+      "source": "other",
+      "product": "Travel press",
+      "qty": 2,
+      "total": 98
+    },
+    {
+      "source": "google",
+      "product": "Paper filters",
+      "qty": 1,
+      "total": 249
+    },
+    {
+      "source": "google",
+      "product": "Paper filters",
+      "qty": 2,
+      "total": 98
+    },
+    {
+      "source": "other",
+      "product": "Paper filters",
+      "qty": 2,
+      "total": 98
+    },
+    {
+      "source": "google",
+      "product": "Coffee grinder",
+      "qty": 1,
+      "total": 49
+    },
+    {
+      "source": "google",
+      "product": "Scale",
+      "qty": 2,
+      "total": 178
+    },
+    {
+      "source": "other",
+      "product": "Travel press",
+      "qty": 2,
+      "total": 178
+    },
+    {
+      "source": "google",
+      "product": "Ceramic mug",
+      "qty": 1,
+      "total": 49
+    },
+    {
+      "source": "google",
+      "product": "Paper filters",
+      "qty": 1,
+      "total": 89
+    },
+    {
+      "source": "google",
+      "product": "Gooseneck kettle",
+      "qty": 1,
+      "total": 149
+    },
+    {
+      "source": "google",
+      "product": "Scale",
+      "qty": 2,
+      "total": 298
+    },
+    {
+      "source": "other",
+      "product": "Coffee grinder",
+      "qty": 1,
+      "total": 149
+    },
+    {
+      "source": "other",
+      "product": "Travel press",
+      "qty": 2,
+      "total": 178
+    },
+    {
+      "source": "google",
+      "product": "Scale",
+      "qty": 1,
+      "total": 249
+    }
+  ]
+}

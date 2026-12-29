@@ -21,6 +21,9 @@ cd "$WORKSPACE"
 # on this script's own "→" in build_dashboard.py's print output. No-op on macOS/Linux.
 export PYTHONUTF8=1
 
+# Website uptime history for the dashboard's Website tab; never blocks the build.
+"$WORKSPACE/.venv/bin/python3" scripts/site_check.py --all || true
+
 "$WORKSPACE/.venv/bin/python3" scripts/build_dashboard.py
 
 if [[ -f "$WORKSPACE/scripts/deploy_dashboard.sh" && -f "$WORKSPACE/scripts/.hostinger-credentials" ]]; then

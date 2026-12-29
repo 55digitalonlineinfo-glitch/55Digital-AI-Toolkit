@@ -22,6 +22,7 @@ Usage    : python3 scripts/keyword_research.py <client_slug> "term one, term two
            python3 scripts/keyword_research.py <client_slug> "term" --network search_and_partners
            python3 scripts/keyword_research.py <client_slug> "term" --no-ideas
            python3 scripts/keyword_research.py <client_slug> "term" --idea-limit 50
+           python3 scripts/keyword_research.py <client_slug> --seed-url https://example.com/category
 Changelog: 2026-07-18  Initial version
            2026-07-27  Added "similar keyword ideas" section (GenerateKeywordIdeas,
                        on by default) — previously only reported data for the exact
@@ -146,7 +147,7 @@ def fetch_historical_metrics(client, ga_client, customer_id, terms, geo, languag
     return kwp_idea_service.generate_keyword_historical_metrics(request=request)
 
 
-def fetch_keyword_ideas(ga_client, customer_id, seed_terms, geo, language, network_enum, page_size=200):
+def fetch_keyword_ideas(ga_client, customer_id, seed_terms, geo, language, network_enum, page_size=200, url=None):
     """Keyword Planner's 'Get keyword ideas' mode (GenerateKeywordIdeas, seeded from seed_terms) —
     distinct from fetch_historical_metrics above, which only returns data for the exact terms given.
     This surfaces related/similar terms Google itself suggests, same as the Keyword Planner UI's
@@ -154,7 +155,13 @@ def fetch_keyword_ideas(ga_client, customer_id, seed_terms, geo, language, netwo
     kwp_idea_service = ga_client.get_service("KeywordPlanIdeaService")
     request = ga_client.get_type("GenerateKeywordIdeasRequest")
     request.customer_id = customer_id
-    request.keyword_seed.keywords.extend(seed_terms)
+    if url and seed_terms:
+        request.keyword_and_url_seed.url = url
+        request.keyword_and_url_seed.keywords.extend(seed_terms)
+    elif url:
+        request.url_seed.url = url
+    else:
+        request.keyword_seed.keywords.extend(seed_terms)
     request.language = language
     request.geo_target_constants.append(geo)
     request.keyword_plan_network = network_enum
@@ -276,6 +283,8 @@ def main():
                               "mode, seeded from the requested terms) — on by default.")
     parser.add_argument("--idea-limit", type=int, default=20,
                          help="Max number of similar-keyword ideas to show, sorted by volume (default: 20)")
+    parser.add_argument("--seed-url", help="Also seed the ideas with a landing page URL. With no terms, ideas come "
+                                           "from the URL alone. Pages behind a bot check can return nothing.")
     args = parser.parse_args()
 
     try:
@@ -288,8 +297,10 @@ def main():
         terms = [t.strip() for t in Path(args.file).read_text(encoding="utf-8").splitlines() if t.strip()]
     elif args.terms:
         terms = [t.strip() for t in args.terms.split(",") if t.strip()]
+    elif args.seed_url:
+        terms = []
     else:
-        print("Provide terms as a comma-separated argument or via --file")
+        print("Provide terms as a comma-separated argument, via --file, or use --seed-url")
         sys.exit(2)
 
     if len(terms) > 10000:
@@ -316,13 +327,15 @@ def main():
     network_label = "Google Search + Partners" if args.network == "search_and_partners" else "Google Search"
 
     existing_keywords = fetch_existing_keywords(ga, client_meta["customer_id"])
-    response = fetch_historical_metrics(client_meta, ga_client, client_meta["customer_id"], terms, geo, language, network_enum)
+    matched_texts = set()
+    if terms:
+        response = fetch_historical_metrics(client_meta, ga_client, client_meta["customer_id"], terms, geo, language, network_enum)
+        report, matched_texts = build_report(client_meta, terms, response, existing_keywords, network_label)
+        print(report)
 
-    report, matched_texts = build_report(client_meta, terms, response, existing_keywords, network_label)
-    print(report)
-
-    if not args.no_ideas:
-        idea_response = fetch_keyword_ideas(ga_client, client_meta["customer_id"], terms, geo, language, network_enum)
+    if args.seed_url or not args.no_ideas:
+        idea_response = fetch_keyword_ideas(ga_client, client_meta["customer_id"], terms, geo, language, network_enum,
+                                            url=args.seed_url)
         print(build_ideas_section(idea_response, matched_texts, existing_keywords, args.idea_limit))
 
     print("=" * 70)

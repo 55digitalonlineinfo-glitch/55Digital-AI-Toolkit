@@ -9,7 +9,7 @@ Run: `.venv/bin/python3 scripts/ga4_dashboard.py $1 --list-events --days 30`
 
 This prints every real event fired in the period, with two columns: GA4's native `conversions` count (a raw total of every event marked a "key event" in the property — **not** unique conversions, and often inflated by passive events like `view_item`/`page_view` also being marked as key events) and the true `eventCount` (real occurrences). It also prints a recommended `--conversion-event` pick.
 
-**Never skip straight to building the dashboard on GA4's default blended `conversions` metric without checking this first** — on a real account this showed 22,066 "conversions" against 9,903 sessions, and the breakdown revealed `view_item` + `view_item_list` (pure browsing) made up 84% of that number, with actual `purchase` under 1%. Trusting the blended default without checking would have shipped a materially misleading headline number to the client.
+**Never skip straight to building the dashboard on GA4's default blended `conversions` metric without checking this first** — on a real account this showed more than twice as many "conversions" as sessions, and the breakdown revealed `view_item` + `view_item_list` (pure browsing) made up 84% of that number, with actual `purchase` under 1%. Trusting the blended default without checking would have shipped a materially misleading headline number to the client.
 
 ## Step 2 — Ask the user which event(s) should count
 Present the event breakdown and the recommended pick, then ask (don't just proceed on the recommendation silently):

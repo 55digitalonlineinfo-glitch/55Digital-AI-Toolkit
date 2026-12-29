@@ -1,0 +1,94 @@
+{
+  "client": "Acme Example Co.",
+  "lang": "en",
+  "date_label": "Example audit",
+  "brand": {
+    "primary": "#3E5CE7",
+    "bg": "#111218",
+    "bg2": "#1b1d27",
+    "font": "Inter Tight",
+    "logo": "example_logo.svg"
+  },
+  "score": 68,
+  "score_reason": "Tracking works; budget and negatives need attention. Example data.",
+  "kpis": [
+    {
+      "v": "4,900 USD",
+      "l": "cost, 90 days"
+    },
+    {
+      "v": "212",
+      "l": "conversions"
+    },
+    {
+      "v": "23 USD",
+      "l": "cost per conversion"
+    },
+    {
+      "v": "31%",
+      "l": "impression share lost to budget"
+    }
+  ],
+  "swot": {
+    "s": [
+      "Conversion tracking records form and call leads."
+    ],
+    "w": [
+      "Brand and generic keywords share one campaign."
+    ],
+    "o": [
+      "About 90 extra leads a month if the winning campaign is not capped."
+    ],
+    "t": [
+      "Rising CPC in the core ad group."
+    ]
+  },
+  "fix": {
+    "high": [
+      "<b>Search - Services</b>: raise the daily budget from 40 to 60 USD."
+    ],
+    "medium": [
+      "Add negative keywords for job queries."
+    ],
+    "low": [
+      "Pause expired sitelinks."
+    ]
+  },
+  "exec": "The account converts, but its best campaign stops early each day. Example text.",
+  "rows": [
+    {
+      "cat": "Budget",
+      "item": "Lost impression share",
+      "status": "fail",
+      "finding": "31% lost to budget.",
+      "why": "The winner is capped.",
+      "ifnot": "About 90 leads a month are missed (estimate).",
+      "fix": "Raise the daily budget to 60 USD."
+    },
+    {
+      "cat": "Tracking",
+      "item": "Primary conversions",
+      "status": "ok",
+      "finding": "Form and call are primary.",
+      "why": "Bidding learns on real leads.",
+      "ifnot": "A micro event as primary would inflate results.",
+      "fix": "Keep."
+    }
+  ],
+  "working": [
+    {
+      "icon": "check",
+      "t": "Tracking",
+      "d": "Leads are recorded."
+    }
+  ],
+  "checklist": [
+    {
+      "text": "Raise Search - Services budget to 60 USD.",
+      "state": "todo"
+    }
+  ],
+  "manual": [
+    "Consent Mode defaults on the live site."
+  ]
+}

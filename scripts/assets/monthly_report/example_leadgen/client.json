@@ -1,0 +1,10 @@
+{
+  "slug": "example",
+  "name": "Example Auto Service",
+  "customer_id": "0000000000",
+  "currency": "USD",
+  "business_type": "lead_gen",
+  "report": {
+    "agency": "Example Agency"
+  }
+}

@@ -51,6 +51,10 @@ rsync -a "$WORKSPACE/" "$OUT_DIR/" \
     --exclude "merchant-center-credentials.json" \
     --exclude "scripts/.hostinger-credentials" \
     --exclude "scripts/.license_admin_token" \
+    --exclude "scripts/.gtm-token*.json" \
+    --exclude "chatgpt-ads/" \
+    --exclude "logs/" \
+    --exclude "monthly-report-example/" \
     --exclude "scripts/issue_license_key.py" \
     --exclude "license-server/" \
     --exclude "clients.json" \

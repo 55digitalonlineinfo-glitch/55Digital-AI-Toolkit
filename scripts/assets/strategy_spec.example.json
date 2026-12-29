@@ -1,0 +1,158 @@
+{
+  "client": "Example Shop",
+  "lang": "en",
+  "date_label": "December 2026",
+  "head": "Google Ads strategy",
+  "brand": {
+    "primary": "#3E5CE7",
+    "primary_light": "#8FA2F5",
+    "bg": "#111218",
+    "bg2": "#1b1d27",
+    "secondary": "#6b748b",
+    "font": "Inter Tight",
+    "logo": "example_logo.svg"
+  },
+  "cover": {
+    "eyebrow": "Google Ads \u00b7 review and plan",
+    "title": "Results and",
+    "accent": "next quarter plan",
+    "lead": "What worked, what did not and where the budget goes next. All figures in this example are fictional.",
+    "kpis": [
+      [
+        "4.2",
+        "ROAS, last 90 days"
+      ],
+      [
+        "1,240",
+        "orders from ads"
+      ],
+      [
+        "18%",
+        "lower cost per order"
+      ],
+      [
+        "3",
+        "priority campaigns"
+      ]
+    ],
+    "note": "Source: Google Ads"
+  },
+  "pages": [
+    {
+      "title": "Results",
+      "sub": "Quarter against quarter.",
+      "blocks": [
+        {
+          "t": "table",
+          "head": [
+            "Campaign",
+            "Spend",
+            "Orders",
+            "ROAS"
+          ],
+          "rows": [
+            [
+              "Brand search",
+              "900",
+              "310",
+              "11.4"
+            ],
+            [
+              "Generic search",
+              "4,200",
+              "380",
+              "2.9"
+            ],
+            [
+              "Performance Max",
+              "6,100",
+              "550",
+              "4.1"
+            ]
+          ],
+          "foot": [
+            [
+              "Total",
+              "11,200",
+              "1,240",
+              "4.2"
+            ]
+          ]
+        },
+        {
+          "t": "bars",
+          "title": "Orders by month",
+          "items": [
+            {
+              "label": "Sep",
+              "value": 360
+            },
+            {
+              "label": "Oct",
+              "value": 410
+            },
+            {
+              "label": "Nov",
+              "value": 470
+            }
+          ]
+        },
+        {
+          "t": "text",
+          "eyebrow": "What it means",
+          "text": "**Performance Max** grew fastest. Generic search needs tighter keywords."
+        }
+      ]
+    },
+    {
+      "title": "Plan",
+      "blocks": [
+        {
+          "t": "cards",
+          "cols": 3,
+          "items": [
+            {
+              "h": "Brand",
+              "big": "10%",
+              "text": "Protect demand that already exists."
+            },
+            {
+              "h": "Generic",
+              "big": "35%",
+              "text": "Keep only converting themes."
+            },
+            {
+              "h": "PMax",
+              "big": "55%",
+              "text": "Scale with feed improvements."
+            }
+          ]
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "n": "1",
+              "h": "Clean up",
+              "text": "Negative keywords and ad groups without sales."
+            },
+            {
+              "n": "2",
+              "h": "Feed",
+              "text": "Rewrite titles of the top products."
+            },
+            {
+              "n": "3",
+              "h": "Scale",
+              "text": "Raise budgets while ROAS holds."
+            }
+          ]
+        },
+        {
+          "t": "note",
+          "text": "Estimates are not guarantees."
+        }
+      ]
+    }
+  ]
+}

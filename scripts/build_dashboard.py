@@ -17,23 +17,31 @@ Changelog: 2026-07-18  Initial version
                        links to the client's "report_url" (clients.json) instead; old
                        drafts/previews are skipped. New look: floating dark sidebar with
                        client logos, dark mode, archived clients ("archived": true).
+           Website tab: clients/<slug>/data/site_checks.json (scripts/site_check.py).
+           Meta Ads cards (optional): clients/<slug>/data/meta_pulse.json.
+           Env overrides for a second, separate dashboard: PPC_CLIENTS_DIR, PPC_DASHBOARD_OUT_DIR,
+           PPC_CLIENT_REGISTRY_MODULE, PPC_AGENCY_NAME.
 """
 
+import importlib
 import json
+import os
 import re
 import sys
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CLIENTS_DIR = ROOT / "clients"
-OUT_DIR = ROOT / "dashboard"
+CLIENTS_DIR = Path(os.environ.get("PPC_CLIENTS_DIR", ROOT / "clients"))
+OUT_DIR = Path(os.environ.get("PPC_DASHBOARD_OUT_DIR", ROOT / "dashboard"))
 TEMPLATE = ROOT / "scripts" / "dashboard_template.html"
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from client_registry import CLIENTS as CLIENT_META  # noqa: E402
+CLIENT_META = importlib.import_module(os.environ.get("PPC_CLIENT_REGISTRY_MODULE", "client_registry")).CLIENTS
 from change_log import query_changes  # noqa: E402
-from brand import AGENCY_NAME  # noqa: E402
+from brand import AGENCY_NAME as _DEFAULT_AGENCY_NAME  # noqa: E402
+
+AGENCY_NAME = os.environ.get("PPC_AGENCY_NAME", _DEFAULT_AGENCY_NAME)
 
 REPORT_TYPE_RE = re.compile(
     r"^(?P<type>keywords_audit|pmax_audit|pmax_brand_generic_audit|best_sellers_rotate|feed_audit|full_account_audit|daily_check)_"
@@ -64,6 +72,18 @@ def parse_report_stats(report_type: str, content: str) -> dict:
         m = re.search(r"Negated this run:\s*(\d+)", content) or re.search(r"Terms negated\s*:\s*(\d+)", content)
         if m:
             stats["negated"] = int(m.group(1))
+        else:
+            # Claude writes these logs freely (markdown table, bold labels, heading counts), so fall back
+            # in order: "Negated this run ... N" in any layout, "NEGATED (N exact ...)" heading, then count the
+            # numbered "[NEGATED]" lines. Without this the Overview chart showed 0 for most audit days.
+            m = (re.search(r"Negated this run[^\d\n]*?(\d+)", content)
+                 or re.search(r"^[#*\s\d.]*NEGATED\b[^\n]*?(\d+)\s*(?:exact|terms?|negatives?|added)", content, re.M))
+            if m:
+                stats["negated"] = int(m.group(1))
+            else:
+                n = len(re.findall(r"^\s*\d+\.\s*\[NEGATED\]", content, re.M))
+                if n:
+                    stats["negated"] = n
         m = re.search(r"Terms reviewed:\s*(\d+)", content)
         if m:
             stats["reviewed"] = int(m.group(1))
@@ -143,6 +163,23 @@ def parse_daily_check_pulse(content: str) -> dict:
                 "days_elapsed": int(days_elapsed),
                 "days_total": int(days_total),
             }
+
+    # Per-category pacing (clients with sub_budgets and a custom billing cycle) + cycle label
+    if pulse["budget"] and pulse["budget"].get("status") in ("ok", "flag"):
+        subs = []
+        for sm in re.finditer(r"SUB-BUDGET \| (.+?) \| ([\d.]+) \| ([\d.]+) \| (\d+) \| ([+-]\d+) \| (OK|FLAG)(?: \| ([\d.]+))?(?: \| ([\d.]+))?(?: \| (\d+))?(?: \| value=([\d.]+))?\s*$", budget_sec, re.M):
+            n, spent, bud, pct, delta, tag, yday, convs, left, val = sm.groups()
+            subs.append({"name": n, "spent": float(spent), "budget": float(bud), "pct": int(pct),
+                         "delta": int(delta), "status": "ok" if tag == "OK" else "flag",
+                         "yesterday": float(yday) if yday else None,
+                         "conversions": float(convs) if convs else None,
+                         "conv_value": float(val) if val else None,  # cycle conversion value -> ROAS tile line
+                         "days_left": int(left) if left else None})  # only sub-budgets with their own end date
+        if subs:
+            pulse["budget"]["sub_budgets"] = subs
+        cm = re.search(r"Cycle\s*: (\S+) -> (\S+) \(", budget_sec)
+        if cm:
+            pulse["budget"]["cycle"] = {"from": cm.group(1), "to": cm.group(2)}
 
     if pulse["budget"] and pulse["budget"].get("status") != "unconfigured":
         m = re.search(
@@ -277,10 +314,15 @@ def parse_conversion_trend(body: str) -> list:
                 "cost": float(cost), "roas": None if roas == "n/a" else float(roas),
             })
             continue
-        m = re.match(r"(\d{2}\.\d{2}) - ([\d.]+) conv", line)
+        m = re.match(r"(\d{2}\.\d{2}) - ([\d.]+) conv(?: \(\+([\d.]+) extra\))?(?: \(cost ([\d.]+)\))?", line)
         if m:
-            date_s, conv = m.groups()
-            days.append({"date": date_s, "conv": float(conv)})
+            date_s, conv, extra, cost = m.groups()
+            day = {"date": date_s, "conv": float(conv)}
+            if extra is not None:
+                day["extra"] = float(extra)
+            if cost is not None:
+                day["cost"] = float(cost)
+            days.append(day)
     return days
 
 
@@ -358,6 +400,12 @@ SCRIPT_INFO = {
     "run_daily_check.sh": ("Daily pulse-check",
         "Checks conversion tracking, budget pacing and cost changes. Feeds the Daily Check tab.",
         "Automatic, when scheduled", False),
+    "site_check.py": ("Website uptime check",
+        "Checks that each client website answers and keeps 30 days of history for the Website tab.",
+        "Automatic, with every dashboard rebuild", False),
+    "lead_drop_diagnosis.py": ("Lead drop diagnosis",
+        "Compares two periods and finds where leads were lost, down to keyword level.",
+        "Manual", False),
 }
 
 BINARY_REPORT_EXTS = {"pdf"}  # not text — never decode as UTF-8, never embed content
@@ -407,7 +455,7 @@ def scan_reports(reports_dir: Path, slug: str = "") -> list:
 
 
 def copy_logo(slug: str, client_dir: Path):
-    """clients/<slug>/logo.png (from scripts/fetch_client_logos.py, or saved by hand) -> dashboard/logos/<slug>.png.
+    """clients/<slug>/logo.png (from scripts/fetch_client_logos.py) -> dashboard/logos/<slug>.png.
     Returns the relative URL with a cache-buster, or None (initials avatar is used)."""
     src = client_dir / "logo.png"
     if not src.exists():
@@ -418,6 +466,19 @@ def copy_logo(slug: str, client_dir: Path):
     if not dst.exists() or dst.read_bytes() != data:
         dst.write_bytes(data)
     return f"logos/{slug}.png?v={int(src.stat().st_mtime)}"
+
+
+def copy_static_assets():
+    """scripts/assets/dashboard/* (platform icons, etc.) -> dashboard/assets/* — copied as-is,
+    referenced by relative URL from dashboard_template.html so the page still works from file://."""
+    src_dir = Path(__file__).resolve().parent / "assets" / "dashboard"
+    if not src_dir.exists():
+        return
+    dst_dir = OUT_DIR / "assets"
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    for f in src_dir.iterdir():
+        if f.is_file():
+            (dst_dir / f.name).write_bytes(f.read_bytes())
 
 
 NEG_KEEP_DAYS = 90  # negatives shown in the Negatives tab (lazy data file)
@@ -458,6 +519,20 @@ def parse_audit(r: dict, content: str):
             else:
                 out["k"].append([[t.strip() for t in term.split(" / ") if t.strip()], short_reason(why)])
         out["live"] = r["status"] in ("success", None)
+        # campaign-level format: 'Campaign : X' headers, '[NEGATE] t | cat | why' lines and
+        # 'Added BROAD brands (N): a, b'
+        campaign = ""
+        for line in body.splitlines():
+            cm = re.match(r"Campaign\s*:\s*(.+?)(?:\s{2,}\[.*)?$", line)
+            if cm:
+                campaign = cm.group(1).strip()
+                continue
+            nm = re.search(r"\[NEGATE\]\s*(.+?)\s*\|\s*(.+)", line)
+            if nm:
+                out["n"].append([nm.group(1).strip(), short_reason(nm.group(2).split("|")[-1]), campaign])
+            bm = re.match(r"\s*Added BROAD brands \(\d+\):\s*(.+)", line)
+            if bm and bm.group(1).strip() != "-":
+                out["b"].extend([t.strip(), "competitor brand"] for t in bm.group(1).split(",") if t.strip())
     else:
         out["live"] = "changes applied" in body
         out["rev"] = sum(int(x) for x in re.findall(r"Terms total\s*:\s*(\d+)", body)) or None
@@ -543,6 +618,29 @@ def build():
         pulse = parse_daily_check_pulse(latest_daily_check["content"]) if latest_daily_check else None
         if pulse:
             pulse["date"] = latest_daily_check["date"]
+            pulse["conversion_note"] = meta.get("conversion_note")
+            pulse["extra_note"] = (meta.get("extra_note") or "Extra actions (not counted as conversions)") if meta.get("extra_conversion_actions") else None  # which conversions are counted 
+
+        # Meta Ads: manual snapshot only (no scripted Meta Marketing API automation in this repo,
+        # unlike Google Ads) — refreshed on request via the Meta Ads MCP tool in chat.
+        meta_pulse_file = client_dir / "data" / "meta_pulse.json"
+        meta_pulse = json.loads(meta_pulse_file.read_text(encoding="utf-8")) if meta_pulse_file.exists() else None
+
+        # website uptime history written by scripts/site_check.py
+        site_file = client_dir / "data" / "site_checks.json"
+        site = None
+        if site_file.exists() and meta.get("domain"):
+            try:
+                sh = json.loads(site_file.read_text(encoding="utf-8"))
+                checks = sh.get("checks") or []
+                if checks:
+                    last_down = next((x["t"] for x in reversed(checks) if not x["ok"]), None)
+                    site = {"domain": sh.get("domain"), "last": checks[-1], "checks": checks[-5:][::-1],
+                            "outages": [x for x in checks if not x["ok"]][-20:][::-1],
+                            "uptime_pct": round(100 * sum(1 for x in checks if x["ok"]) / len(checks), 1),
+                            "total": len(checks), "last_down": last_down}
+            except (OSError, ValueError):
+                site = None
 
         changes = query_changes(client_slug=slug, limit=200)
 
@@ -552,6 +650,7 @@ def build():
             "domain": meta.get("domain"),
             "customer_id": meta.get("customer_id"),
             "business_type": meta.get("business_type", "lead_gen"),
+            "conv_value_by_conv_time": bool(meta.get("conv_value_by_conv_time", False)),
             "archived": bool(meta.get("archived", False)),
             "logo": copy_logo(slug, client_dir),
             # quick links + the live monthly report page, when the client has one
@@ -565,6 +664,8 @@ def build():
             "latest_report_date": reports[0]["date"] if reports else None,
             "recent_negated": recent_negated,
             "pulse": pulse,
+            "site": site,
+            "meta_pulse": meta_pulse,
         })
 
     for c in clients:
@@ -605,6 +706,7 @@ def build():
     )
 
     OUT_DIR.mkdir(exist_ok=True)
+    copy_static_assets()
     out_file = OUT_DIR / "index.html"
     out_file.write_text(html, encoding="utf-8")
     print(f"Dashboard built → {out_file}  ({out_file.stat().st_size / 1024:.0f} KB)")

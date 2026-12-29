@@ -1,0 +1,2262 @@
+{
+ "slug": "example",
+ "month": "2026-11",
+ "currency": "USD",
+ "months": {
+  "2026-05": {
+   "cost": 3387.74,
+   "clicks": 5420,
+   "impr": 135509,
+   "conv": 66,
+   "all_conv": 66,
+   "value": 0,
+   "is": 0.52,
+   "lost_budget": 0.18,
+   "lost_rank": 0.3,
+   "actions": [
+    {
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 36,
+     "all": 36,
+     "value": 0,
+     "all_value": 0
+    },
+    {
+     "name": "Form sent",
+     "category": "SUBMIT_LEAD_FORM",
+     "conv": 20,
+     "all": 20,
+     "value": 0,
+     "all_value": 0
+    },
+    {
+     "name": "Email click",
+     "category": "CONTACT",
+     "conv": 10,
+     "all": 10,
+     "value": 0,
+     "all_value": 0
+    }
+   ]
+  },
+  "2026-06": {
+   "cost": 3471.11,
+   "clicks": 5553,
+   "impr": 138844,
+   "conv": 81,
+   "all_conv": 81,
+   "value": 0,
+   "is": 0.52,
+   "lost_budget": 0.18,
+   "lost_rank": 0.3,
+   "actions": [
+    {
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 45,
+     "all": 45,
+     "value": 0,
+     "all_value": 0
+    },
+    {
+     "name": "Form sent",
+     "category": "SUBMIT_LEAD_FORM",
+     "conv": 24,
+     "all": 24,
+     "value": 0,
+     "all_value": 0
+    },
+    {
+     "name": "Email click",
+     "category": "CONTACT",
+     "conv": 12,
+     "all": 12,
+     "value": 0,
+     "all_value": 0
+    }
+   ]
+  },
+  "2026-07": {
+   "cost": 3450.83,
+   "clicks": 5521,
+   "impr": 138033,
+   "conv": 80,
+   "all_conv": 80,
+   "value": 0,
+   "is": 0.52,
+   "lost_budget": 0.18,
+   "lost_rank": 0.3,
+   "actions": [
+    {
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 44,
+     "all": 44,
+     "value": 0,
+     "all_value": 0
+    },
+    {
+     "name": "Form sent",
+     "category": "SUBMIT_LEAD_FORM",
+     "conv": 24,
+     "all": 24,
+     "value": 0,
+     "all_value": 0
+    },
+    {
+     "name": "Email click",
+     "category": "CONTACT",
+     "conv": 12,
+     "all": 12,
+     "value": 0,
+     "all_value": 0
+    }
+   ]
+  },
+  "2026-08": {
+   "cost": 3737.78,
+   "clicks": 5980,
+   "impr": 149511,
+   "conv": 81,
+   "all_conv": 81,
+   "value": 0,
+   "is": 0.52,
+   "lost_budget": 0.18,
+   "lost_rank": 0.3,
+   "actions": [
+    {
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 45,
+     "all": 45,
+     "value": 0,
+     "all_value": 0
+    },
+    {
+     "name": "Form sent",
+     "category": "SUBMIT_LEAD_FORM",
+     "conv": 24,
+     "all": 24,
+     "value": 0,
+     "all_value": 0
+    },
+    {
+     "name": "Email click",
+     "category": "CONTACT",
+     "conv": 12,
+     "all": 12,
+     "value": 0,
+     "all_value": 0
+    }
+   ]
+  },
+  "2026-09": {
+   "cost": 3903.2,
+   "clicks": 6245,
+   "impr": 156128,
+   "conv": 84,
+   "all_conv": 84,
+   "value": 0,
+   "is": 0.52,
+   "lost_budget": 0.18,
+   "lost_rank": 0.3,
+   "actions": [
+    {
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 46,
+     "all": 46,
+     "value": 0,
+     "all_value": 0
+    },
+    {
+     "name": "Form sent",
+     "category": "SUBMIT_LEAD_FORM",
+     "conv": 25,
+     "all": 25,
+     "value": 0,
+     "all_value": 0
+    },
+    {
+     "name": "Email click",
+     "category": "CONTACT",
+     "conv": 13,
+     "all": 13,
+     "value": 0,
+     "all_value": 0
+    }
+   ]
+  },
+  "2026-10": {
+   "cost": 4031.76,
+   "clicks": 6450,
+   "impr": 161270,
+   "conv": 85,
+   "all_conv": 85,
+   "value": 0,
+   "is": 0.52,
+   "lost_budget": 0.18,
+   "lost_rank": 0.3,
+   "actions": [
+    {
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 47,
+     "all": 47,
+     "value": 0,
+     "all_value": 0
+    },
+    {
+     "name": "Form sent",
+     "category": "SUBMIT_LEAD_FORM",
+     "conv": 26,
+     "all": 26,
+     "value": 0,
+     "all_value": 0
+    },
+    {
+     "name": "Email click",
+     "category": "CONTACT",
+     "conv": 12,
+     "all": 12,
+     "value": 0,
+     "all_value": 0
+    }
+   ]
+  },
+  "2026-11": {
+   "cost": 4336.9,
+   "clicks": 6939,
+   "impr": 173476,
+   "conv": 89,
+   "all_conv": 89,
+   "value": 0,
+   "is": 0.52,
+   "lost_budget": 0.18,
+   "lost_rank": 0.3,
+   "actions": [
+    {
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 49,
+     "all": 49,
+     "value": 0,
+     "all_value": 0
+    },
+    {
+     "name": "Form sent",
+     "category": "SUBMIT_LEAD_FORM",
+     "conv": 27,
+     "all": 27,
+     "value": 0,
+     "all_value": 0
+    },
+    {
+     "name": "Email click",
+     "category": "CONTACT",
+     "conv": 13,
+     "all": 13,
+     "value": 0,
+     "all_value": 0
+    }
+   ]
+  }
+ },
+ "periods": {
+  "cur": {
+   "campaigns": [
+    {
+     "name": "Search - Brand",
+     "type": "SEARCH",
+     "cost": 650.53,
+     "clicks": 1040,
+     "impr": 26021,
+     "conv": 13,
+     "all_conv": 13,
+     "value": 0.0,
+     "is": 0.6,
+     "lost_budget": 0.12,
+     "lost_rank": 0.28,
+     "actions": [
+      {
+       "name": "Phone call",
+       "category": "PHONE_CALL_LEAD",
+       "conv": 7,
+       "all": 7,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Form sent",
+       "category": "SUBMIT_LEAD_FORM",
+       "conv": 4,
+       "all": 4,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Email click",
+       "category": "CONTACT",
+       "conv": 2,
+       "all": 2,
+       "value": 0,
+       "all_value": 0
+      }
+     ]
+    },
+    {
+     "name": "Search - Generic",
+     "type": "SEARCH",
+     "cost": 1517.91,
+     "clicks": 2428,
+     "impr": 60716,
+     "conv": 31,
+     "all_conv": 31,
+     "value": 0.0,
+     "is": 0.6,
+     "lost_budget": 0.12,
+     "lost_rank": 0.28,
+     "actions": [
+      {
+       "name": "Phone call",
+       "category": "PHONE_CALL_LEAD",
+       "conv": 17,
+       "all": 17,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Form sent",
+       "category": "SUBMIT_LEAD_FORM",
+       "conv": 9,
+       "all": 9,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Email click",
+       "category": "CONTACT",
+       "conv": 5,
+       "all": 5,
+       "value": 0,
+       "all_value": 0
+      }
+     ]
+    },
+    {
+     "name": "Performance Max",
+     "type": "PERFORMANCE_MAX",
+     "cost": 2168.45,
+     "clicks": 3469,
+     "impr": 86738,
+     "conv": 44,
+     "all_conv": 44,
+     "value": 0.0,
+     "is": 0,
+     "lost_budget": 0.12,
+     "lost_rank": 0.28,
+     "actions": [
+      {
+       "name": "Phone call",
+       "category": "PHONE_CALL_LEAD",
+       "conv": 24,
+       "all": 24,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Form sent",
+       "category": "SUBMIT_LEAD_FORM",
+       "conv": 13,
+       "all": 13,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Email click",
+       "category": "CONTACT",
+       "conv": 7,
+       "all": 7,
+       "value": 0,
+       "all_value": 0
+      }
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "kw": "car service",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 162,
+     "conv": 9,
+     "all_conv": 3,
+     "value": 0,
+     "cost": 327.4
+    },
+    {
+     "kw": "oil change",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 256,
+     "conv": 13,
+     "all_conv": 5,
+     "value": 0,
+     "cost": 232.19
+    },
+    {
+     "kw": "brake repair",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 171,
+     "conv": 12,
+     "all_conv": 18,
+     "value": 0,
+     "cost": 171.07
+    },
+    {
+     "kw": "engine diagnostics",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 51,
+     "conv": 7,
+     "all_conv": 4,
+     "value": 0,
+     "cost": 191.15
+    },
+    {
+     "kw": "tyre fitting",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 72,
+     "conv": 7,
+     "all_conv": 9,
+     "value": 0,
+     "cost": 79.66
+    }
+   ],
+   "devices": {
+    "MOBILE": {
+     "cost": 2949.09,
+     "clicks": 4718,
+     "actions": [
+      {
+       "name": "Phone call",
+       "category": "PHONE_CALL_LEAD",
+       "conv": 34,
+       "all": 34,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Form sent",
+       "category": "SUBMIT_LEAD_FORM",
+       "conv": 18,
+       "all": 18,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Email click",
+       "category": "CONTACT",
+       "conv": 9,
+       "all": 9,
+       "value": 0,
+       "all_value": 0
+      }
+     ]
+    },
+    "DESKTOP": {
+     "cost": 1257.7,
+     "clicks": 2012,
+     "actions": [
+      {
+       "name": "Phone call",
+       "category": "PHONE_CALL_LEAD",
+       "conv": 14,
+       "all": 14,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Form sent",
+       "category": "SUBMIT_LEAD_FORM",
+       "conv": 8,
+       "all": 8,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Email click",
+       "category": "CONTACT",
+       "conv": 4,
+       "all": 4,
+       "value": 0,
+       "all_value": 0
+      }
+     ]
+    },
+    "TABLET": {
+     "cost": 130.11,
+     "clicks": 208,
+     "actions": [
+      {
+       "name": "Phone call",
+       "category": "PHONE_CALL_LEAD",
+       "conv": 2,
+       "all": 2,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Form sent",
+       "category": "SUBMIT_LEAD_FORM",
+       "conv": 1,
+       "all": 1,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Email click",
+       "category": "CONTACT",
+       "conv": 0,
+       "all": 0,
+       "value": 0,
+       "all_value": 0
+      }
+     ]
+    }
+   },
+   "hours": [
+    {
+     "day": "WEDNESDAY",
+     "hour": 19,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 20,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 17,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 21,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 8,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 5,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 9,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 18,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 7,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 19,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 17,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 4,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 18,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 20,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 17,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 16,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 10,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 19,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 16,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 16,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 16,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 9,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 19,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 7,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 18,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 19,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 16,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 9,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 8,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 16,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 16,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 16,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 5,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 9,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 10,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 6,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 19,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 21,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 23,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 20,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 17,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 2,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 9,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    }
+   ]
+  },
+  "prev": {
+   "campaigns": [
+    {
+     "name": "Search - Brand",
+     "type": "SEARCH",
+     "cost": 604.76,
+     "clicks": 967,
+     "impr": 24190,
+     "conv": 13,
+     "all_conv": 13,
+     "value": 0.0,
+     "is": 0.6,
+     "lost_budget": 0.12,
+     "lost_rank": 0.28,
+     "actions": [
+      {
+       "name": "Phone call",
+       "category": "PHONE_CALL_LEAD",
+       "conv": 7,
+       "all": 7,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Form sent",
+       "category": "SUBMIT_LEAD_FORM",
+       "conv": 4,
+       "all": 4,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Email click",
+       "category": "CONTACT",
+       "conv": 2,
+       "all": 2,
+       "value": 0,
+       "all_value": 0
+      }
+     ]
+    },
+    {
+     "name": "Search - Generic",
+     "type": "SEARCH",
+     "cost": 1411.12,
+     "clicks": 2257,
+     "impr": 56444,
+     "conv": 30,
+     "all_conv": 30,
+     "value": 0.0,
+     "is": 0.6,
+     "lost_budget": 0.12,
+     "lost_rank": 0.28,
+     "actions": [
+      {
+       "name": "Phone call",
+       "category": "PHONE_CALL_LEAD",
+       "conv": 16,
+       "all": 16,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Form sent",
+       "category": "SUBMIT_LEAD_FORM",
+       "conv": 9,
+       "all": 9,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Email click",
+       "category": "CONTACT",
+       "conv": 5,
+       "all": 5,
+       "value": 0,
+       "all_value": 0
+      }
+     ]
+    },
+    {
+     "name": "Performance Max",
+     "type": "PERFORMANCE_MAX",
+     "cost": 2015.88,
+     "clicks": 3225,
+     "impr": 80635,
+     "conv": 42,
+     "all_conv": 42,
+     "value": 0.0,
+     "is": 0,
+     "lost_budget": 0.12,
+     "lost_rank": 0.28,
+     "actions": [
+      {
+       "name": "Phone call",
+       "category": "PHONE_CALL_LEAD",
+       "conv": 23,
+       "all": 23,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Form sent",
+       "category": "SUBMIT_LEAD_FORM",
+       "conv": 13,
+       "all": 13,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Email click",
+       "category": "CONTACT",
+       "conv": 6,
+       "all": 6,
+       "value": 0,
+       "all_value": 0
+      }
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "kw": "car service",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 178,
+     "conv": 10,
+     "all_conv": 5,
+     "value": 0,
+     "cost": 158.56
+    },
+    {
+     "kw": "oil change",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 244,
+     "conv": 5,
+     "all_conv": 11,
+     "value": 0,
+     "cost": 141.92
+    },
+    {
+     "kw": "brake repair",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 286,
+     "conv": 4,
+     "all_conv": 12,
+     "value": 0,
+     "cost": 258.53
+    },
+    {
+     "kw": "engine diagnostics",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 326,
+     "conv": 1,
+     "all_conv": 5,
+     "value": 0,
+     "cost": 83.18
+    },
+    {
+     "kw": "tyre fitting",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 198,
+     "conv": 11,
+     "all_conv": 3,
+     "value": 0,
+     "cost": 61.45
+    }
+   ],
+   "devices": {
+    "MOBILE": {
+     "cost": 2741.6,
+     "clicks": 4386,
+     "actions": [
+      {
+       "name": "Phone call",
+       "category": "PHONE_CALL_LEAD",
+       "conv": 32,
+       "all": 32,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Form sent",
+       "category": "SUBMIT_LEAD_FORM",
+       "conv": 17,
+       "all": 17,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Email click",
+       "category": "CONTACT",
+       "conv": 9,
+       "all": 9,
+       "value": 0,
+       "all_value": 0
+      }
+     ]
+    },
+    "DESKTOP": {
+     "cost": 1169.21,
+     "clicks": 1870,
+     "actions": [
+      {
+       "name": "Phone call",
+       "category": "PHONE_CALL_LEAD",
+       "conv": 14,
+       "all": 14,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Form sent",
+       "category": "SUBMIT_LEAD_FORM",
+       "conv": 8,
+       "all": 8,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Email click",
+       "category": "CONTACT",
+       "conv": 3,
+       "all": 3,
+       "value": 0,
+       "all_value": 0
+      }
+     ]
+    },
+    "TABLET": {
+     "cost": 120.95,
+     "clicks": 193,
+     "actions": [
+      {
+       "name": "Phone call",
+       "category": "PHONE_CALL_LEAD",
+       "conv": 2,
+       "all": 2,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Form sent",
+       "category": "SUBMIT_LEAD_FORM",
+       "conv": 1,
+       "all": 1,
+       "value": 0,
+       "all_value": 0
+      },
+      {
+       "name": "Email click",
+       "category": "CONTACT",
+       "conv": 0,
+       "all": 0,
+       "value": 0,
+       "all_value": 0
+      }
+     ]
+    }
+   },
+   "hours": [
+    {
+     "day": "MONDAY",
+     "hour": 0,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 9,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 22,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 4,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 17,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 8,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 18,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 18,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 16,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 7,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 8,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 18,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 18,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 22,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 10,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 18,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 16,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 10,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 19,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 8,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 17,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 9,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 17,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 8,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 11,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 20,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 18,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 8,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 17,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 17,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 9,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 8,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 19,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 10,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 10,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 18,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 18,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 9,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 19,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 8,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 16,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 20,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 13,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 1,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 15,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 12,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 14,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 21,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 17,
+     "name": "Phone call",
+     "category": "PHONE_CALL_LEAD",
+     "conv": 1,
+     "all": 1
+    }
+   ]
+  }
+ },
+ "ga4": {
+  "cur": {
+   "channels": [
+    {
+     "channel": "Paid Search",
+     "sessions": 4200,
+     "key_events": 168,
+     "revenue": 0,
+     "purchases": 0
+    },
+    {
+     "channel": "Organic Search",
+     "sessions": 2600,
+     "key_events": 104,
+     "revenue": 0,
+     "purchases": 0
+    },
+    {
+     "channel": "Direct",
+     "sessions": 1500,
+     "key_events": 60,
+     "revenue": 0,
+     "purchases": 0
+    },
+    {
+     "channel": "Organic Social",
+     "sessions": 600,
+     "key_events": 24,
+     "revenue": 0,
+     "purchases": 0
+    }
+   ],
+   "events": []
+  },
+  "prev": {
+   "channels": [
+    {
+     "channel": "Paid Search",
+     "sessions": 3780,
+     "key_events": 151,
+     "revenue": 0,
+     "purchases": 0
+    },
+    {
+     "channel": "Organic Search",
+     "sessions": 2340,
+     "key_events": 93,
+     "revenue": 0,
+     "purchases": 0
+    },
+    {
+     "channel": "Direct",
+     "sessions": 1350,
+     "key_events": 54,
+     "revenue": 0,
+     "purchases": 0
+    },
+    {
+     "channel": "Organic Social",
+     "sessions": 540,
+     "key_events": 21,
+     "revenue": 0,
+     "purchases": 0
+    }
+   ],
+   "events": []
+  }
+ }
+}

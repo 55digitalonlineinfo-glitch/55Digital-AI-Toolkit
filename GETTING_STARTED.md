@@ -154,7 +154,7 @@ Click into the **Claude Code panel** in VS Code (from Part 1.2) and type:
 
 This is completely read-only — it cannot change anything in your account. Claude will run the check and show you a real report: budget pacing, conversion tracking, cost anomalies.
 
-Other things you can try the same way: `/keyword-research`, `/55-keyword-audit`, `/55-pmax-brand-generic-audit`, `/seasonality`, `/merchant-review`, `/55-merchant-policy-check`, `/55-cro-audit`, `/55-seo-audit`, `/55-web-guidelines-audit` - each one's slash command file explains what it does and asks before writing anything.
+Other things you can try the same way: `/keyword-research`, `/55-keyword-audit`, `/55-pmax-brand-generic-audit`, `/seasonality`, `/merchant-review`, `/55-merchant-policy-check`, `/55-lead-drop-diagnosis`, `/55-pdf-generator`, `/55-monthly-report`, `/55-cro-audit`, `/55-seo-audit`, `/55-web-guidelines-audit` - each one's slash command file explains what it does and asks before writing anything.
 
 **Prefer the terminal instead of the chat panel?** Every command also works as a direct script, e.g.:
 ```

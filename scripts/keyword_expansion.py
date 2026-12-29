@@ -111,7 +111,7 @@ def cmd_suggest(client_meta, status, idea_limit, out_path):
     (GenerateKeywordIdeas) from that ad group's own core phrase — the shortest existing
     positive keyword, on the theory that it's the generic "hub" term rather than an
     already-elaborated long-tail variant (e.g. "ikea" for a pure-brand ad group,
-    "ikea wardrobes" for a wardrobes ad group). Writes only the ideas that are both new
+    "ikea desks" for a desks ad group). Writes only the ideas that are both new
     (not already anywhere in the account) and have real search volume — same candidates.json
     shape `check` consumes. This is NOT a relevance filter: idea mode routinely surfaces
     competitor brand names, marketplace/secondhand intent, and other off-topic terms — the

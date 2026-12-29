@@ -1,0 +1,142 @@
+{
+  "shop": "Acme Store",
+  "domain": "acme.example",
+  "server_domain": "data.acme.example",
+  "date": "June 2026",
+  "accent": "#FFD300",
+  "glow2": "#5A6B75",
+  "bg": "#171B1E",
+  "bg2": "#2A3135",
+  "ink_dark": "#1B1F22",
+  "logo": "example_logo.svg",
+  "cover_photo": "example_photo.svg",
+  "out": "tracking_example.pdf",
+  "done": [
+    [
+      "server",
+      "Own measurement server",
+      "A separate address, data.acme.example, carries the second data path.",
+      "ok"
+    ],
+    [
+      "banknote",
+      "Purchases to Google Ads through the server",
+      "Separate conversion actions to compare with the browser ones. They do not steer bidding yet.",
+      "ok"
+    ],
+    [
+      "link",
+      "Events to Meta through Conversions API",
+      "Views, cart, checkout and purchases are sent from the server too.",
+      "ok"
+    ],
+    [
+      "copy-check",
+      "Shared event ID",
+      "Meta sees that the browser event and the server event are the same action.",
+      "ok"
+    ],
+    [
+      "mail",
+      "Buyer email and phone",
+      "Sent hashed so that Google and Meta can find a match.",
+      "wait"
+    ]
+  ],
+  "meta_new": [],
+  "google_new": [],
+  "test": {
+    "order": "1001",
+    "amount": "25.00 USD",
+    "product": "ID 42",
+    "google": [
+      "Purchase received, tag succeeded",
+      "Order number 1001",
+      "Ad click ID"
+    ],
+    "meta": [
+      "Purchase received with product 42",
+      "Browser and server events merged into one"
+    ]
+  },
+  "quality": {
+    "date": "1 June",
+    "events": [
+      [
+        "Page view",
+        "PageView",
+        6.1
+      ],
+      [
+        "Add to cart",
+        "AddToCart",
+        6.3
+      ],
+      [
+        "Checkout start",
+        "InitiateCheckout",
+        6.4
+      ]
+    ],
+    "coverage_event": "page view",
+    "coverage": [
+      [
+        "globe",
+        "IP address",
+        99.0
+      ],
+      [
+        "cookie",
+        "Browser ID",
+        95.0
+      ],
+      [
+        "mouse-pointer-click",
+        "Ad click",
+        38.0
+      ],
+      [
+        "mail",
+        "Email",
+        2.0
+      ]
+    ],
+    "coverage_note": "Share of events that carry this parameter. Email is known only after a person types it. Example numbers."
+  },
+  "medians": [
+    [
+      "package",
+      "Product view",
+      29.2
+    ],
+    [
+      "shopping-cart",
+      "Add to cart",
+      26.9
+    ],
+    [
+      "receipt",
+      "Checkout start",
+      29.6
+    ]
+  ],
+  "next_ours": [
+    [
+      "bar-chart",
+      "Compare server and browser purchases after 48 hours and after 2 weeks."
+    ],
+    [
+      "target",
+      "Compare the Meta match score with the starting numbers."
+    ]
+  ],
+  "next_yours": [],
+  "plan": {
+    "events": 60000,
+    "free": 10000,
+    "paid_name": "Pro",
+    "paid": 500000,
+    "price": "check stape.io/price",
+    "card_note": "A payment card must be added before the free limit is exceeded."
+  }
+}

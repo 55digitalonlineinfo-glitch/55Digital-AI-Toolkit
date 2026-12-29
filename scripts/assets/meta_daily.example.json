@@ -1,0 +1,258 @@
+{
+  "client": "Example Shop",
+  "lang": "en",
+  "period_label": "November 2026",
+  "currency": "USD",
+  "brand": {
+    "primary": "#3E5CE7",
+    "primary_light": "#8FA2F5",
+    "bg": "#111218",
+    "bg2": "#1b1d27",
+    "secondary": "#6b748b",
+    "font": "Inter Tight",
+    "logo": "example_logo.svg"
+  },
+  "note": "Fictional example data.",
+  "rows": [
+    {
+      "date": "2026-11-01",
+      "spend": 51.06,
+      "impr": 6127,
+      "clicks": 91,
+      "link_clicks": 63,
+      "purchases": 4
+    },
+    {
+      "date": "2026-11-02",
+      "spend": 20.16,
+      "impr": 2419,
+      "clicks": 36,
+      "link_clicks": 25,
+      "purchases": 1
+    },
+    {
+      "date": "2026-11-03",
+      "spend": 26.89,
+      "impr": 3226,
+      "clicks": 48,
+      "link_clicks": 33,
+      "purchases": 3
+    },
+    {
+      "date": "2026-11-04",
+      "spend": 44.76,
+      "impr": 5371,
+      "clicks": 80,
+      "link_clicks": 56,
+      "purchases": 0
+    },
+    {
+      "date": "2026-11-05",
+      "spend": 42.26,
+      "impr": 5071,
+      "clicks": 76,
+      "link_clicks": 53,
+      "purchases": 2
+    },
+    {
+      "date": "2026-11-06",
+      "spend": 47.29,
+      "impr": 5674,
+      "clicks": 85,
+      "link_clicks": 59,
+      "purchases": 4
+    },
+    {
+      "date": "2026-11-07",
+      "spend": 42.22,
+      "impr": 5066,
+      "clicks": 75,
+      "link_clicks": 52,
+      "purchases": 0
+    },
+    {
+      "date": "2026-11-08",
+      "spend": 55.33,
+      "impr": 6639,
+      "clicks": 99,
+      "link_clicks": 69,
+      "purchases": 0
+    },
+    {
+      "date": "2026-11-09",
+      "spend": 29.94,
+      "impr": 3592,
+      "clicks": 53,
+      "link_clicks": 37,
+      "purchases": 2
+    },
+    {
+      "date": "2026-11-10",
+      "spend": 21.69,
+      "impr": 2602,
+      "clicks": 39,
+      "link_clicks": 27,
+      "purchases": 0
+    },
+    {
+      "date": "2026-11-11",
+      "spend": 40.31,
+      "impr": 4837,
+      "clicks": 72,
+      "link_clicks": 50,
+      "purchases": 4
+    },
+    {
+      "date": "2026-11-12",
+      "spend": 21.11,
+      "impr": 2533,
+      "clicks": 37,
+      "link_clicks": 25,
+      "purchases": 0
+    },
+    {
+      "date": "2026-11-13",
+      "spend": 37.73,
+      "impr": 4527,
+      "clicks": 67,
+      "link_clicks": 46,
+      "purchases": 4
+    },
+    {
+      "date": "2026-11-14",
+      "spend": 58.93,
+      "impr": 7071,
+      "clicks": 106,
+      "link_clicks": 74,
+      "purchases": 4
+    },
+    {
+      "date": "2026-11-15",
+      "spend": 40.49,
+      "impr": 4858,
+      "clicks": 72,
+      "link_clicks": 50,
+      "purchases": 2
+    },
+    {
+      "date": "2026-11-16",
+      "spend": 38.09,
+      "impr": 4570,
+      "clicks": 68,
+      "link_clicks": 47,
+      "purchases": 4
+    },
+    {
+      "date": "2026-11-17",
+      "spend": 52.29,
+      "impr": 6274,
+      "clicks": 94,
+      "link_clicks": 65,
+      "purchases": 4
+    },
+    {
+      "date": "2026-11-18",
+      "spend": 57.66,
+      "impr": 6919,
+      "clicks": 103,
+      "link_clicks": 72,
+      "purchases": 4
+    },
+    {
+      "date": "2026-11-19",
+      "spend": 55.06,
+      "impr": 6607,
+      "clicks": 99,
+      "link_clicks": 69,
+      "purchases": 2
+    },
+    {
+      "date": "2026-11-20",
+      "spend": 56.91,
+      "impr": 6829,
+      "clicks": 102,
+      "link_clicks": 71,
+      "purchases": 1
+    },
+    {
+      "date": "2026-11-21",
+      "spend": 53.6,
+      "impr": 6432,
+      "clicks": 96,
+      "link_clicks": 67,
+      "purchases": 1
+    },
+    {
+      "date": "2026-11-22",
+      "spend": 36.67,
+      "impr": 4400,
+      "clicks": 66,
+      "link_clicks": 46,
+      "purchases": 3
+    },
+    {
+      "date": "2026-11-23",
+      "spend": 37.68,
+      "impr": 4521,
+      "clicks": 67,
+      "link_clicks": 46,
+      "purchases": 0
+    },
+    {
+      "date": "2026-11-24",
+      "spend": 46.85,
+      "impr": 5622,
+      "clicks": 84,
+      "link_clicks": 58,
+      "purchases": 3
+    },
+    {
+      "date": "2026-11-25",
+      "spend": 22.92,
+      "impr": 2750,
+      "clicks": 41,
+      "link_clicks": 28,
+      "purchases": 2
+    },
+    {
+      "date": "2026-11-26",
+      "spend": 51.36,
+      "impr": 6163,
+      "clicks": 92,
+      "link_clicks": 64,
+      "purchases": 1
+    },
+    {
+      "date": "2026-11-27",
+      "spend": 57.58,
+      "impr": 6909,
+      "clicks": 103,
+      "link_clicks": 72,
+      "purchases": 2
+    },
+    {
+      "date": "2026-11-28",
+      "spend": 25.72,
+      "impr": 3086,
+      "clicks": 46,
+      "link_clicks": 32,
+      "purchases": 1
+    },
+    {
+      "date": "2026-11-29",
+      "spend": 58.7,
+      "impr": 7044,
+      "clicks": 105,
+      "link_clicks": 73,
+      "purchases": 1
+    },
+    {
+      "date": "2026-11-30",
+      "spend": 49.87,
+      "impr": 5984,
+      "clicks": 89,
+      "link_clicks": 62,
+      "purchases": 0
+    }
+  ]
+}

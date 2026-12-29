@@ -1,0 +1,2600 @@
+{
+ "slug": "example",
+ "month": "2026-11",
+ "currency": "USD",
+ "months": {
+  "2026-05": {
+   "cost": 3340.96,
+   "clicks": 5345,
+   "impr": 133638,
+   "conv": 93,
+   "all_conv": 93,
+   "value": 16034.47,
+   "is": 0.52,
+   "lost_budget": 0.18,
+   "lost_rank": 0.3,
+   "actions": [
+    {
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 93,
+     "all": 93,
+     "value": 16034.47,
+     "all_value": 16034.47
+    }
+   ]
+  },
+  "2026-06": {
+   "cost": 3572.38,
+   "clicks": 5715,
+   "impr": 142895,
+   "conv": 105,
+   "all_conv": 105,
+   "value": 17764.08,
+   "is": 0.52,
+   "lost_budget": 0.18,
+   "lost_rank": 0.3,
+   "actions": [
+    {
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 105,
+     "all": 105,
+     "value": 17764.08,
+     "all_value": 17764.08
+    }
+   ]
+  },
+  "2026-07": {
+   "cost": 3717.08,
+   "clicks": 5947,
+   "impr": 148683,
+   "conv": 104,
+   "all_conv": 104,
+   "value": 17478.85,
+   "is": 0.52,
+   "lost_budget": 0.18,
+   "lost_rank": 0.3,
+   "actions": [
+    {
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 104,
+     "all": 104,
+     "value": 17478.85,
+     "all_value": 17478.85
+    }
+   ]
+  },
+  "2026-08": {
+   "cost": 3548.98,
+   "clicks": 5678,
+   "impr": 141959,
+   "conv": 109,
+   "all_conv": 109,
+   "value": 17627.59,
+   "is": 0.52,
+   "lost_budget": 0.18,
+   "lost_rank": 0.3,
+   "actions": [
+    {
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 109,
+     "all": 109,
+     "value": 17627.59,
+     "all_value": 17627.59
+    }
+   ]
+  },
+  "2026-09": {
+   "cost": 3696.13,
+   "clicks": 5913,
+   "impr": 147845,
+   "conv": 114,
+   "all_conv": 114,
+   "value": 18920.33,
+   "is": 0.52,
+   "lost_budget": 0.18,
+   "lost_rank": 0.3,
+   "actions": [
+    {
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 114,
+     "all": 114,
+     "value": 18920.33,
+     "all_value": 18920.33
+    }
+   ]
+  },
+  "2026-10": {
+   "cost": 4232.23,
+   "clicks": 6771,
+   "impr": 169289,
+   "conv": 117,
+   "all_conv": 117,
+   "value": 20313.18,
+   "is": 0.52,
+   "lost_budget": 0.18,
+   "lost_rank": 0.3,
+   "actions": [
+    {
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 117,
+     "all": 117,
+     "value": 20313.18,
+     "all_value": 20313.18
+    }
+   ]
+  },
+  "2026-11": {
+   "cost": 4453.2,
+   "clicks": 7125,
+   "impr": 178128,
+   "conv": 125,
+   "all_conv": 125,
+   "value": 20811.75,
+   "is": 0.52,
+   "lost_budget": 0.18,
+   "lost_rank": 0.3,
+   "actions": [
+    {
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 125,
+     "all": 125,
+     "value": 20811.75,
+     "all_value": 20811.75
+    }
+   ]
+  }
+ },
+ "periods": {
+  "cur": {
+   "campaigns": [
+    {
+     "name": "Search - Brand",
+     "type": "SEARCH",
+     "cost": 667.98,
+     "clicks": 1068,
+     "impr": 26719,
+     "conv": 19,
+     "all_conv": 19,
+     "value": 3121.7625,
+     "is": 0.6,
+     "lost_budget": 0.12,
+     "lost_rank": 0.28,
+     "actions": [
+      {
+       "name": "Purchase",
+       "category": "PURCHASE",
+       "conv": 19,
+       "all": 19,
+       "value": 3121.76,
+       "all_value": 3121.76
+      }
+     ]
+    },
+    {
+     "name": "Search - Generic",
+     "type": "SEARCH",
+     "cost": 1558.62,
+     "clicks": 2493,
+     "impr": 62344,
+     "conv": 44,
+     "all_conv": 44,
+     "value": 7284.112499999999,
+     "is": 0.6,
+     "lost_budget": 0.12,
+     "lost_rank": 0.28,
+     "actions": [
+      {
+       "name": "Purchase",
+       "category": "PURCHASE",
+       "conv": 44,
+       "all": 44,
+       "value": 7284.11,
+       "all_value": 7284.11
+      }
+     ]
+    },
+    {
+     "name": "Performance Max",
+     "type": "PERFORMANCE_MAX",
+     "cost": 2226.6,
+     "clicks": 3562,
+     "impr": 89064,
+     "conv": 62,
+     "all_conv": 62,
+     "value": 10405.875,
+     "is": 0,
+     "lost_budget": 0.12,
+     "lost_rank": 0.28,
+     "actions": [
+      {
+       "name": "Purchase",
+       "category": "PURCHASE",
+       "conv": 62,
+       "all": 62,
+       "value": 10405.88,
+       "all_value": 10405.88
+      }
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "kw": "coffee grinder",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 331,
+     "conv": 3,
+     "all_conv": 18,
+     "value": 514,
+     "cost": 200.25
+    },
+    {
+     "kw": "espresso machine",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 294,
+     "conv": 11,
+     "all_conv": 7,
+     "value": 689,
+     "cost": 334.23
+    },
+    {
+     "kw": "coffee beans",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 334,
+     "conv": 1,
+     "all_conv": 4,
+     "value": 642,
+     "cost": 325.97
+    },
+    {
+     "kw": "milk frother",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 171,
+     "conv": 8,
+     "all_conv": 13,
+     "value": 2267,
+     "cost": 78.16
+    },
+    {
+     "kw": "pour over kettle",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 140,
+     "conv": 11,
+     "all_conv": 13,
+     "value": 244,
+     "cost": 95.44
+    }
+   ],
+   "devices": {
+    "MOBILE": {
+     "cost": 3028.18,
+     "clicks": 4845,
+     "actions": [
+      {
+       "name": "Purchase",
+       "category": "PURCHASE",
+       "conv": 85,
+       "all": 85,
+       "value": 14151.990000000002,
+       "all_value": 14151.990000000002
+      }
+     ]
+    },
+    "DESKTOP": {
+     "cost": 1291.43,
+     "clicks": 2066,
+     "actions": [
+      {
+       "name": "Purchase",
+       "category": "PURCHASE",
+       "conv": 36,
+       "all": 36,
+       "value": 6035.407499999999,
+       "all_value": 6035.407499999999
+      }
+     ]
+    },
+    "TABLET": {
+     "cost": 133.6,
+     "clicks": 213,
+     "actions": [
+      {
+       "name": "Purchase",
+       "category": "PURCHASE",
+       "conv": 4,
+       "all": 4,
+       "value": 624.3525,
+       "all_value": 624.3525
+      }
+     ]
+    }
+   },
+   "hours": [
+    {
+     "day": "FRIDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 9,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 8,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 9,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 5,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 6,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 20,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 9,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 19,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 20,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 10,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 8,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 10,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 20,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 19,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 18,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 21,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 18,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 7,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 20,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 20,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 19,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 7,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 22,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 20,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 8,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 6,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 6,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 18,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 20,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 20,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 9,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 7,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 10,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 21,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 8,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 7,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 10,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 18,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 18,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 8,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 20,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 10,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 9,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 18,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    }
+   ]
+  },
+  "prev": {
+   "campaigns": [
+    {
+     "name": "Search - Brand",
+     "type": "SEARCH",
+     "cost": 634.83,
+     "clicks": 1015,
+     "impr": 25393,
+     "conv": 18,
+     "all_conv": 18,
+     "value": 3046.977,
+     "is": 0.6,
+     "lost_budget": 0.12,
+     "lost_rank": 0.28,
+     "actions": [
+      {
+       "name": "Purchase",
+       "category": "PURCHASE",
+       "conv": 18,
+       "all": 18,
+       "value": 3046.98,
+       "all_value": 3046.98
+      }
+     ]
+    },
+    {
+     "name": "Search - Generic",
+     "type": "SEARCH",
+     "cost": 1481.28,
+     "clicks": 2369,
+     "impr": 59251,
+     "conv": 41,
+     "all_conv": 41,
+     "value": 7109.612999999999,
+     "is": 0.6,
+     "lost_budget": 0.12,
+     "lost_rank": 0.28,
+     "actions": [
+      {
+       "name": "Purchase",
+       "category": "PURCHASE",
+       "conv": 41,
+       "all": 41,
+       "value": 7109.61,
+       "all_value": 7109.61
+      }
+     ]
+    },
+    {
+     "name": "Performance Max",
+     "type": "PERFORMANCE_MAX",
+     "cost": 2116.11,
+     "clicks": 3385,
+     "impr": 84644,
+     "conv": 58,
+     "all_conv": 58,
+     "value": 10156.59,
+     "is": 0,
+     "lost_budget": 0.12,
+     "lost_rank": 0.28,
+     "actions": [
+      {
+       "name": "Purchase",
+       "category": "PURCHASE",
+       "conv": 58,
+       "all": 58,
+       "value": 10156.59,
+       "all_value": 10156.59
+      }
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "kw": "coffee grinder",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 63,
+     "conv": 7,
+     "all_conv": 12,
+     "value": 215,
+     "cost": 350.13
+    },
+    {
+     "kw": "espresso machine",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 85,
+     "conv": 8,
+     "all_conv": 18,
+     "value": 299,
+     "cost": 248.59
+    },
+    {
+     "kw": "coffee beans",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 45,
+     "conv": 13,
+     "all_conv": 4,
+     "value": 1926,
+     "cost": 392.48
+    },
+    {
+     "kw": "milk frother",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 114,
+     "conv": 4,
+     "all_conv": 6,
+     "value": 1738,
+     "cost": 306.26
+    },
+    {
+     "kw": "pour over kettle",
+     "match": "PHRASE",
+     "campaign": "Search - Generic",
+     "clicks": 204,
+     "conv": 4,
+     "all_conv": 13,
+     "value": 1940,
+     "cost": 250.47
+    }
+   ],
+   "devices": {
+    "MOBILE": {
+     "cost": 2877.92,
+     "clicks": 4604,
+     "actions": [
+      {
+       "name": "Purchase",
+       "category": "PURCHASE",
+       "conv": 80,
+       "all": 80,
+       "value": 13812.9624,
+       "all_value": 13812.9624
+      }
+     ]
+    },
+    "DESKTOP": {
+     "cost": 1227.35,
+     "clicks": 1963,
+     "actions": [
+      {
+       "name": "Purchase",
+       "category": "PURCHASE",
+       "conv": 34,
+       "all": 34,
+       "value": 5890.8222,
+       "all_value": 5890.8222
+      }
+     ]
+    },
+    "TABLET": {
+     "cost": 126.97,
+     "clicks": 203,
+     "actions": [
+      {
+       "name": "Purchase",
+       "category": "PURCHASE",
+       "conv": 4,
+       "all": 4,
+       "value": 609.3954,
+       "all_value": 609.3954
+      }
+     ]
+    }
+   },
+   "hours": [
+    {
+     "day": "FRIDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 7,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 19,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 21,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 18,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 20,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 19,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 6,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 9,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 4,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 21,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 6,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 5,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 4,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 22,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 19,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 20,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 18,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 9,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 19,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 8,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 6,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 10,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 6,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 20,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 8,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 18,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 18,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 9,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 8,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 5,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 13,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 8,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 9,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SATURDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 16,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 15,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 6,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 17,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 19,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 19,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "THURSDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 4,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "TUESDAY",
+     "hour": 12,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "WEDNESDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 19,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 9,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "MONDAY",
+     "hour": 22,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "FRIDAY",
+     "hour": 11,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    },
+    {
+     "day": "SUNDAY",
+     "hour": 14,
+     "name": "Purchase",
+     "category": "PURCHASE",
+     "conv": 1,
+     "all": 1
+    }
+   ]
+  }
+ },
+ "ga4": {
+  "cur": {
+   "channels": [
+    {
+     "channel": "Paid Search",
+     "sessions": 4200,
+     "key_events": 168,
+     "revenue": 14000.0,
+     "purchases": 87
+    },
+    {
+     "channel": "Organic Search",
+     "sessions": 2600,
+     "key_events": 104,
+     "revenue": 7200.0,
+     "purchases": 45
+    },
+    {
+     "channel": "Direct",
+     "sessions": 1500,
+     "key_events": 60,
+     "revenue": 5100.0,
+     "purchases": 31
+    },
+    {
+     "channel": "Organic Social",
+     "sessions": 600,
+     "key_events": 24,
+     "revenue": 900.0,
+     "purchases": 5
+    }
+   ],
+   "events": [],
+   "funnel": [
+    {
+     "step": "session_start",
+     "users": 8900
+    },
+    {
+     "step": "view_item",
+     "users": 4300
+    },
+    {
+     "step": "add_to_cart",
+     "users": 920
+    },
+    {
+     "step": "begin_checkout",
+     "users": 410
+    },
+    {
+     "step": "purchase",
+     "users": 205
+    }
+   ],
+   "products": [
+    {
+     "name": "Burr grinder",
+     "revenue": 7400.0,
+     "qty": 41
+    },
+    {
+     "name": "Espresso machine",
+     "revenue": 6900.0,
+     "qty": 12
+    },
+    {
+     "name": "House blend 1 kg",
+     "revenue": 3900.0,
+     "qty": 88
+    },
+    {
+     "name": "Gooseneck kettle",
+     "revenue": 2100.0,
+     "qty": 23
+    },
+    {
+     "name": "Paper filters",
+     "revenue": 600.0,
+     "qty": 110
+    }
+   ]
+  },
+  "prev": {
+   "channels": [
+    {
+     "channel": "Paid Search",
+     "sessions": 3780,
+     "key_events": 151,
+     "revenue": 12600.0,
+     "purchases": 78
+    },
+    {
+     "channel": "Organic Search",
+     "sessions": 2340,
+     "key_events": 93,
+     "revenue": 6480.0,
+     "purchases": 40
+    },
+    {
+     "channel": "Direct",
+     "sessions": 1350,
+     "key_events": 54,
+     "revenue": 4590.0,
+     "purchases": 28
+    },
+    {
+     "channel": "Organic Social",
+     "sessions": 540,
+     "key_events": 21,
+     "revenue": 810.0,
+     "purchases": 5
+    }
+   ],
+   "events": [],
+   "funnel": [
+    {
+     "step": "session_start",
+     "users": 8010
+    },
+    {
+     "step": "view_item",
+     "users": 3870
+    },
+    {
+     "step": "add_to_cart",
+     "users": 828
+    },
+    {
+     "step": "begin_checkout",
+     "users": 369
+    },
+    {
+     "step": "purchase",
+     "users": 184
+    }
+   ],
+   "products": [
+    {
+     "name": "Burr grinder",
+     "revenue": 6660.0,
+     "qty": 36
+    },
+    {
+     "name": "Espresso machine",
+     "revenue": 6210.0,
+     "qty": 10
+    },
+    {
+     "name": "House blend 1 kg",
+     "revenue": 3510.0,
+     "qty": 79
+    },
+    {
+     "name": "Gooseneck kettle",
+     "revenue": 1890.0,
+     "qty": 20
+    },
+    {
+     "name": "Paper filters",
+     "revenue": 540.0,
+     "qty": 99
+    }
+   ]
+  }
+ }
+}

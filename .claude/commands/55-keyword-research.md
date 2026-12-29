@@ -8,6 +8,7 @@ Run keyword research for client **$1** on the terms the user provided (everythin
    - If `$1` looks wrong or isn't a known client slug, the script will list valid slugs — show that to the user and stop.
    - The script auto-selects geo targeting and language from the client's country in `client_registry.py` — no need to ask the user for this.
    - Read-only. Makes zero changes to the account.
+   - `--seed-url <page>` adds ideas based on a landing page (works without any terms too).
    - **Always includes a "SIMILAR KEYWORD IDEAS" section by default** — this calls Keyword Planner's idea-generation mode (`GenerateKeywordIdeas`, seeded from the requested terms), not just historical metrics for the exact terms typed, so the user gets related suggestions even when they only asked about one or two specific terms. Pass `--no-ideas` only if the user explicitly wants just the exact terms checked with nothing else. `--idea-limit N` controls how many ideas show (default 20, sorted by volume).
 2. Present the results conversationally, organized around what's actionable:
    - **New terms worth adding** (`[NEW]` + real search volume) — lead with these, especially ones with decent volume and low/medium competition, since that's the highest-value finding. Draw from both the requested-terms results and the similar-ideas section.

@@ -1,0 +1,47 @@
+{
+  "updated": "03.12.2026",
+  "conclusions": [
+    {
+      "t": "Spend went up, results kept pace",
+      "x": "More budget went to the campaigns that already paid back."
+    },
+    {
+      "t": "Phones bring most visits",
+      "x": "The mobile pages are checked first when something changes."
+    },
+    {
+      "t": "Search visibility has room",
+      "x": "Part of the searches are still lost to budget."
+    }
+  ],
+  "next_steps": [
+    {
+      "t": "Negative keywords",
+      "x": "Review search terms twice a week."
+    },
+    {
+      "t": "New ad texts",
+      "x": "Test offers against the current headlines."
+    }
+  ],
+  "auction": [
+    {
+      "domain": "You",
+      "is": 61,
+      "is_prev": 55,
+      "top": 70
+    },
+    {
+      "domain": "competitor-one.example",
+      "is": 44,
+      "is_prev": 47,
+      "top": 52
+    },
+    {
+      "domain": "competitor-two.example",
+      "is": 23,
+      "is_prev": 20,
+      "top": 31
+    }
+  ]
+}

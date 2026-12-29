@@ -30,8 +30,8 @@ Purpose  : Year-over-year comparison at 4 levels — campaigns, product
               product_type_l1/l2/l3 or product_brand fields aren't populated
               with distinguishing values per product line. Real segmentation
               at those 2 levels needs the client to set distinguishing
-              values in their feed (e.g. a custom product_type of "Beer" /
-              "Distillates" / "Gift Sets"), not something this script can
+              values in their feed (e.g. a custom product_type of "Shoes" /
+              "Bags" / "Accessories"), not something this script can
               fix. "Individual products" is unaffected — item_id/title are
               already granular per SKU.
 
