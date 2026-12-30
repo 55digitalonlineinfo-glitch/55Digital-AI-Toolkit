@@ -3,7 +3,7 @@
 audit_report_pdf.py - client PDF of a full Google Ads account audit (dark glass A4).
 
 Purpose
-    Renders one JSON spec, written after /55-full-audit, in this order:
+    Renders one JSON spec, written after /55-google-ads-audit, in this order:
       1. cover: account score 1-100, short SWOT, headline numbers
       2. fix summary High -> Medium -> Low, then the executive summary
       3. findings table: Item | Status | Finding | Why fix it | If we do not fix it | How to fix it
@@ -26,7 +26,8 @@ Usage
 
 Rules
     All numbers come from the audit itself, never retyped from memory. The build stops on an em
-    dash and keeps every font at 8.5pt or more.
+    dash and on row description gaps (scripts/audit_rows_check.py), and keeps every font at
+    8.5pt or more.
 """
 import argparse, html, json, os, re, subprocess, sys, tempfile
 
@@ -34,6 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import feed_report_pdf as base_pdf  # CSS, SWIFT_QA, hex_rgb, apply_guidelines
 import pdf_visuals as pv            # icon(), VISUAL_CSS
+from audit_rows_check import check as check_rows
 
 LABELS = {
     "pl": dict(head="Audyt konta Google Ads", eyebrow="Audyt konta Google Ads", title_a="Audyt konta", title_b="Google Ads",
@@ -324,9 +326,13 @@ def render_pages(spec, L, logo_img, pages):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("spec"); ap.add_argument("--out"); ap.add_argument("--no-qa", action="store_true")
+    ap.add_argument("--allow-thin", action="store_true", help="build despite row description gaps (only when the user says so)")
     a = ap.parse_args()
     base = os.path.dirname(os.path.abspath(a.spec))
     spec = json.load(open(a.spec, encoding="utf-8")); spec["_base"] = base
+    gaps = check_rows(spec.get("rows", []))
+    if gaps and not a.allow_thin:
+        sys.exit("ERROR: audit rows have description gaps, fix them first (Row format in /55-google-ads-audit):\n" + "\n".join(gaps))
     L = dict(LABELS[spec.get("lang", "en")]); L.update(spec.get("labels") or {})  # spec "labels" re-titles the audit (e.g. server-side tracking)
     path = lambda p: "file://" + os.path.abspath(os.path.join(base, p))
     logo_img = f'<img class="logo" src="{path(spec["brand"]["logo"])}" alt="">'

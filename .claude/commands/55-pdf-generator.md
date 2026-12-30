@@ -16,7 +16,7 @@ Read `system-prompts/frameworks/pdf-design-guidelines.md` before building.
 ## Step 1 - Pick the renderer
 | PDF | Command | Example spec |
 |---|---|---|
-| Full account audit (after /55-full-audit) | `.venv/bin/python3 scripts/audit_report_pdf.py <spec.json> --out <file.pdf>` | `scripts/assets/audit_spec.example.json` |
+| Full account audit (after /55-google-ads-audit) | `.venv/bin/python3 scripts/audit_report_pdf.py <spec.json> --out <file.pdf>` | `scripts/assets/audit_spec.example.json` |
 | One campaign summary | `.venv/bin/python3 scripts/campaign_summary_pdf.py <spec.json>` | `scripts/assets/campaign_summary_spec.example.json` |
 | "What we did" with before/after screenshots | `.venv/bin/python3 scripts/work_summary_pdf.py <spec.json>` | `scripts/assets/work_summary_spec.example.json` |
 | Server-side tracking explainer | `.venv/bin/python3 scripts/tracking_summary_pdf.py <spec.json>` | `scripts/assets/tracking_spec.example.json` |

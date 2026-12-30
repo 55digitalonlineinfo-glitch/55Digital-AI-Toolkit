@@ -16,7 +16,7 @@ Purpose  : Turn a structured full-account-audit JSON (see
 
            This does not run the audit itself — it renders whatever
            findings were already gathered (via the Ads/GA4/Search Console
-           APIs and the system-prompts/agents/ppc-audit-agent.md
+           APIs and the .claude/commands/55-google-ads-audit.md
            checklist) into the PDF. Logs the run to
            clients/<slug>/reports/pdf_generation_log.log.
 

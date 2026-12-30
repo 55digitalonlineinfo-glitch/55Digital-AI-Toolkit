@@ -69,7 +69,7 @@
       "cat": "Tracking",
       "item": "Primary conversions",
       "status": "ok",
-      "finding": "Form and call are primary.",
+      "finding": "<b>Form</b> and <b>call</b> are primary.",
       "why": "Bidding learns on real leads.",
       "ifnot": "A micro event as primary would inflate results.",
       "fix": "Keep."

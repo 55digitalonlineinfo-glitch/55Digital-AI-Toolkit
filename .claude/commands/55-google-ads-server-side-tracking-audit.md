@@ -314,12 +314,12 @@ Status rules: PASS only with a measurement or a Preview proof; MANUAL for anythi
 Typical findings to look for: customer data coverage on purchases (email, phone, names) vs match quality, PageView without `event_id`, Meta IP diagnostics (IPv4 vs IPv6, shared IP), non-purchase primary goals in Google Ads, Stape plan vs GA4 events, token visible as a constant, duplicate triggers and `(UPDATE)` names left from the template.
 
 ### 5.2 Control audit PDF ("did we do everything, and why")
-When the user wants a control audit rather than the explainer, build it in the `/55-full-audit` layout with `scripts/audit_report_pdf.py` (cover score 1-100 + SWOT, fix summary High to Low, executive summary, 6-column table, what works, checklist, manual verification, all fails).
+When the user wants a control audit rather than the explainer, build it in the `/55-google-ads-audit` layout with `scripts/audit_report_pdf.py` (cover score 1-100 + SWOT, fix summary High to Low, executive summary, 6-column table, what works, checklist, manual verification, all fails).
 - Spec: start from `scripts/assets/audit_spec.example.json` (one row per check). Score = `round(100 * (ok + 0.5 * manual) / (ok + fail + manual))`, N/A rows excluded; the four cover numbers are checks, passed, to fix, manual.
 - Re-title the audit with the spec key `labels` (head, eyebrow, title_a, title_b, table_sub, c_find, c_why, c_if, c_fix, man_sub, work_sub, chk_sub). For server-side use column heads: What we checked | What it is for | Without it | Next.
 - Language from the client's site (`<html lang>`), brand (colours, logo) from the client's own website. Client-safe wording: token rotation is phrased as a recommendation, no mention of chat, no internal blame.
 - Run: `python3 make_spec.py` then `.venv/bin/python3 scripts/audit_report_pdf.py <spec.json> --out "<name>.pdf"`; look at `qa/pageN.png` (cover, fix summary, 2 table pages, last page), then send with SendUserFile when the user wants it on the phone.
-- The 10-page explainer (section 9) and this audit are different PDFs: ask which one only if the request is unclear. "Audit ... like /55-full-audit" means this one.
+- The 10-page explainer (section 9) and this audit are different PDFs: ask which one only if the request is unclear. "Audit ... like /55-google-ads-audit" means this one.
 
 ## 6. Parameter reference
 
