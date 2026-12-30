@@ -21,6 +21,10 @@ Usage
     cover_photo, out, done, meta_new, google_new, test, quality, medians, next_ours, next_yours,
     plan. Optional extra pages: sources {when, event, browser, server, image}, google_shot
     {image, value}, click_backup (true).
+    Once a Custom Loader is live: custom_loader (true) turns page 3 into a step diagram, blockers_note
+    replaces its footnote, blocker_table {sub, rows [[[logo, ...], name, without, with]], note} adds a
+    page per blocker (cells may end with <span class="pill yes|part|no">...</span>), and powerups
+    {sub, items [{icon, title, what, helps, example}], note} adds a page on the server extras.
 
 Notes
     Report text is English. Never put a number in the spec that you did not read from the
@@ -157,23 +161,73 @@ def build(spec, base):
 
     # 3 why it matters
     cut = f'<span class="link cut"><i class="x">{icon("x")}</i></span>'
+    cl = spec.get("custom_loader")
+    why_old = ("The blocker recognises a known address (googletagmanager.com, google-analytics.com) and stops the Tag Manager script or the request. You have the order, but the ad platform does not know about it." if cl
+               else "The blocker recognises a known address and stops the request. You have the order, but the ad platform does not know about it.")
+    why_new = (f"The Tag Manager script now loads from your domain {srv}, and the second path goes to the same domain: such requests are blocked less often. A blocker can still stop the browser hit to Google." if cl
+               else "The second path goes to your own domain, and such requests are blocked less often.")
+    note3 = spec.get("blockers_note") or ("We do not get past every block, we reduce losses: " +
+             ("the Meta script still loads from Meta servers" if cl else "the GTM and Meta scripts still load from Google and Meta servers") +
+             ", and a removed click ID cannot always be brought back.")
+    # where the GTM script comes from (drawn only once a Custom Loader is live)
+    gtm_browser = node(icon("monitor") + "Browser<br><small>gtm.js script</small>")
+    gtm_google = node(tiles("googletagmanager") + "googletagmanager.com<br><small>Tag Manager script</small>")
+    gtm_own = node(icon("server") + srv + "<br><small>Tag Manager script</small>", "own")
+    ld_old = f'<div class="lane">{gtm_google}{cut}{gtm_browser}</div>' if cl else ""
+    ld_new = f'<div class="lane">{gtm_own}{ok}{gtm_browser}</div>' if cl else ""
     rows = [(("adblock", "ublockorigin"), "Ad blockers", "Stop requests to known analytics and advertising addresses", "part", "Partly"),
             (("brave",), "Brave", "Blocks trackers and strips click IDs from links", "part", "Partly"),
             (("safari",), "Safari", "Shortens how long the browser remembers a visitor", "part", "Partly"),
             (("torbrowser",), "Tor", "Hides the person and blocks tracking", "no", "No")]
     trs = "".join(f'<tr><td style="white-space:nowrap">{" ".join(tile(x, True) for x in l)}</td><td><b>{n}</b></td><td>{t}</td>'
                   f'<td><span class="pill {c}">{v}</span></td></tr>' for l, n, t, c, v in rows)
-    page(f"""<h2>Blockers hide some purchases from your ads</h2>
+    if cl and spec.get("blocker_table"):
+        # step diagram; the per-blocker detail is on the next page, so the logo row and table are left out
+        cap = lambda s: f'<p style="font:600 9.6pt Inter,sans-serif;color:#e9ecf2;margin:3mm 0 1.4mm">{s}</p>'
+        pill = lambda c, s: f'<span class="pill {c}">{s}</span>'
+        own_plain = node(icon("server") + srv, "own")
+        gads = node(tiles("googleads") + "Google Ads")
+        page(f"""<h2>Blockers hide some purchases from your ads</h2>
+<p class="sub">The browser first loads the Tag Manager script, and only then can a purchase reach the ads. Everything depends on that first step.</p>
+<div class="glass flow"><span class="tag old">Before: script from googletagmanager.com</span>
+{cap("Step 1. The browser asks for the Tag Manager script")}
+<div class="lane">{browser}{cut}{gtm_google}</div>
+{cap("Step 2. The purchase")}
+<p class="why">With a blocker that stops this address, the script never loads, so no tag runs: neither the browser purchase nor the server one.</p>
+<p class="why">{pill("no", "The purchase does not reach the ads")}</p></div>
+<div class="glass flow"><span class="tag new">After: script from {srv}</span>
+{cap("Step 1. The browser asks for the Tag Manager script")}
+<div class="lane">{browser}{ok}{gtm_own}</div>
+{cap("Step 2a. Browser purchase, straight to Google: a blocker can still stop it")}
+<div class="lane">{browser}{cut}{gads}</div>
+{cap("Step 2b. Server purchase: the browser sends a hit to your domain, the server passes it on")}
+<div class="lane">{browser}{ok}{own_plain}{ok}{all3}</div>
+<p class="why">{pill("yes", "The purchase can still arrive through the server")}</p></div>
+<p class="note">{note3}</p>""")
+    else:
+        page(f"""<h2>Blockers hide some purchases from your ads</h2>
 <p class="sub">Some browsers and extensions do not let requests reach Google and Meta, or remove the IDs that show which ad a person came from.</p>
 {logos("adblock", "ublockorigin", "brave", "safari", "torbrowser")}
 <div class="glass flow"><span class="tag old">Before</span>
-<div class="lane">{buyer}<span class="link"></span>{browser}{cut}{ads}</div>
-<p class="why">The blocker recognises a known address and stops the request. You have the order, but the ad platform does not know about it.</p></div>
+{ld_old}<div class="lane">{buyer}<span class="link"></span>{browser}{cut}{ads}</div>
+<p class="why">{why_old}</p></div>
 <div class="glass flow"><span class="tag new">After</span>
-<div class="lane">{buyer}<span class="link"></span>{browser}{cut}{ads}</div>{second}
-<p class="why">The second path goes to your own domain, and such requests are blocked less often.</p></div>
+{ld_new}<div class="lane">{buyer}<span class="link"></span>{browser}{cut}{ads}</div>{second}
+<p class="why">{why_new}</p></div>
 <div class="glass tbl"><table><thead><tr><th style="width:17%"></th><th style="width:25%">What gets in the way</th><th style="width:40%">What it does</th><th>Server helps</th></tr></thead><tbody>{trs}</tbody></table></div>
-<p class="note">We do not get past every block, we reduce losses: the GTM and Meta scripts still load from Google and Meta servers, and a removed click ID cannot be brought back.</p>""")
+<p class="note">{note3}</p>""")
+
+    if spec.get("blocker_table"):
+        bt = spec["blocker_table"]
+        brs = "".join(f'<tr><td style="white-space:nowrap">{" ".join(tile(x, True) for x in l)}</td><td><b>{n}</b></td><td>{w0}</td><td>{w1}</td></tr>'
+                      for l, n, w0, w1 in bt["rows"])
+        page(f"""<h2>What the Custom Loader changes for each blocker</h2>
+<p class="sub">{bt["sub"]}</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm">
+<div class="glass flow" style="padding:3mm 4mm"><span class="tag old">Before</span><div class="lane" style="margin-top:2mm">{browser}{cut}{gtm_google}</div></div>
+<div class="glass flow" style="padding:3mm 4mm"><span class="tag new">After</span><div class="lane" style="margin-top:2mm">{browser}{ok}{gtm_own}</div></div></div>
+<div class="glass tbl"><table><thead><tr><th style="width:15%"></th><th style="width:17%">Blocker</th><th style="width:33%">Without Custom Loader</th><th>With Custom Loader</th></tr></thead><tbody>{brs}</tbody></table></div>
+<p class="note">{bt["note"]}</p>""")
 
     # 4 what we did
     status = {"ok": '<span class="pill yes">Set up</span>', "wait": '<span class="pill part">Still checking</span>'}
@@ -181,6 +235,16 @@ def build(spec, base):
                   for i, t, x, s in spec["done"])
     page(f"""<h2>What we did</h2><p class="sub">Each item: what was set up and why it is needed.</p>
 {logos("googletagmanager", "googleanalytics", "googleads", "meta")}{did}""")
+
+    if spec.get("powerups"):
+        pu = spec["powerups"]
+        pc = "".join('<div class="glass card" style="padding:4mm;gap:1.8mm"><div style="display:flex;align-items:center;gap:2.6mm">'
+                     f'<span class="badge" style="width:8.5mm;height:8.5mm;flex:none">{icon(i["icon"])}</span><h3 style="margin:0;flex:1">{i["title"]}</h3>'
+                     f'<span class="pill yes">Enabled</span></div><p>{i["what"]}</p><p><b>What it gives you:</b> {i["helps"]}</p>'
+                     + (f'<p><b>Example:</b> {i["example"]}</p>' if i.get("example") else "") + '</div>' for i in pu["items"])
+        page(f"""<h2>Extra server features</h2><p class="sub">{pu["sub"]}</p>
+<div class="grid2">{pc}</div>
+<p class="note">{pu["note"]}</p>""")
 
     # 5 and 6: what each platform receives
     def receives(title, sub, brand, hub, cols, reasons, new, foot_note):

@@ -18,7 +18,7 @@ import base64, mimetypes, os, re
 
 ICONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "icons")
 
-BRAND = {"googleads": ("#4285F4", "Google Ads"), "meta": ("#0866FF", "Meta"), "googleanalytics": ("#E37400", "Analytics"),
+BRAND = {"googlechrome": ("#4285F4", "Chrome"), "googleads": ("#4285F4", "Google Ads"), "meta": ("#0866FF", "Meta"), "googleanalytics": ("#E37400", "Analytics"),
          "googletagmanager": ("#246FDB", "Tag Manager"), "google": ("#4285F4", "Google"), "brave": ("#FB542B", "Brave"),
          "safari": ("#006CFF", "Safari"), "torbrowser": ("#7D4698", "Tor"), "ublockorigin": ("#800000", "uBlock"),
          "adblock": ("#F40D12", "AdBlock"),

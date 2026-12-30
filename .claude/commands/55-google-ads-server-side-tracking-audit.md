@@ -218,6 +218,31 @@ If a header is missing the variable is empty, `T - Bot` does not fire and tags b
 
 **Not enabled, on purpose**: GEO Headers (no use for these ads), User ID (`X-Stape-User-Id`, a hash of IP, UA and TLS; only as a measured Meta-only fallback, never `client_id`/`user_id`, keep the own `external_id` cookie as the main ID), User Agent Info, Anonymizer (rewrites URLs to `/anonymize`, do not enable), Open Container for Bot Index.
 
+### 2.13 Which blockers stop which purchase (Custom Loader)
+A purchase has two copies: browser (the Google Ads tag sends it straight to `googleadservices.com` / `google.com/ccm`) and server (the browser sends a GA4 hit to `d5.<shop>`, the server passes it to Google Ads and Meta). Both start with the web GTM script, so first ask where that script loads from.
+
+Starting point, checked against EasyPrivacy text and vendor docs in December 2026. Lists change: re-check before putting any of it in a client file.
+
+| Blocker | GTM from `googletagmanager.com` | With Custom Loader (from `d5.<shop>`) |
+|---|---|---|
+| AdBlock default lists (EasyList, Acceptable Ads, Anti-Circumvention) | both copies pass | same |
+| EasyPrivacy (AdBlock with it, uBlock Origin) | GTM blocked, both lost | loader matches no EasyPrivacy rule; browser hit to `googleadservices.com` blocked; server copy expected to pass, confirm live |
+| Brave Shields | Standard filters third-party requests | Standard does not apply network lists to first-party; Aggressive does |
+| Firefox ETP | Strict blocks tracking content | own domain, not on a Disconnect list |
+| Safari ITP | requests pass, cookies capped at 7 days | same; Cookie Keeper covers the cookies |
+| Edge | Balanced/Strict use Disconnect lists | own domain |
+| Chrome | blocks nothing by default | same |
+| Tor | no help either way | no help |
+
+How to check instead of guessing (read-only):
+- `curl -sL https://easylist.to/easylist/easyprivacy.txt -o ep.txt`, then grep `googletagmanager`, `googleadservices`, `google.com/ccm`, `/g/collect?`, `/gtm.js`, `sw_iframe`.
+- With "Enhanced ad blocker protection" on, the GA4 hit path is base64-encoded in the query (`base64 -d` shows `/g/collect?...`), so the generic `/g/collect?` rule does not match. Without it the rule does.
+- uBlock Origin also ships its own lists and they change. Never write "uBlock passes" without a live Network test in that browser.
+- A test on an AdBlock that lacks EasyPrivacy proves nothing. Test with uBlock Origin, Brave, or AdBlock with EasyPrivacy.
+- Visitor share per browser: GA4 Reports > Tech. Never invent a percentage of blocked purchases.
+- A server Google Ads action that is still SECONDARY does not feed bidding: "the purchase arrives through the server" is not yet "bidding learns from it". Say which is true.
+- Bot blocking triggers stop server tags only. Browser pixel and browser Ads tags still fire for bots: never write "bots do not reach Meta / Google Ads".
+
 ## 3. Publish order
 1. Server Preview test. 2. Publish **server**. 3. Publish **web**. 4. Real or test order. 5. Compare after 48 hours.
 A test order counts as a real purchase (GA4, Meta, and Google Ads if the browser has an ad click). Note the order number.
@@ -328,6 +353,8 @@ Sending customer data to Meta and Google should be covered by the shop's privacy
 - Duplicate GTM snippets (theme `header.php` + GTM4WP + Stape plugin) load GTM two or three times; the old snippet was hidden in the theme, not in a plugin.
 - A web Preview where every tag says "Fired 1 time" and Console is 0 is the quick proof that Custom Loader did not break tags.
 - Meta Test ID lookup returns a test code in Debug Mode only; after publishing, confirm live events are not landing in Test Events.
+- A blocker table in a client PDF must not guess: read the blocker's list or docs (2.13) and the real GA4 request URL.
+- Once the Custom Loader is live set `custom_loader` and `blockers_note`, or page 3 still says GTM loads from Google.
 - Never claim an API write worked from the success reply: the GTM API drops unknown parameter keys silently. Read the object back.
 
 ## 9. After the audit: client PDF
@@ -348,10 +375,14 @@ Copy `scripts/assets/tracking_spec.example.json` (`reports/` is gitignored) into
 | next_ours, next_yours | follow-up steps only, no internal fixes |
 | plan (events, free, paid_name, paid, price, card_note) | GA4 event count, stape.io/price, Stape subscription tab |
 | click_backup (optional: true) | adds a plain-language page about the click ID backup (Click ID Restorer: backup parameter in the Google Ads tracking template + Stape power-up). Only use once the template and the Stape field are really set; also optional `google_shot` ({image, value}) adds a Google Ads conversion actions page (13 pages with everything) |
+| custom_loader (optional: true) | only when the loader is live: page 3 shows where the GTM script loads from; with `blocker_table` it becomes a two-step diagram |
+| blockers_note (optional) | replaces the page-3 footnote |
+| blocker_table (optional) | {sub, rows [[[logos], name, without, with]], note}: page after page 3, cells end with a `pill yes/part/no`. Only rows backed by list rules, vendor docs or a live test (2.13) |
+| powerups (optional) | {sub, items [{icon,title,what,helps,example}], note}: page after "What we did". Only features really on in Stape (screenshot of Power-ups). Examples are illustrations and the note says so |
 | sources (optional: when, event, browser, server) | Events Manager hover counts for one hour, ONLY Browser and Conversions API via Google Tag Manager; adds page 8 "Meta sees both paths" (11 pages). Before using it, confirm no third sender (e.g. "Conversions API with Meta" auto opt-in) is active and the dedup tab merges events |
 
 Before building: read the live GTM versions (`versions().live`) to see what is really published.
-After building: check `qa/page1-10.png` (page1-11 with sources) for overflow and empty or broken pieces.
+After building: check every `qa/pageN.png` (10 pages, up to 14 with all optional pages) for overflow and empty or broken pieces.
 
 Design rules :
 - Every page has a visual: diagram, logo row, icon cards, gauges or bar chart. No page of plain paragraphs or plain bullet lists.

@@ -138,5 +138,102 @@
     "paid": 500000,
     "price": "check stape.io/price",
     "card_note": "A payment card must be added before the free limit is exceeded."
+  },
+  "custom_loader": true,
+  "blockers_note": "We do not get past every block, we reduce losses: the Tag Manager script now loads from data.acme.example, the Meta script still loads from Meta.",
+  "blocker_table": {
+    "sub": "The Tag Manager script now loads from your own server. This is what that means for each blocker. Example table: fill it only with what you have checked.",
+    "rows": [
+      [
+        [
+          "adblock"
+        ],
+        "AdBlock, default lists",
+        "Trackers are not blocked, both purchases pass<br><span class=\"pill yes\">Purchase arrives</span>",
+        "The same<br><span class=\"pill yes\">Purchase arrives</span>"
+      ],
+      [
+        [
+          "adblock",
+          "ublockorigin"
+        ],
+        "EasyPrivacy list",
+        "The list blocks googletagmanager.com, so no tag runs<br><span class=\"pill no\">Purchase is lost</span>",
+        "The script loads from your domain. The server copy was not tested with every list<br><span class=\"pill part\">Partly</span>"
+      ],
+      [
+        [
+          "brave"
+        ],
+        "Brave",
+        "A third-party script from Google can be filtered<br><span class=\"pill part\">Partly</span>",
+        "Standard mode does not apply list filters to your own domain<br><span class=\"pill yes\">Purchase arrives</span>"
+      ],
+      [
+        [
+          "safari"
+        ],
+        "Safari",
+        "Requests pass, cookies are limited to 7 days<br><span class=\"pill yes\">Purchase arrives</span>",
+        "The same, Cookie Keeper extends the cookie<br><span class=\"pill yes\">Purchase arrives</span>"
+      ],
+      [
+        [
+          "torbrowser"
+        ],
+        "Tor",
+        "Scripts are switched off<br><span class=\"pill no\">Purchase is lost</span>",
+        "Does not help<br><span class=\"pill no\">Purchase is lost</span>"
+      ]
+    ],
+    "note": "'Purchase arrives' means at least one of the two copies got through. Check blocker behaviour with a live test before promising it."
+  },
+  "powerups": {
+    "sub": "Features switched on for the server. Each one covers its own reason why a purchase may be missed or counted wrongly.",
+    "items": [
+      {
+        "icon": "globe",
+        "title": "Custom Loader",
+        "what": "Tag Manager scripts load from your domain, not from Google's.",
+        "helps": "Fewer purchases lost to blockers.",
+        "example": "A buyer whose blocker stops Google's address still loads the script."
+      },
+      {
+        "icon": "cookie",
+        "title": "Cookie Keeper",
+        "what": "Keeps cookies alive longer than Safari's 7 days.",
+        "helps": "A returning buyer is more likely to be recognised.",
+        "example": "A click on Monday, a purchase ten days later."
+      },
+      {
+        "icon": "mouse-pointer-click",
+        "title": "Click ID Restorer",
+        "what": "Restores the ad click ID from a backup parameter if the browser removed it.",
+        "helps": "The purchase can be attached to its ad.",
+        "example": "Safari private browsing removes gclid, the backup stays."
+      },
+      {
+        "icon": "shield-check",
+        "title": "Bot Detection",
+        "what": "Labels bot visits. The server does not send them to Meta and Google Ads.",
+        "helps": "Cleaner server data. Browser tags are not affected.",
+        "example": "A bot adds to cart: the server copy of that event is not sent."
+      },
+      {
+        "icon": "eye-off",
+        "title": "Ad Blocker Info",
+        "what": "Marks visitors who use an ad blocker in Analytics.",
+        "helps": "You can measure the share instead of guessing.",
+        "example": "Compare purchases with and without a blocker."
+      },
+      {
+        "icon": "brain",
+        "title": "AI Traffic Detection",
+        "what": "Marks visits that come from AI assistants.",
+        "helps": "Shows whether AI services bring buyers.",
+        "example": "A visit from a link in a chat answer is labelled."
+      }
+    ],
+    "note": "Examples are illustrations, not real orders. The bot filter applies to server tags only; Cookie Keeper shows its effect after 7 days or more."
   }
 }
