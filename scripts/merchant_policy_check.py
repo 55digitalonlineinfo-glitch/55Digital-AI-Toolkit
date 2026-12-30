@@ -328,7 +328,7 @@ def phones_in(html, text):
     for m in re.finditer(r"\+?\d[\d\s\-()]{7,18}\d", text):
         d = digits(m.group(0))
         before = text[max(0, m.start() - 25):m.start()].lower()
-        # tax / company / bank numbers look like phones (e.g. "TIN: 332406726592") - skip them
+        # tax / company / bank numbers look like phones (e.g. "TIN: 000000000000") - skip them
         if any(k in before for k in ("іпн", "інн", "инн", "єдрпоу", "едрпоу", "iban", "nip", "regon", "krs",
                                      "код", "мфо", "рахун", "account", "ust-id", "vat")):
             continue

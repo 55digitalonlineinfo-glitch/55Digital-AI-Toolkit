@@ -20,6 +20,99 @@ Reusable for any online shop.
 
 Enable the Tag Manager API in your Google Cloud project, then run `.venv/bin/python3 scripts/gtm_auth.py` (needs `google-api-python-client`, in requirements.txt). List containers with `.venv/bin/python3 scripts/gtm_list.py`. The token is saved to `scripts/.gtm-token.json`, which is gitignored: never share it.
 
+## Roadmap: step-by-step configuration (instruction only)
+Use this ONLY when the user asks how to configure server-side tracking (for example "how do I set it up", "walk me through it"). Do not recite it for audits, debugging or other questions. Then walk the user through one phase at a time, give the exact clicks and values from the linked section, and wait for "done" or a screenshot before the next phase. Never make GTM, Stape, Ads or Meta changes yourself without the usual approval of the exact change list.
+
+| Phase | Steps | Done when | Detail |
+|---|---|---|---|
+| 1. Intake | Collect IDs and access: web GTM, shop platform + data layer, Meta dataset + CAPI token, Ads customer and conversion ID, GA4 ID, Merchant Center, DNS access, EU/EEA consent question, GA4 events in the last 30 days | every item in the table has a value | section 0 |
+| 2. Hosting | Create the Server GTM container, create the Stape container with its config, size the plan from GA4 events, add `d5.<shop>` and the CNAME, set the tagging server URL | `https://d5.<shop>/healthy` returns `ok` | 2.1 |
+| 3. Custom Loader first | Install the Stape plugin loader, remove every other GTM snippet (theme `header.php`, GTM4WP container code off), turn on Enhanced ad blocker protection | page source has exactly ONE loader from `d5`, no `ns.html`, no request to `googletagmanager.com/gtm.js` | 2.12 |
+| 4. Server container | GA4 client, GA4 tag, Conversion Linker, Google Ads conversion tag, Meta CAPI tags per event, event-data variables, constants (token stays in the variable only), triggers (event name AND Client Name equals GA4) | Server Preview shows each tag fired once per event | 2.2, 2.3 |
+| 5. Web container | `server_container_url` on the Google tag, event parameters on every ecommerce tag, Event ID variable shared with the Meta browser tag, browser Meta Pixel settings with Advanced Matching on every tag | Web Preview: every tag fires once, Console has no errors, the GA4 hit goes to `d5` | 2.4, 2.5, 2.7 |
+| 6. Customer data | User-Provided Data variable (email, phone, names, address), `user_data` on purchase, `external_id` cookie, `new_customer`, guest buyers (order data + checkout form cookie), automatic data detection OFF on the GA4 and `AW-` Google tags | a LOGGED-OUT test order shows hashed email/phone on the server Ads tag (`em=`) and email on the Meta server event | 2.6, 2.8 |
+| 7. Google Ads actions | Create "ServerSide - ..." actions as SECONDARY, same window and counting, paste labels into the server tags, optional cart data | server Ads tag output shows `Succeeded`, `oid=`, `gclaw=` | 2.9, 2.10 |
+| 8. Remaining power-ups | Cookie Keeper, Click ID Restorer (`cref` backup in the tracking template), Bot Detection set to headers (not Block), Ad Blocker Info, AI Traffic Detection; 5 Request Header variables, `T - Bot` as blocking trigger on server Meta and Ads tags only, GA4 parameters (UI only), 5 GA4 custom dimensions | `?cref=test123` gives `gclid=test123` in `dl=`; GA4 request body has `ep.device_bot=false&ep.bot_score=..&ep.ad_blocker=false&ep.ai_traffic=false` | 2.12 |
+| 9. Consent | Decide per market; EU/EEA needs Consent Mode and a server blocking trigger | decision written down | 2.11 |
+| 10. Publish and test | Server Preview first, publish SERVER, then WEB, then a test order (it counts as real, note the number, use two products) | Meta Test Events shows Browser + Server rows and Deduplicated; GA4 DebugView shows the events | 3, 4 |
+| 11. Verify and audit | Run the audit checklist, check blockers with a live Network test (blocker with a tracker list on), read Meta match quality and coverage | audit file saved to `clients/<slug>/reports/gtm_audit_YYYY-MM-DD.md` | 5, 2.13 |
+| 12. After launch | Compare browser vs server purchases for 2-4 weeks, check `device_bot` and `ad_blocker` shares, check Safari after 7+ days for Cookie Keeper, only then decide whether the server action becomes primary; offer the client PDF | decision recorded; PDF offered (only with a yes) | 5.2, 8 |
+
+Order rules: server container before web container, Custom Loader before testing web tags, power-ups after the base tags work, publish server before web. When the user is stuck, send them to section 4 (Debugging).
+
+### Roadmap detail (click-level steps per phase)
+Same gating as above: give this only when the user asks how to configure, one phase at a time, wait for "done" or a screenshot. The numbers match the roadmap table.
+
+**Phase 1 Intake.** Web GTM ID and access; shop platform and data layer; Meta dataset ID and a Conversions API token (Events Manager > Data sources > dataset > Settings > Conversions API > generate token, it lives only in the server GTM variable); Ads customer ID and conversion ID; GA4 measurement and property ID; Merchant Center ID, feed label, language (only for cart data); DNS owner; market (EU/EEA means Consent Mode); GA4 events in the last 30 days.
+
+**Phase 2 Hosting.**
+1. Google Tag Manager > Admin > Create container > target platform Server > "Manually provision tagging server", copy the Container Config.
+2. Stape: create a container, paste the config, choose the region nearest the buyers.
+3. Size the plan from GA4 events (free is about 10,000 requests a month, check current limits). Turn auto-upgrade on, otherwise a free container does not move up and requests stop.
+4. Stape > container > Domains: add `d5.<shop>`; at the DNS host add a CNAME `d5` to the value Stape shows (plus A/AAAA if Stape lists them).
+5. Server GTM > Admin > Container settings > Tagging server URL = `https://d5.<shop>`.
+Done when `https://d5.<shop>/healthy` returns `ok`.
+
+**Phase 3 Custom Loader first.**
+1. Stape > container > Power-ups > Custom Loader: enable, select the WEB container ID.
+2. WordPress: Stape plugin with the loader ticked; remove every other GTM snippet (theme `header.php` head and body blocks; GTM4WP "Container code" off).
+3. Turn on Enhanced ad blocker protection (encrypts the GA4 `/g/collect` path); afterwards debug both containers.
+4. `curl -s https://<shop> | grep -o "googletagmanager.com/gtm.js"` must return nothing; exactly one loader from `d5`.
+Done when there is one `d5` loader, no `ns.html`, no `gtm.js` from Google.
+
+**Phase 4 Server container.**
+1. Client: Google Analytics: GA4, default paths on, server-managed cookie `FPID`, 2 years.
+2. Tags: GA4 (all parameters, trigger Client Name equals GA4); Conversion Linker (same trigger); Google Ads Conversion (ID + label, value `{{ED - value}}`, currency `{{ED - currency}}`, linker on); Stape "Facebook Conversion API" (gallery `stape-io/facebook-tag`), one tag per event: PageView, ViewContent, AddToCart, ViewCart, InitiateCheckout, Purchase.
+3. Meta tag options: Override event name exactly as the browser tag; action source `website`; generate `_fbp` if missing on; Event Enhancement on; HttpOnly off; Test ID = lookup on `{{Debug Mode}}`, no default; custom data value, currency, content_type, num_items, order_id; Map item data to = Both (never `content_ids` as a custom data row).
+4. Variables: Event Data for `value`, `currency`, `transaction_id`, `x-fb-ck-fbp`, `x-fb-ck-fbc`, `x-fb-cd-content_type`, `x-fb-cd-num_items`; constants for pixel ID, Ads conversion ID, Meta token.
+5. Triggers: custom event per GA4 event name AND Client Name equals GA4. Then Preview.
+Done when every tag fires once per event (add_to_cart: GA4, linker, Meta AddToCart once each).
+
+**Phase 5 Web container.**
+1. Google tag: `server_container_url = https://d5.<shop>`.
+2. Event parameters on the Google tag and EVERY ecommerce tag (view_item, add_to_cart, view_cart, begin_checkout, purchase): `event_id`, `x-fb-ck-fbp`, `x-fb-ck-fbc`, `x-fb-cd-content_ids`, `x-fb-cd-content_type`, `x-fb-cd-num_items`, `external_id`, `items`, `value`, `currency`; purchase also `transaction_id`, `shipping`, `tax`, `coupon`, `user_data`, `new_customer`.
+3. Event ID: gallery "Event Id" template (timestamp + random digits + `gtm.uniqueEventId`); the same variable in the browser Meta tag Event ID and GA4 `event_id`. Meta dedups on name AND ID within 48 hours.
+4. Browser Meta Pixel (gallery "Facebook Pixel"): value, currency, content_ids as list, content_type, contents, `num_items`, order_id; Advanced Matching on every Meta tag; turn Automatic advanced matching on in Events Manager.
+Done when every tag fires once in Web Preview, Console is clean, the GA4 hit goes to `d5`.
+
+**Phase 6 Customer data.**
+1. Confirm with a real LOGGED-OUT test which data layer fields are filled for guests (GTM4WP billing email, phone, names, address, city, state, postcode, country, total orders). Where they are empty, set up order data on the thank-you page and the checkout form cookie (2.6, "Guest buyers").
+2. One User-Provided Data variable (manual): email, phone, first_name, last_name, street, city, region, postal_code, country.
+3. Normalise: email lowercase and trimmed, never "undefined"; phone digits only plus country prefix (UA: 10 digits starting with 0 get `38`), `+...` only with 11+ digits.
+4. `external_id`: 64-hex first-party cookie, generated once, 2-year life, same value for pixel and server.
+5. `new_customer` false when total orders is above 1 (limit: a guest on a new device looks new).
+6. Use the variable in the Ads Enhanced Conversions tag and in GA4 purchase `user_data`.
+7. Automatic data detection OFF on the GA4 stream and on the `AW-` Google tag (Tools > Data manager > Google tag > Manage); it can scrape the shop's own email.
+Done when a logged-out test order shows hashed email/phone on the server Ads tag (`em=`) and email on the Meta server event.
+
+**Phase 7 Google Ads actions.**
+1. Goals > Conversions > New conversion action > Website, named "ServerSide - Purchase".
+2. Same window and counting as the browser action; set secondary (not in "Conversions").
+3. Paste its label into the server Ads tag (Order ID dedups only within one action).
+4. Optional: product-level sales data and new-customer data; item IDs must equal feed offer IDs.
+Done when the server Ads tag output shows `Succeeded`, `oid=`, `gclaw=`.
+
+**Phase 8 Remaining power-ups.**
+1. Cookie Keeper: tick Stape, Google Analytics, Google Ads, Facebook (restores `_ga`, `_fbp`, `_gcl_*` after Safari's 7-day cap; effect visible after 7+ days).
+2. Click ID Restorer: `cref={gclid}` in the Ads tracking template or Final URL suffix (check first, it may exist); Stape "Google Click ID name" = `cref`; test `/?cref=test123` gives `gclid=test123` in GA4 `dl=` and `gclaw=test123...` on the Ads request.
+3. Bot Detection: "Add request headers", never Block (Block hides bots from GA4); headers `X-Device-Bot`, `X-Device-Bot-Score`.
+4. Ad Blocker Info (`X-User-Adblocker`) and AI Traffic Detection (`X-User-AI`, `X-User-AI-Name`): need Custom Loader and Pro.
+5. Server GTM: five Request Header variables `RH - ...`; trigger `T - Bot` (custom event, `RH - X-Device-Bot` equals `true`); add it as a blocking trigger on every server Meta tag and every server Ads conversion tag, NOT on GA4 and NOT on the Conversion Linker.
+6. GA4 tag > Parameters to Add / Edit: `device_bot`, `bot_score`, `ad_blocker`, `ai_traffic`, `ai_source` = the five variables. Add them in the GTM UI (the API drops them silently); read the tag back.
+7. GA4 Admin > Custom definitions: 5 event-scoped custom dimensions with the same names (no back-fill).
+8. `T - Bot` stops only the server copies; browser tags still fire for bots.
+Done when the outgoing GA4 request shows `ep.device_bot=false&ep.bot_score=..&ep.ad_blocker=false&ep.ai_traffic=false` with response 204 and the `cref` test passes.
+
+**Phase 9 Consent.** Decide per market and write it down. EU/EEA needs Consent Mode plus a server blocking trigger (`x-ga-gcs` starting with `G10` blocks Meta).
+
+**Phase 10 Publish and test.**
+1. Server Preview passes. 2. Publish the SERVER container (Submit), then WEB. 3. Test order with two products (it counts as a real purchase everywhere; note the order number). 4. Meta Events Manager > Test events: Browser and Server rows and "Deduplicated" (test code goes into the Test ID lookup via Debug Mode). 5. GA4 DebugView shows the events. 6. Confirm live events do not land in Test Events.
+If Preview is empty: `/healthy`; request goes to `d5` on the shop tab; `gtm_debug` cookie present; bypass with `curl` and `X-Gtm-Server-Preview`, or ModHeader.
+
+**Phase 11 Verify and audit.** Run the audit (section 5) and save `clients/<slug>/reports/gtm_audit_YYYY-MM-DD.md`. Test blockers live with a tracker list on (uBlock Origin, Brave, or AdBlock with EasyPrivacy; a stock AdBlock proves nothing): in Network `d5` is 200 while `googleadservices` is blocked. Read Meta match quality, coverage and dedup per event.
+
+**Phase 12 After launch.** Compare browser and server purchases for 2-4 weeks; compare `device_bot` and `ad_blocker` shares per source in GA4 after a few days (about 0% for `device_bot=true` means the block catches nothing, tens of percent means check real customers); check Safari after 7+ days for Cookie Keeper; only then decide whether the server action becomes primary; offer the client PDF (section 8) and build it only after a yes.
+
 ## 0. Intake
 
 | Ask / find | Why |
@@ -152,6 +245,62 @@ function() {
   return !(orders > 1 || type === 'repeating_user');
 }
 ```
+
+**Guest buyers: fill the backup cookie from the form, not from the data layer.** GTM4WP `customerBilling*` can be empty for logged-out visitors. A cookie tag that copies those same variables stores empty values, the Email and Phone variables above find nothing, and match quality stays low. Test logged out: logged-in testing hides the problem.
+
+Two sources, use both:
+1. **Order data on the thank-you page.** GTM4WP > turn on order data in the data layer, then read `orderData.customer.billing.email`, `.phone`, `.first_name`, `.last_name`, `.city`, `.state`, `.postcode`, `.country`. Confirm the exact key names in Preview.
+2. **Checkout form cookie** (covers browser tags before and after a payment redirect). Custom HTML tag, trigger DOM Ready on the checkout page:
+
+```html
+<script>
+(function() {
+  var fields = {
+    email: ['billing_email', 'email'],
+    phone: ['billing_phone', 'billing-phone', 'shipping-phone'],
+    first_name: ['billing_first_name', 'billing-first_name', 'shipping-first_name'],
+    last_name: ['billing_last_name', 'billing-last_name', 'shipping-last_name'],
+    city: ['billing_city', 'billing-city', 'shipping-city'],
+    postcode: ['billing_postcode', 'billing-postcode', 'shipping-postcode'],
+    country: ['billing_country', 'billing-country', 'shipping-country']
+  };
+  function save() {
+    var data = {}, found = false;
+    for (var key in fields) {
+      for (var i = 0; i < fields[key].length; i++) {
+        var el = document.getElementById(fields[key][i]);
+        if (el && el.value) { data[key] = el.value.replace(/^\s+|\s+$/g, ''); found = true; break; }
+      }
+    }
+    if (found) document.cookie = 'gtm_form_data=' + encodeURIComponent(JSON.stringify(data)) +
+      '; path=/; max-age=1800; SameSite=Lax; Secure';
+  }
+  document.addEventListener('change', save, true);
+  document.addEventListener('focusout', save, true);
+  document.addEventListener('click', save, true);
+  save();
+})();
+</script>
+```
+
+IDs cover the classic and the block WooCommerce checkout: inspect the live form and adjust (other checkout plugins and shops use other IDs; some have one full-name field or a delivery-service city picker).
+
+Read it with a 1st-party cookie variable `gtm_form_data` with **URI-decode on**. Point each user data field at a Custom JS variable: order data first, then `customerBilling*`, then cookie:
+
+```js
+function() {
+  var fromCookie;
+  try { fromCookie = JSON.parse({{1P Cookie - Form Data}}).first_name; } catch (e) {}
+  // DLV - order first name = data layer variable orderData.customer.billing.first_name
+  return {{DLV - order first name}} || {{DLV - customerBillingFirstName}} || fromCookie || undefined;
+}
+```
+
+Repeat per field (email and phone keep their normalising code above). Use the same variables in the browser Meta tags, the Google Ads user data variable and the GA4 purchase `user_data`.
+
+The cookie holds personal data in plain text for 30 minutes: cover it in the privacy policy.
+
+**Done when** a logged-out test order shows email, phone and name in Preview on the purchase event, `em=` on the server Ads tag and email on the Meta server event. After 7 days, check purchase email and phone coverage with `ads_get_dataset_quality`.
 
 ### 2.7 Browser Meta Pixel tags (gallery "Facebook Pixel" template)
 | Option | Choose |
@@ -319,7 +468,7 @@ When the user wants a control audit rather than the explainer, build it in the `
 - Re-title the audit with the spec key `labels` (head, eyebrow, title_a, title_b, table_sub, c_find, c_why, c_if, c_fix, man_sub, work_sub, chk_sub). For server-side use column heads: What we checked | What it is for | Without it | Next.
 - Language from the client's site (`<html lang>`), brand (colours, logo) from the client's own website. Client-safe wording: token rotation is phrased as a recommendation, no mention of chat, no internal blame.
 - Run: `python3 make_spec.py` then `.venv/bin/python3 scripts/audit_report_pdf.py <spec.json> --out "<name>.pdf"`; look at `qa/pageN.png` (cover, fix summary, 2 table pages, last page), then send with SendUserFile when the user wants it on the phone.
-- The 10-page explainer (section 9) and this audit are different PDFs: ask which one only if the request is unclear. "Audit ... like /55-google-ads-audit" means this one.
+- The 10-page explainer (section 8) and this audit are different PDFs: ask which one only if the request is unclear. "Audit ... like /55-google-ads-audit" means this one.
 
 ## 6. Parameter reference
 
@@ -348,7 +497,7 @@ Sending customer data to Meta and Google should be covered by the shop's privacy
 - Lists sent through GA4 parameters arrive as text; build content_ids from `items` (Map item data to = Both).
 - Meta's standard name is `num_items`.
 - Copied GTM templates leave placeholder variables that silently send "undefined" or "null".
-- The Meta token was pasted into chat: rotate after testing and ask for tokens to go straight into GTM.
+- Ask for the Meta token to go straight into GTM. If it was ever pasted into a chat or an email, recommend rotating it after testing.
 - One-product test orders hide list bugs: test with two products.
 - Duplicate GTM snippets (theme `header.php` + GTM4WP + Stape plugin) load GTM two or three times; the old snippet was hidden in the theme, not in a plugin.
 - A web Preview where every tag says "Fired 1 time" and Console is 0 is the quick proof that Custom Loader did not break tags.
@@ -357,7 +506,7 @@ Sending customer data to Meta and Google should be covered by the shop's privacy
 - Once the Custom Loader is live set `custom_loader` and `blockers_note`, or page 3 still says GTM loads from Google.
 - Never claim an API write worked from the success reply: the GTM API drops unknown parameter keys silently. Read the object back.
 
-## 9. After the audit: client PDF
+## 8. After the audit: client PDF
 Suggest (do not run without a yes): the 10-page client PDF, in the client's brand, plain words. It is built by `scripts/tracking_summary_pdf.py` (English text). Do not hand-write a new generator.
 
 ```
@@ -369,9 +518,11 @@ Copy `scripts/assets/tracking_spec.example.json` (`reports/` is gitignored) into
 | shop, domain, server_domain, date, colours, logo, cover_photo | client's website and campaign photos |
 | done (icon, title, why, `ok`/`wait`) | what is live in the containers |
 | meta_new, google_new | leave empty (a value adds a "not yet tested" dot) |
-| test (order, amount, product, google[], meta[]) | the real test order; no test = no page claims |
+| test (order, amount, product, google[], meta[]) | the real test order; no test order = leave the key out, the page is dropped |
 | quality (date, events + Event Match Quality, coverage, coverage_note) | `ads_get_dataset_quality` for this pixel, same day |
 | medians | same report; only this client's numbers |
+| meta_note, google_note (optional) | footnote under "what Meta / Google Ads receives": say plainly when coverage of a field is low |
+| quality.sub (optional) | replaces "the day of setup" line when the numbers are from a later audit |
 | next_ours, next_yours | follow-up steps only, no internal fixes |
 | plan (events, free, paid_name, paid, price, card_note) | GA4 event count, stape.io/price, Stape subscription tab |
 | click_backup (optional: true) | adds a plain-language page about the click ID backup (Click ID Restorer: backup parameter in the Google Ads tracking template + Stape power-up). Only use once the template and the Stape field are really set; also optional `google_shot` ({image, value}) adds a Google Ads conversion actions page (13 pages with everything) |
@@ -382,7 +533,7 @@ Copy `scripts/assets/tracking_spec.example.json` (`reports/` is gitignored) into
 | sources (optional: when, event, browser, server) | Events Manager hover counts for one hour, ONLY Browser and Conversions API via Google Tag Manager; adds page 8 "Meta sees both paths" (11 pages). Before using it, confirm no third sender (e.g. "Conversions API with Meta" auto opt-in) is active and the dedup tab merges events |
 
 Before building: read the live GTM versions (`versions().live`) to see what is really published.
-After building: check every `qa/pageN.png` (10 pages, up to 14 with all optional pages) for overflow and empty or broken pieces.
+After building: check every `qa/pageN.png` (10 pages, 9 without a test order, up to 14 with all optional pages) for overflow and empty or broken pieces.
 
 Design rules :
 - Every page has a visual: diagram, logo row, icon cards, gauges or bar chart. No page of plain paragraphs or plain bullet lists.

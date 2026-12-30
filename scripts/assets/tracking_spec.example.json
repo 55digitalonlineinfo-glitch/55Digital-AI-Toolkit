@@ -65,17 +65,17 @@
       [
         "Page view",
         "PageView",
-        6.1
+        5.0
       ],
       [
         "Add to cart",
         "AddToCart",
-        6.3
+        5.5
       ],
       [
         "Checkout start",
         "InitiateCheckout",
-        6.4
+        6.0
       ]
     ],
     "coverage_event": "page view",
@@ -107,17 +107,17 @@
     [
       "package",
       "Product view",
-      29.2
+      20.0
     ],
     [
       "shopping-cart",
       "Add to cart",
-      26.9
+      15.0
     ],
     [
       "receipt",
       "Checkout start",
-      29.6
+      10.0
     ]
   ],
   "next_ours": [

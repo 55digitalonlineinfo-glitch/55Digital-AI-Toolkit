@@ -7,7 +7,7 @@ Purpose
     what Meta and Google Ads now receive, proof from a test order, match quality, next steps.
     All generic wording lives here. Every client fact (test order, match quality, open items)
     comes from the JSON spec, so nothing about any one shop is hardcoded.
-    Page structure: .claude/commands/55-google-ads-server-side-tracking-audit.md, section 9.
+    Page structure: .claude/commands/55-google-ads-server-side-tracking-audit.md, section 8.
 
 Setup
     .venv/bin/python with playwright + chromium (`playwright install chromium`).
@@ -19,7 +19,8 @@ Usage
     in the spec resolve against the spec's folder.
     Spec keys: shop, domain, server_domain, date, accent, glow2, bg, bg2, ink_dark, logo,
     cover_photo, out, done, meta_new, google_new, test, quality, medians, next_ours, next_yours,
-    plan. Optional extra pages: sources {when, event, browser, server, image}, google_shot
+    plan. Optional: test (omit when no test order was placed: the page is dropped), meta_note and
+    google_note (footnote under "what ... receives"), quality.sub. Optional extra pages: sources {when, event, browser, server, image}, google_shot
     {image, value}, click_backup (true).
     Once a Custom Loader is live: custom_loader (true) turns page 3 into a step diagram, blockers_note
     replaces its footnote, blocker_table {sub, rows [[[logo, ...], name, without, with]], note} adds a
@@ -205,16 +206,18 @@ def build(spec, base):
 <p class="why">{pill("yes", "The purchase can still arrive through the server")}</p></div>
 <p class="note">{note3}</p>""")
     else:
+        # with a Custom Loader the two diagrams fill the page, so the generic blocker table is left out
+        tbl = "" if cl else f'<div class="glass tbl"><table><thead><tr><th style="width:17%"></th><th style="width:25%">What gets in the way</th><th style="width:40%">What it does</th><th>Server helps</th></tr></thead><tbody>{trs}</tbody></table></div>'
         page(f"""<h2>Blockers hide some purchases from your ads</h2>
 <p class="sub">Some browsers and extensions do not let requests reach Google and Meta, or remove the IDs that show which ad a person came from.</p>
-{logos("adblock", "ublockorigin", "brave", "safari", "torbrowser")}
+{"" if cl else logos("adblock", "ublockorigin", "brave", "safari", "torbrowser")}
 <div class="glass flow"><span class="tag old">Before</span>
 {ld_old}<div class="lane">{buyer}<span class="link"></span>{browser}{cut}{ads}</div>
 <p class="why">{why_old}</p></div>
 <div class="glass flow"><span class="tag new">After</span>
 {ld_new}<div class="lane">{buyer}<span class="link"></span>{browser}{cut}{ads}</div>{second}
 <p class="why">{why_new}</p></div>
-<div class="glass tbl"><table><thead><tr><th style="width:17%"></th><th style="width:25%">What gets in the way</th><th style="width:40%">What it does</th><th>Server helps</th></tr></thead><tbody>{trs}</tbody></table></div>
+{tbl}
 <p class="note">{note3}</p>""")
 
     if spec.get("blocker_table"):
@@ -278,7 +281,7 @@ def build(spec, base):
               ("mouse-pointer-click", "Ad click and browser ID", "Show which ad was clicked and whether it is the same browser."),
               ("package", "Value and products", "The algorithm sees which purchases are worth more."),
               ("copy-check", "Event ID and order number", "So that one purchase is not counted twice.")],
-             spec.get("meta_new", []), "Meta compares the hashed values with its own. Meta does not publish the weight of each parameter.")
+             spec.get("meta_new", []), spec.get("meta_note") or "Meta compares the hashed values with its own. Meta does not publish the weight of each parameter.")
 
     receives("What Google Ads receives about a purchase",
              "Google uses this data to connect a purchase with an ad click and to set bids better.",
@@ -294,21 +297,22 @@ def build(spec, base):
               ("banknote", "Value", "Bidding takes into account what a purchase is worth."),
               ("shopping-cart", "Products in the cart", "Shows sales of individual products."),
               ("user-plus", "New customer", "Shows how many new people the ads bring.")],
-             spec.get("google_new", []), "Google uses the hashed contact data only to find a match with its own user.")
+             spec.get("google_new", []), spec.get("google_note") or "Google uses the hashed contact data only to find a match with its own user.")
 
-    # 7 test order
-    t = spec["test"]
-    col = lambda brand, name, items: (f'<div class="glass checks"><div class="row">{tile(brand)}<h3>{name}</h3></div>' +
-                                      "".join(f'<div class="ck">{icon("check")}<span>{x}</span></div>' for x in items) + "</div>")
-    page(f"""<h2>Checked with a test order</h2>
-<p class="sub">We placed a real test order and followed what reached each system.</p>
-<div class="glass receipt"><span class="badge solid">{icon("receipt")}</span>
-<div class="kv"><span>Order</span><b>#{t["order"]}</b></div><div class="kv"><span>Value</span><b>{t["amount"]}</b></div>
-<div class="kv"><span>Product</span><b>{t["product"]}</b></div></div>
-<div class="glass flow"><span class="tag new">Path of the test order</span>
-<div class="lane">{node(icon("shopping-cart") + "Site")}{ok}{browser}{ok}{own}{ok}{all3}</div></div>
-<div class="grid2">{col("googleads", "Google Ads through the server", t["google"])}{col("meta", "Meta through the server", t["meta"])}</div>
-<p class="note">A test order is counted in reports like a normal purchase.</p>""")
+    # 7 test order (no test order in the spec = no page, the PDF never claims a test)
+    if spec.get("test"):
+        t = spec["test"]
+        col = lambda brand, name, items: (f'<div class="glass checks"><div class="row">{tile(brand)}<h3>{name}</h3></div>' +
+                                          "".join(f'<div class="ck">{icon("check")}<span>{x}</span></div>' for x in items) + "</div>")
+        page(f"""<h2>Checked with a test order</h2>
+    <p class="sub">We placed a real test order and followed what reached each system.</p>
+    <div class="glass receipt"><span class="badge solid">{icon("receipt")}</span>
+    <div class="kv"><span>Order</span><b>#{t["order"]}</b></div><div class="kv"><span>Value</span><b>{t["amount"]}</b></div>
+    <div class="kv"><span>Product</span><b>{t["product"]}</b></div></div>
+    <div class="glass flow"><span class="tag new">Path of the test order</span>
+    <div class="lane">{node(icon("shopping-cart") + "Site")}{ok}{browser}{ok}{own}{ok}{all3}</div></div>
+    <div class="grid2">{col("googleads", "Google Ads through the server", t["google"])}{col("meta", "Meta through the server", t["meta"])}</div>
+    <p class="note">A test order is counted in reports like a normal purchase.</p>""")
 
     # 7b Meta receives events from both paths + 7c Google Ads (optional, real screenshots from the client's accounts)
     if spec.get("sources"):
@@ -387,7 +391,7 @@ def build(spec, base):
                ("Purchases: server and browser", "How many purchases each path sees in Google Ads."),
                ("Cost per purchase", "How much ad spend goes into one order.")]
     trs = "".join(f"<tr><td><b>{x}</b></td><td>{y}</td></tr>" for x, y in metrics)
-    page(f"""<h2>What we measure</h2><p class="sub">This is the starting point: Meta numbers on {q["date"]}, the day of setup.</p>
+    page(f"""<h2>What we measure</h2><p class="sub">{q.get("sub") or "This is the starting point: Meta numbers on " + q["date"] + ", the day of setup."}</p>
 <div class="sec">{tile("meta")}<h3>Event Match Quality</h3></div>
 <div class="grid3">{gauges}</div>
 <div class="glass bars"><h3>Which data reaches Meta: {q["coverage_event"]}</h3>{bars(q["coverage"])}
