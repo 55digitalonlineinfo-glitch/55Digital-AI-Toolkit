@@ -193,7 +193,7 @@ def build(spec, base):
 {cap("Step 1. The browser asks for the Tag Manager script")}
 <div class="lane">{browser}{cut}{gtm_google}</div>
 {cap("Step 2. The purchase")}
-<p class="why">With a blocker that stops this address, the script never loads, so no tag runs: neither the browser purchase nor the server one.</p>
+<p class="why">With a blocker that stops this address, the script never loads, so no tag runs: neither the browser purchase nor the server one. An ad blocker without a tracker list does not stop it.</p>
 <p class="why">{pill("no", "The purchase does not reach the ads")}</p></div>
 <div class="glass flow"><span class="tag new">After: script from {srv}</span>
 {cap("Step 1. The browser asks for the Tag Manager script")}
