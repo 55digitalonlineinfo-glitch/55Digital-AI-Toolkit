@@ -215,7 +215,7 @@
       {
         "icon": "shield-check",
         "title": "Bot Detection",
-        "what": "Labels bot visits. The server does not send them to Meta and Google Ads.",
+        "what": "Labels bot visits. The server does not send them to Meta and Google Ads. GA4 still gets them, marked device_bot, so you can filter them out.",
         "helps": "Cleaner server data. Browser tags are not affected.",
         "example": "A bot adds to cart: the server copy of that event is not sent."
       },
