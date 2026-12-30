@@ -190,8 +190,13 @@ def custom_pacing_section(client_meta, date_to, currency):
     lines, flags = [], 0
     cycle_day = client_meta.get("billing_cycle_day", 1)
     today_ref = date_to + timedelta(days=1)  # anchor on today, so on the first day of a cycle we show the NEW cycle (0 days elapsed)
-    start = today_ref.replace(day=cycle_day) if today_ref.day >= cycle_day else (today_ref.replace(day=1) - timedelta(days=1)).replace(day=cycle_day)
-    nxt = (start.replace(day=28) + timedelta(days=4)).replace(day=cycle_day)
+    # day 29-31 does not exist in every month: fall back to the month's last day
+    def on_cycle_day(d):
+        return d.replace(day=min(cycle_day, calendar.monthrange(d.year, d.month)[1]))
+    start = on_cycle_day(today_ref)
+    if start > today_ref:
+        start = on_cycle_day(today_ref.replace(day=1) - timedelta(days=1))
+    nxt = on_cycle_day(start.replace(day=28) + timedelta(days=4))
     cycle_days = (nxt - start).days
     elapsed = (date_to - start).days + 1
     expected_pct = elapsed / cycle_days * 100

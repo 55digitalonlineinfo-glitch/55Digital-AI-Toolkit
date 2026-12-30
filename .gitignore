@@ -4,7 +4,7 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
-dashboard/
+/dashboard/
 change_log.db
 term_cache.db
 brand_config.json

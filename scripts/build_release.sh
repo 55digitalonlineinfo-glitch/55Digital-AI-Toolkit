@@ -37,7 +37,7 @@ rsync -a "$WORKSPACE/" "$OUT_DIR/" \
     --exclude ".DS_Store" \
     --exclude "Thumbs.db" \
     --exclude "node_modules/" \
-    --exclude "dashboard/" \
+    --exclude "/dashboard/" \
     --exclude "change_log.db" \
     --exclude "term_cache.db" \
     --exclude "brand_config.json" \
