@@ -7,7 +7,9 @@ Run a full Google Ads account audit for client **$1** (optional extra args: `$2`
 ## Setup
 
 1. Resolve `$1` in `scripts/client_registry.py` (customer ID, country, timezone, `ga4_property_id`, `merchant_center_id`). If the slug is unknown, list valid slugs and stop.
-2. Read `clients/$1/client-brief.md` (business type: Ecomm or Lead Gen, goals, brand terms, exceptions). Items tagged **(Ecomm)** or **(Lead Gen)** in the checklist apply only to that type; mark the others N/A.
+2. Read `clients/$1/client-brief.md` (business type: Ecomm or Lead Gen, goals, brand terms, exceptions). Items tagged **(Ecomm)** or **(Lead Gen)** in the checklist apply only to that type; mark the others N/A, except on Lead Gen accounts (next two points).
+   - **Lead Gen: leave ecommerce-only points out completely (user, 2026-12-31).** No rows, no N/A rows, no mention in the chat, .md or PDF for: sections 7 (Merchant Center), 8 (Product Feeds) and 17 (Shopping Campaigns); every item tagged **(Ecomm)** in the checklist; product price vs competitors; ecommerce events and the nCAC/LTV report in GA4; feed-only asset groups (section 18); dynamic ads product IDs (section 19). This overrides "one row per checklist item" and "mark N/A".
+   - **Do not drop anything a Lead Gen account needs by mistake.** Keep all lists (Customer Match, remarketing/audience lists, shared negative lists, placement exclusion lists), every output list (fix summary, what is working, action checklist, manual verification, all failed items, pick list), every **(Lead Gen)** item and every untagged item. When unsure whether a point is ecommerce-only, keep it. Ecomm accounts are unchanged.
 3. Read the checklist below (sections 1-20). Also read `system-prompts/frameworks/core-ppc-reasoning.md` for judgement rules.
 4. Use `docs/gaql-examples.md` for query patterns.
 
@@ -270,14 +272,24 @@ Confirm a live testing program exists, not just one-off manual changes. Use Goog
   - Location insertion for multi-location/service-area businesses, e.g. `Best Plumbing Services in {LOCATION(City):Nearby}`.
   - Keyword insertion where ad group themes are tight enough to make it safe, e.g. `{KeyWord:Running Shoes}`.
   - Advanced: dynamic on-page Headline 1 driven by a URL query parameter matching the search keyword, for higher landing-page message match.
-- **Asset coverage** (account or campaign level, whichever the client's structure calls for):
-  - At least 4 sitelinks, 6 callouts, 1 structured snippet, 4 images without embedded text.
+- **Asset coverage: EVERY enabled campaign is checked on its own (user, 2026-12-31). One row per campaign, never one account-wide Pass.** A well-filled account level or another campaign never covers a campaign that is short.
+  - Count what can serve in that campaign: ENABLED, non-expired links from `campaign_asset`, `ad_group_asset` and `customer_asset`. Account assets do not count for a type the campaign blocks (`campaign.excluded_parent_asset_field_types`). State the count per type and the level it comes from; an ad-group asset counts only for its ad group, not for the whole campaign.
+  - **Always required:** at least 4 sitelinks, 6 callouts, 1 structured snippet, 4 images without embedded text, business name and logo.
+  - **Required when it applies to the client:** call asset (phone is a real lead or sales path), lead form (Lead Gen), price (products or services with a price), promotion (an offer running now).
+  - **Fail** every campaign below a minimum and name each missing type and how many to add. A type is N/A only with the reason stated (does not apply to the client, or the campaign type does not support it).
   - **Expired assets are not left live.** Query `asset` joined with `campaign_asset`/`ad_group_asset`/`customer_asset` (`asset.sitelink_asset.end_date`, `asset.callout_asset.end_date`, `asset.promotion_asset.end_date`, `asset.price_asset`/others with a date field, `asset.sitelink_asset.start_date`) and list every link whose end date is in the past while `status` is still ENABLED. Fail, but **Low priority, account hygiene only, never High/Medium**: Google already stops serving an asset after its end date, so nothing is shown and no money is lost; say so in the Finding. Fix = PAUSE the link (campaign_asset / ad_group_asset / customer_asset status), never delete, so it can be reused. Also list assets whose end date falls within the next 7 days (switch-back/renewal reminder).
   - **Assets make sense for each campaign (relevance per campaign and ad group).** For every ENABLED campaign (and ad group where ad-group-level assets exist) list the sitelinks (text + final URL), callouts, structured snippets, promotions, price, call and image assets actually serving there (`campaign_asset`, `ad_group_asset`, plus inherited `customer_asset`) and judge each against the campaign's theme, language/market, landing page and active offers. Fail examples: a sitelink to another product line or another country's page, a callout or promotion for a product the campaign does not sell, a Christmas/Black Friday promotion left on after the sale, a German asset on a Polish campaign, a sitelink pointing at a 404/redirect, duplicated links, a campaign inheriting account-level assets that do not fit its theme (e.g. brand sitelinks on a generic-product campaign), a call asset with a number that does not match the market. Name campaign + asset + why it does not fit; fix = remove/pause the link from that campaign and attach the right one. Verify URLs return 200 where cheaply possible, else Manual.
   - Price extensions enabled where the client sells discrete priced products/services.
   - Promotion assets enabled when currently relevant (e.g. active discount).
   - Call extensions enabled where phone contact is a real conversion path.
   - Google Ads native lead form enabled where appropriate for lead gen.
+
+- **Ads say what is true today and match the landing page (user, 2026-12-31). One row per enabled campaign.**
+  - **Read every active text:** headlines (pinned ones too), descriptions and display paths of enabled ads, Performance Max asset group texts, sitelink texts and descriptions, callouts, snippets and promotion assets. Include keyword-level final URLs.
+  - **Ended offers and dates:** Fail for a promotion, holiday, date, year or countdown that has passed (e.g. an 8 March sale still running in April).
+  - **Text against final URL:** open each final URL and compare. Fail when the text and the page are about different things (e.g. the ad says bathroom, the page is about kitchens).
+  - **Claims against the website:** prices, discounts, free delivery or measurement, warranty, years on the market and review counts must match what the site says now. Claims that contradict each other between ads fail too. A claim the site does not mention is **Manual**: confirm it with the client.
+  - Quote the exact text, campaign, ad group, URL and what the page says. An ended offer or a wrong price is High priority. A page that cannot be opened is Manual, never Pass. Exceptions documented in the client brief are not fails.
 
 ### 17. Shopping Campaigns (Ecomm)
 
@@ -398,9 +410,9 @@ Save the same complete content to `clients/$1/reports/full_account_audit_YYYY-MM
 5. **Action checklist**: every Fail as a numbered imperative one-liner naming the exact object and the concrete edit (bid strategy X to Y, budget A to B, add negative Z). Close with a separate **Manual verification needed** list.
 6. **All failed items (complete)**: flat numbered list of every Fail row, tagged with its section, e.g. `[§10] Weighted avg QS = 2.62 - keyword X, ad group Y`. Completeness backstop, no trimming.
 
-### Pick list (ALWAYS, last thing in the chat reply after every audit)
+### Pick list (ALWAYS, at the end of every audit reply, followed only by the PDF offer)
 
-End the chat reply with one numbered list of proposed changes so the user can answer with numbers only.
+After the report, give one numbered list of proposed changes so the user can answer with numbers only.
 - List ONLY what Claude can do itself: **API** (a change) or **Check** (look up or test, nothing changes). Never list work the user or client has to do (panel, website, developer, missing access); it stays in the report tables.
 - Skip nothing Claude can do: go through every Fail and every Manual row. Rows solved by one action share a number.
 - Order by criticality (Critical, High, Medium, Low) with one continuous numbering.
@@ -418,7 +430,7 @@ Language of the chat output: English (Ukrainian or Polish only if the user asks 
 
 ## Step 7 - Audit PDF (offer after every audit, build on "yes")
 
-When the chat report and the .md are done, end the reply with one line offering the PDF ("Zrobic PDF z audytu przez /55-pdf-generator?"). Do not build it unprompted. On yes, run `/55-pdf-generator $1 audit` with the rules below. Renderer: `scripts/audit_report_pdf.py <spec.json>` (built 2026-12-22, dark glass look, auto-paginates blocks measured in Chromium, spec keys in its header; reference spec `scripts/assets/audit_spec.example.json`, run `.venv/bin/python scripts/audit_report_pdf.py <spec.json> --out <pdf>`). Never hand-roll another generator. Do NOT use the old reportlab `scripts/generate_audit_pdf.py` (plain tables).
+When the chat report and the .md are done, make the very last line of the reply, after the pick list, one line offering the PDF ("Zrobic PDF z audytu przez /55-pdf-generator?"). Do not build it unprompted. On yes, run `/55-pdf-generator $1 audit` with the rules below. Renderer: `scripts/audit_report_pdf.py <spec.json>` (built 2026-12-22, dark glass look, auto-paginates blocks measured in Chromium, spec keys in its header; reference spec `scripts/assets/audit_spec.example.json`, run `.venv/bin/python scripts/audit_report_pdf.py <spec.json> --out <pdf>`). Never hand-roll another generator. Do NOT use the old reportlab `scripts/generate_audit_pdf.py` (plain tables).
 
 **Page order (fixed):**
 
