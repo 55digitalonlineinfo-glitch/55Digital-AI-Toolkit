@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Shared PDF Setup (fonts + colors)
+55Digital AI Toolkit — Shared PDF Setup (fonts + colors)
 =============================================================
 Purpose  : Font registration + brand color helpers shared by every PDF
            renderer (generate_audit_pdf.py, text_report_pdf.py) so the

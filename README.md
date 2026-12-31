@@ -1,4 +1,4 @@
-# 55DigitalAI
+# 55Digital AI Toolkit
 
 Google Ads account management via Claude Code slash commands — audits, keyword research/expansion, GA4 reporting, and PMax search-term analysis, driven by a per-client config instead of hardcoded accounts.
 

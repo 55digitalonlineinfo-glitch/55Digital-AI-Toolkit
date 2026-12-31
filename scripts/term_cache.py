@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Search Term Classification Cache
+55Digital AI Toolkit — Search Term Classification Cache
 =============================================================
 Purpose  : Avoid re-sending the same search term to Claude for
            classification on every run. pmax_brand_generic_audit.py's analyze phase

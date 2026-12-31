@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI - Lead Drop Diagnosis
+55Digital AI Toolkit - Lead Drop Diagnosis
 =============================================================
 Purpose  : "Leads dropped - why?" Read-only funnel diagnosis for one client. Compares a CURRENT
            period with a BASELINE period and walks the funnel in a fixed order, always down to

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — GA4 Funnel Exploration Export
+55Digital AI Toolkit — GA4 Funnel Exploration Export
 =============================================================
 Purpose  : Pull a real ecommerce purchase funnel (session_start -> view_item
            -> add_to_cart -> begin_checkout -> purchase) from GA4's Funnel

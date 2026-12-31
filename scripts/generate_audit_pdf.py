@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Full Account Audit PDF Generator
+55Digital AI Toolkit — Full Account Audit PDF Generator
 =============================================================
 Purpose  : Turn a structured full-account-audit JSON (see
            clients/<slug>/reports/full_account_audit_YYYY-MM-DD.json for

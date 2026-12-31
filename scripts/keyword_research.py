@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Keyword Research (Keyword Planner in the terminal)
+55Digital AI Toolkit — Keyword Research (Keyword Planner in the terminal)
 =============================================================
 Purpose  : Pull search volume, competition level, CPC bid range, and a
            12-month search volume trend for a list of keyword terms, via

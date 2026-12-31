@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Shared Client Registry
+55Digital AI Toolkit — Shared Client Registry
 =============================================================
 Purpose  : Single source of truth for client slug -> account metadata.
            Every script in this toolkit (daily_check.py, pmax_brand_generic_audit.py,

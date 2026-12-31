@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Seasonality Analysis
+55Digital AI Toolkit — Seasonality Analysis
 =============================================================
 Purpose  : Year-over-year comparison at 4 levels — campaigns, product
            types, brands, individual products — designed to answer one

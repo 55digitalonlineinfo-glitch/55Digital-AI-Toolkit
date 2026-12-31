@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Ad-Group-by-Ad-Group Keyword Expansion
+55Digital AI Toolkit — Ad-Group-by-Ad-Group Keyword Expansion
 =============================================================
 Purpose  : Given a set of candidate keywords proposed per ad group (an LLM
            or human generates these — see /55-keyword-expansion), check their

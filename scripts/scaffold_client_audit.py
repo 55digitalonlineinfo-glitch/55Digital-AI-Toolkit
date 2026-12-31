@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Scaffold a Client's Scheduled Negative-Keyword Audit
+55Digital AI Toolkit — Scaffold a Client's Scheduled Negative-Keyword Audit
 =============================================================
 Purpose  : Generates clients/<slug>/scripts/run_audit.sh — the unattended
            Tue/Fri launchd audit script — for a client, using proven

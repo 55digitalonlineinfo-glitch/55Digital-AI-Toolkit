@@ -90,7 +90,7 @@ This is the one part that involves leaving VS Code and clicking around Google's 
 ### 3.3 Set up the OAuth consent screen
 1. Still in Google Cloud Console: **APIs & Services → OAuth consent screen**
 2. User type: **External** (unless you have Google Workspace, then Internal is fine)
-3. Fill in the app name (anything, e.g. "My 55DigitalAI") and your email as the support contact
+3. Fill in the app name (anything, e.g. "My 55Digital AI Toolkit") and your email as the support contact
 4. On the **Scopes** page, click **Add or remove scopes** and add these four (search each by name or paste the URL):
    - `https://www.googleapis.com/auth/adwords`
    - `https://www.googleapis.com/auth/analytics.readonly`

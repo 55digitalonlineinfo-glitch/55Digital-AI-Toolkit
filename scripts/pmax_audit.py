@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Plain PMax Search Term Audit (interactive)
+55Digital AI Toolkit — Plain PMax Search Term Audit (interactive)
 =============================================================
 Purpose  : On-demand irrelevant-keyword scan for Performance Max campaigns,
            the PMax analog of negative_keyword_audit.py. Source is

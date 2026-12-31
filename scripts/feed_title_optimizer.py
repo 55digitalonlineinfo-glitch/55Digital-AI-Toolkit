@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Product Feed Optimization: Titles + Descriptions (both check + apply)
+55Digital AI Toolkit — Product Feed Optimization: Titles + Descriptions (both check + apply)
 =============================================================
 Purpose  : Two related workflows sharing the same keyword-mining
            foundation — real customer search terms, validated against

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Agency Brand Constants
+55Digital AI Toolkit — Agency Brand Constants
 =============================================================
 Purpose  : Single source of truth for the agency's name/colors/logo used in
            client-facing PDFs, loaded from brand_config.json (repo root) so

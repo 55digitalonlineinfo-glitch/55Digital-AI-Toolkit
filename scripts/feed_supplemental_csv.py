@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Supplemental feed CSV generator (title/description overrides)
+55Digital AI Toolkit — Supplemental feed CSV generator (title/description overrides)
 =============================================================
 Purpose  : Alternative deliverable for the same approved plan.json that
            `feed_title_optimizer.py title|describe apply` writes live via

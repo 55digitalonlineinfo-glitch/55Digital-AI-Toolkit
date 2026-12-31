@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Windows Task Scheduler setup (Windows counterpart to setup_launchd.py)
+55Digital AI Toolkit — Windows Task Scheduler setup (Windows counterpart to setup_launchd.py)
 =============================================================
 Purpose  : Generates and installs Windows Scheduled Tasks for every scheduled
            automation this workspace uses, mirroring setup_launchd.py's job

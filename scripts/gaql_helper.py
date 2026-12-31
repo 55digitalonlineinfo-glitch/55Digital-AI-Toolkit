@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — GAQL Query Safety Wrapper
+55Digital AI Toolkit — GAQL Query Safety Wrapper
 =============================================================
 Purpose  : Wraps GoogleAdsService.search() with two things a raw call
            doesn't give you:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI - Daily Account Pulse-Check
+55Digital AI Toolkit - Daily Account Pulse-Check
 =============================================================
 Purpose  : Fast read-only health check for one client's Google Ads account:
            conversion tracking sanity (did it drop to zero unexpectedly),

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Add Shared Negative Keywords (apply step)
+55Digital AI Toolkit — Add Shared Negative Keywords (apply step)
 =============================================================
 Purpose  : Takes a plan file (exact-match + broad-match negative terms,
            already reviewed and approved by the user) and adds them to a

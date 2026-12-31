@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Auto-Draft Client Brief from a Website URL
+55Digital AI Toolkit — Auto-Draft Client Brief from a Website URL
 =============================================================
 Purpose  : Fetches a client's website, extracts readable text, and asks
            Claude to draft clients/<slug>/client-brief.md from it — same

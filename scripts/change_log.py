@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Shared Change Log
+55Digital AI Toolkit — Shared Change Log
 =============================================================
 Purpose  : Every script that writes to a live Google Ads / Merchant Center
            account calls log_change() once per actual mutation, so there's

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — GA4 Campaign Analyst (Per-Campaign Deep Dive)
+55Digital AI Toolkit — GA4 Campaign Analyst (Per-Campaign Deep Dive)
 =============================================================
 Purpose  : Eight ready-made analyses for a single Google Ads campaign,
            cross-referencing Ads cost/conversion data with GA4 behavioral

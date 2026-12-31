@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — GA4 Property Finder
+55Digital AI Toolkit — GA4 Property Finder
 =============================================================
 Purpose  : Auto-discover a client's GA4 property id via the Analytics Admin
            API instead of asking the user to paste one in by hand. Walks

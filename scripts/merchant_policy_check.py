@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI - Merchant Center Policy & Website Alignment Check
+55Digital AI Toolkit - Merchant Center Policy & Website Alignment Check
 =================================================================
 Purpose  : Read-only "misrepresentation pre-flight". Checks whether a client's
            Merchant Center settings and their live website line up with each

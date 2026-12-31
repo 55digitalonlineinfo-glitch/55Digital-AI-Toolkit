@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Scaffold a Client's Scheduled PMax Brand/Generic Search-Term Audit
+55Digital AI Toolkit — Scaffold a Client's Scheduled PMax Brand/Generic Search-Term Audit
 =============================================================
 Purpose  : Generates clients/<slug>/scripts/run_pmax_brand_generic_audit.sh —
            the unattended launchd version of /55-pmax-brand-generic-audit —

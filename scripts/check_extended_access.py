@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Extended Access Check (GA4 / Search Console / Merchant Center)
+55Digital AI Toolkit — Extended Access Check (GA4 / Search Console / Merchant Center)
 =============================================================
 Purpose  : One-time (or occasional) check of which clients this Google
            account can actually see in GA4, Search Console, and Merchant

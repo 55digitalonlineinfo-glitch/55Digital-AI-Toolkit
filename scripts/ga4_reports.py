@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — GA4 Data Analyst (Ready-Made Reports)
+55Digital AI Toolkit — GA4 Data Analyst (Ready-Made Reports)
 =============================================================
 Purpose  : Predefined GA4 Data API reports, runnable per client from the
            terminal — 24 general reports across acquisition, retention,

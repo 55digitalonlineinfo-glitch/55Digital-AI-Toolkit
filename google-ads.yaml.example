@@ -1,4 +1,4 @@
-# 55DigitalAI — Google Ads API credentials
+# 55Digital AI Toolkit — Google Ads API credentials
 # =============================================================
 # Copy this file to "google-ads.yaml" (gitignored — never commit the real one)
 # and fill in your own values. This toolkit reads credentials from this file,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Local Dashboard Builder
+55Digital AI Toolkit — Local Dashboard Builder
 =============================================================
 Purpose  : Scans clients/*/ (client-brief.md, reports/, scripts/) and
            renders a single self-contained dashboard/index.html.

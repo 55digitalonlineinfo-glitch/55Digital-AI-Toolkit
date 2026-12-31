@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Merchant Center Product Feed Review
+55Digital AI Toolkit — Merchant Center Product Feed Review
 =============================================================
 Purpose  : Product feed health for a client's Merchant Center account, in
            one place — approval status per destination (Shopping, Free

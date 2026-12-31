@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Negative Keyword Audit (interactive)
+55Digital AI Toolkit — Negative Keyword Audit (interactive)
 =============================================================
 Purpose  : On-demand version of the scheduled negative-keyword audit
            (see CLAUDE.md's "Automated Routines") — pulls recent search

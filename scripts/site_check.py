@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI - Website Uptime Check
+55Digital AI Toolkit - Website Uptime Check
 =============================================================
 Purpose  : Check that each client's website answers (HTTP) and keep a history, so the dashboard
            can show a green/red globe on the client card and a "Website" tab.

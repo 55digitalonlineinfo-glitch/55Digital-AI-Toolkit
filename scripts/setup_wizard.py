@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Setup Wizard
+55Digital AI Toolkit — Setup Wizard
 =============================================================
 Purpose  : One guided script that takes a new buyer from "just cloned the
            repo" to "first client configured and connection verified" —
@@ -654,7 +654,7 @@ def main():
         sys.exit(1)
 
     print("=" * 60)
-    print("  55DigitalAI — Setup Wizard")
+    print("  55Digital AI Toolkit — Setup Wizard")
     print("=" * 60)
 
     from check_license import check_license

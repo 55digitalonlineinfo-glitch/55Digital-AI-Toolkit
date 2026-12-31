@@ -1,4 +1,4 @@
-' 55DigitalAI — hidden-window launcher for Windows Scheduled Tasks
+' 55Digital AI Toolkit — hidden-window launcher for Windows Scheduled Tasks
 ' =============================================================
 ' Purpose: Task Scheduler's own "Hidden" task property only hides the task
 '          from the Task Scheduler UI list — it does NOT suppress the console

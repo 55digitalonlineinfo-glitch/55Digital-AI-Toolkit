@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — Generic Text Report -> PDF
+55Digital AI Toolkit — Generic Text Report -> PDF
 =============================================================
 Purpose  : Turn the plain-text stdout of any read-only report script
            (daily_check.py, campaign_analyst.py, merchant_review.py,

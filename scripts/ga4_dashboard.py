@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI — GA4 Client Dashboard (HTML)
+55Digital AI Toolkit — GA4 Client Dashboard (HTML)
 =============================================================
 Purpose  : Turns every applicable report from ga4_reports.py's REPORTS
            library into a single self-contained, client-facing HTML page

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-55DigitalAI - ChatGPT Ads Bulk Upload Builder
+55Digital AI Toolkit - ChatGPT Ads Bulk Upload Builder
 =============================================================
 Purpose  : Turn a structured plan (campaigns / ad groups / ads, built
            interactively with the client via /55-chatgpt-ads-structure) into a
