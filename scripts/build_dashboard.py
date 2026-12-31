@@ -400,6 +400,9 @@ SCRIPT_INFO = {
     "run_daily_check.sh": ("Daily pulse-check",
         "Checks conversion tracking, budget pacing and cost changes. Feeds the Daily Check tab.",
         "Automatic, when scheduled", False),
+    "spend_today.py": ("Spend today check",
+        "Reads today's spend per account for the green/red $ icon on the client cards.",
+        "Automatic, with every dashboard rebuild", False),
     "site_check.py": ("Website uptime check",
         "Checks that each client website answers and keeps 30 days of history for the Website tab.",
         "Automatic, with every dashboard rebuild", False),
@@ -626,6 +629,15 @@ def build():
         meta_pulse_file = client_dir / "data" / "meta_pulse.json"
         meta_pulse = json.loads(meta_pulse_file.read_text(encoding="utf-8")) if meta_pulse_file.exists() else None
 
+        # today's Google Ads spend (scripts/spend_today.py) -> green/red $ icon on the client card
+        spend_file = client_dir / "data" / "spend_today.json"
+        spend_today = None
+        if spend_file.exists():
+            try:
+                spend_today = json.loads(spend_file.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                spend_today = None
+
         # website uptime history written by scripts/site_check.py
         site_file = client_dir / "data" / "site_checks.json"
         site = None
@@ -665,6 +677,7 @@ def build():
             "recent_negated": recent_negated,
             "pulse": pulse,
             "site": site,
+            "spend_today": spend_today,
             "meta_pulse": meta_pulse,
         })
 

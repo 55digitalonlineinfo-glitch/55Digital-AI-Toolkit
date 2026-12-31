@@ -134,6 +134,11 @@ button{font-family:inherit;cursor:pointer;}
 .site-ico.up{background:var(--good-bg);color:var(--good);}
 .site-ico.down{background:var(--crit-bg);color:var(--crit);}
 .home .cc-head .site-ico{margin-top:2px;}
+/* spend-today icon: green $ = account spent today, red $ = no spend today, grey = no fresh data */
+.spend-ico{margin-left:auto;}
+.spend-ico + .site-ico{margin-left:6px;}
+.spend-ico svg{width:17px;height:17px;}
+.home .cc-head .spend-ico{margin-top:2px;}
 .site-table{width:100%;border-collapse:collapse;font-size:13px;}
 .site-table th{text-align:left;font-weight:500;color:var(--text-faint);font-size:12px;padding:6px 8px;}
 .site-table td{padding:8px;border-top:1px solid var(--border);font-variant-numeric:tabular-nums;}
@@ -1799,7 +1804,7 @@ function renderHome(){
     const grid=document.getElementById(c.archived?'card-grid-archived':'card-grid');
     const card=document.createElement('div');card.className='client-card'+(c.archived?' archived':'');
     card.innerHTML=`<div class="cc-head">${avatarHtml(c)}
-        <div><h3>${esc(c.name)}</h3><div class="dom">${c.domain?esc(c.domain):(c.customer_id||'')}</div></div>${siteIconHtml(c)}</div>
+        <div><h3>${esc(c.name)}</h3><div class="dom">${c.domain?esc(c.domain):(c.customer_id||'')}</div></div>${spendIconHtml(c)}${siteIconHtml(c)}</div>
       ${clientHealthChip(c)}
       <div class="row"><span>Last audit</span><b>${c.latest_report_date||'-'}</b></div>
       <div class="row"><span>Negated (7d)</span><b>${c.recent_negated}</b></div>
@@ -1819,6 +1824,18 @@ function siteIconHtml(c){
   const st=siteState(c), l=c.site&&c.site.last;
   const tip = st==='na' ? 'Website not checked yet' : st==='up' ? `Website is up (HTTP ${l.status}), checked ${l.t.replace('T',' ').slice(0,16)}` : `WEBSITE DOWN: ${l.error||('HTTP '+l.status)}, checked ${l.t.replace('T',' ').slice(0,16)}`;
   return `<span class="site-ico ${st}" title="${esc(tip)}" aria-label="${esc(tip)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>`;
+}
+/* spend today (scripts/spend_today.py): green = spending, red = nothing spent today, grey = file missing/older than 3h */
+function spendState(c){
+  const s=c.spend_today;
+  if(!s || !s.t || (Date.now()-new Date(s.t).getTime())>3*3600*1000) return 'na';
+  return s.cost>0 ? 'up' : 'down';
+}
+function spendIconHtml(c){
+  if(!c.customer_id) return '';
+  const st=spendState(c), s=c.spend_today;
+  const tip = st==='na' ? 'Spend today: no fresh data' : st==='up' ? `Spending today: ${s.cost.toFixed(2)} ${s.currency||''}, checked ${s.t.replace('T',' ').slice(0,16)}` : `NO SPEND TODAY (0.00 ${s.currency||''}), checked ${s.t.replace('T',' ').slice(0,16)}`;
+  return `<span class="site-ico spend-ico ${st}" title="${esc(tip)}" aria-label="${esc(tip)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M16.5 7.5C15.8 6.4 14.1 5.8 12 5.8c-2.5 0-4.2 1.1-4.2 2.9 0 4 8.4 2 8.4 6.1 0 1.8-1.8 3-4.2 3-2.3 0-4.1-.8-4.8-2.1"/></svg></span>`;
 }
 function renderSiteTab(c, body){
   const s=c.site;
