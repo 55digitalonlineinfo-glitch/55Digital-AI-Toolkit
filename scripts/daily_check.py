@@ -13,6 +13,8 @@ Purpose  : Fast read-only health check for one client's Google Ads account:
 
 Usage    : python3 scripts/daily_check.py <client_slug> [--check-days 4] [--baseline-days 14]
 Changelog: 2026-07-18  Initial version
+           2026-12-31  Conversion trend / check-window totals / yesterday spend use ALL campaigns (paused too), not
+                       only ENABLED: pausing campaigns no longer erases their history from the dashboard chart.
            2026-12-21  Section 7 WEBSITE: HTTP uptime check of the client's domain (scripts/site_check.py),
                        history saved for the dashboard Website tab + green/red site icon.
            2026-11-12  Section 2 adds an impression-share split per Search campaign
@@ -377,6 +379,16 @@ def fetch_rows(client_meta, check_days, baseline_days):
         WHERE segments.date BETWEEN '{last_month_start}' AND '{date_to}'{only}
     """
     cmp_rows = apply_conv_time(apply_override(search_all(cmp_query)))
+    # Account-level per-day totals over ALL campaigns (paused ones included) for the trend section.
+    # The main rows query is ENABLED-only, so pausing campaigns (e.g. budget exhausted) used to wipe
+    # their history from the Conversions-by-day chart.
+    daily_all = {}
+    for r in cmp_rows:
+        dd = datetime.strptime(r.segments.date, "%Y-%m-%d").date()
+        e = daily_all.setdefault(dd, {"conv": 0.0, "conv_value": 0.0, "cost": 0.0})
+        e["conv"] += 0.0 if client_meta.get("ignore_conversions") else r.metrics.conversions
+        e["conv_value"] += 0.0 if client_meta.get("ignore_conversions") else r.metrics.conversions_value
+        e["cost"] += micros(r.metrics.cost_micros)
     this_month = {"cost": 0.0, "conv": 0.0, "conv_value": 0.0}
     last_month = {"cost": 0.0, "conv": 0.0, "conv_value": 0.0}
     for r in cmp_rows:
@@ -395,7 +407,7 @@ def fetch_rows(client_meta, check_days, baseline_days):
     month_comparison = {
         "this_from": cmp_start, "this_to": date_to,
         "last_from": last_month_start, "last_to": last_month_to,
-        "this": this_month, "last": last_month,
+        "this": this_month, "last": last_month, "daily_all": daily_all,
     }
 
     # Impression share for the whole check window, aggregated by Google itself (no date
@@ -451,6 +463,9 @@ def build_report(client_meta, rows, date_from, date_to, check_days, baseline_day
         by_date[d]["conv"] += entry["conv"]
         by_date[d]["conv_value"] += entry["conv_value"]
         by_date[d]["cost"] += entry["cost"]
+    if month_comparison and month_comparison.get("daily_all"):
+        # replace the enabled-only totals with all-campaign totals (see fetch_rows)
+        by_date = defaultdict(lambda: {"conv": 0.0, "conv_value": 0.0, "cost": 0.0}, month_comparison["daily_all"])
 
     holidays = PUBLIC_HOLIDAYS.get(client_meta["country"], set())
     check_window_dates = {(check_start + timedelta(days=i)).isoformat() for i in range((today - check_start).days)}

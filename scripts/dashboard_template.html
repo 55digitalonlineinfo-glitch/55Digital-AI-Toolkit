@@ -1774,12 +1774,16 @@ function renderHome(){
   const daily = dailyBuckets(7);
 
   const sitesDown = DATA.clients.filter(c=>!c.archived && c.site && !c.site.last.ok);
+  // note under "Websites down": newest outage across all clients, or just "All active"
+  const lastOut = DATA.clients.filter(c=>!c.archived && c.site && c.site.last_down)
+    .sort((a,b)=>b.site.last_down.localeCompare(a.site.last_down))[0];
+  const lastOutTxt = lastOut ? `Last down: ${lastOut.name||lastOut.slug}, ${lastOut.site.last_down.replace('T',' ').slice(0,16)}` : '';
   const kpiRow=document.getElementById('kpi-row');
   const cards = [
     {label:'Active clients', value:DATA.summary.total_clients, delta:null},
     {label:'Reports (7d)', value:thisWeek.length, delta:`${dReports>=0?'+':''}${dReports} vs prior 7d`, dir: dReports===0?null:(dReports>0?'up':'down'), spark: daily.map(b=>b.reports)},
     {label:'Negated (7d)', value:sum(thisWeek,r=>r.stats.negated||0), delta:`${dNegated>=0?'+':''}${dNegated} vs prior 7d`, dir: dNegated===0?null:(dNegated>0?'up':'down'), spark: daily.map(b=>b.negated)},
-    {label:'Websites down', value:sitesDown.length, delta: sitesDown.length?sitesDown.map(c=>c.name||c.slug).join(', '):'all up', dir: sitesDown.length?'down':null, tone: sitesDown.length?'crit':null}
+    {label:'Websites down', value:sitesDown.length, delta: sitesDown.length?sitesDown.map(c=>c.name||c.slug).join(', '):(lastOutTxt?`All active · ${lastOutTxt}`:'All active'), dir: sitesDown.length?'down':null, tone: sitesDown.length?'crit':null}
   ];
   cards.forEach(k=>{
     const card=document.createElement('div');card.className='kpi-card'+(k.tone?' tone-'+k.tone:'');
